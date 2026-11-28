@@ -1,0 +1,9 @@
+﻿ID,Fiziksel Bileşen,Gerçeklediği LC,Tip,Arayüzler
+PC-01,EH Kontrol Birimi (EHKB),"LC-01, LC-05 (yazılım), LC-06, LC-09",LRU,"İHA görev bilgisayarı / YKİ, RWR/ESM, tüm PC'ler (kontrol)"
+PC-02,Teknik Üreteci (Exciter),LC-02,LRU,"EHKB (komut), MPM (RF çıkış)"
+PC-03,MPM (SSPA + TWT + EPC),"LC-03, LC-05 (donanım inhibit), LC-06 (kendi BIT'i), LC-08 (kendi ısı yolu)",LRU — Model 2'de CI,"Exciter (RF giriş), RF Anahtar (RF çıkış), PDU, EHKB, platform ayrıkları, soğutma"
+PC-04,RF Anahtar (SP4T) ve Kablolama,LC-04,LRU + kablo,"MPM, dört TX anten (FR/FL/AR/AL), EHKB (anahtar komutu)"
+PC-05,"TX Anten — Ön, 2 adet: FR (+45°), FL (−45°)",LC-04,LRU,RF Anahtar
+PC-06,"TX Anten — Arka, 2 adet: AR (+135°), AL (−135°)",LC-04,LRU,RF Anahtar
+PC-07,Güç Dağıtım Birimi (PDU),LC-07,LRU,"Platform 28 VDC barası, tüm PC'ler"
+PC-08,Montaj / Soğutma Arayüzü,LC-08,Yapısal,"Platform ECS hava kanalı, tüm LRU'lar"

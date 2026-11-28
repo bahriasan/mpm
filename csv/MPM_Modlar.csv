@@ -1,0 +1,11 @@
+﻿EH Sistem Modu,MPM Durumu,Tanım,Geçiş,Geçiş süresi
+Kapalı,Kapalı,Güç yok / tüm HV deşarj,—,—
+Isınma,Isınma,"Heater açık, katot ısınıyor; HV kapalı",KAPALI→ISINMA: güç uygulanınca otomatik,≤180 s (TBR) −54 °C dahil
+Isınma (son adım),Bekleme-1 (Hazır-soğuk),"Heater açık, HV kapalı; düşük güç — Sistem açısından hâlâ Isınma: EHS-SA-010'daki 180 s, Bekleme-2'ye ulaşana kadar geçen süreyi kapsar.",ISINMA→BEKLEME-1 otomatik,—
+Hazır bekleme,Bekleme-2 (Hazır-sıcak),"HV açık, ışın kapalı/RF inhibit; anında TX'e hazır — Sistemdeki 'Hazır bekleme' modunun karşılığı (EHS-SA-005 1 ms reaksiyon buradan sağlanır).",BEKLEME-1→BEKLEME-2,≤2 s (TBR)
+Işıma,Yayın (TX),"Işın açık, RF yükseltiliyor",BEKLEME-2→TX (komut veya blanking kalkınca),≤5 µs (TBR)
+Işıma,RF Susturma (blanking) — TX alt durumu,TX içinde RF anlık kapalı (look-through),TX↔Susturma,≤200 ns (TBR)
+Bozulmuş,Bozulmuş Mod,Azaltılmış güç (foldback) veya kısıtlı bant; arıza raporlanır,Herhangi aktif mod → Bozulmuş (koruma),Koruma tepkisi ≤10 µs
+Bakım / BIT,Bakım / IBIT,Yerde IBIT; WoW aktifken RF yayını engelli (sahte yük hariç),KAPALI/BEKLEME → BAKIM,—
+(tümü),EMCON Hard-Inhibit,"Donanım hattıyla RF kesilir, yazılımdan bağımsız",Herhangi mod → inhibit,≤1 µs (TBR)
+Not: EH sistem modu isimleri OA_Modlar sayfasıyla hizalandı (birleştirme sırasında).

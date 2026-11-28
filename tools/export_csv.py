@@ -1,0 +1,43 @@
+"""MPM_Gereksinim_Agaci.xlsx içindeki metin tabanlı sayfaları CSV'ye aktarır (git diff için).
+
+Kullanım (depo kökünde):  python tools/export_csv.py
+Her commit'ten önce çalıştırılır; csv/ klasörü çalışma kitabıyla birlikte commit'lenir.
+Formül hücreleri dışa aktarılmaz; formül metni yazılır (değerler Excel'de hesaplanır).
+"""
+import csv
+import sys
+from pathlib import Path
+
+from openpyxl import load_workbook
+
+ROOT = Path(__file__).resolve().parent.parent
+XLSX = ROOT / "MPM_Gereksinim_Agaci.xlsx"
+OUT = ROOT / "csv"
+SHEETS = ["Gereksinimler", "Acik_Kararlar", "OA_Varliklar", "OA_Kabiliyetler", "OA_Faaliyetler",
+          "OA_Senaryolar", "OA_Modlar", "LA_Fonksiyonlar", "LA_Bilesenler", "PA_Bilesenler",
+          "MPM_Aktorler", "MPM_Fonksiyonlar", "MPM_Modlar", "MPM_LA_Fonksiyonlar", "MPM_LA_Bilesenler",
+          "MPM_LA_Arayuzler", "MPM_PA_Bilesenler", "ALT_Bilesenler"]
+
+
+def main():
+    wb = load_workbook(XLSX)
+    OUT.mkdir(exist_ok=True)
+    for name in SHEETS:
+        if name not in wb.sheetnames:
+            print(f"atlandı (yok): {name}")
+            continue
+        ws = wb[name]
+        rows = []
+        for row in ws.iter_rows(values_only=True):
+            vals = ["" if v is None else str(v).replace("\r\n", "\n") for v in row]
+            while vals and vals[-1] == "":
+                vals.pop()
+            if any(vals):
+                rows.append(vals)
+        with open(OUT / f"{name}.csv", "w", encoding="utf-8-sig", newline="") as f:
+            csv.writer(f, lineterminator="\n").writerows(rows)
+        print(f"{name}: {len(rows)} satır")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
