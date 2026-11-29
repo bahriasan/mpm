@@ -5,6 +5,7 @@ MF-03,Primer gücü şartlandır,"28 VDC'den heater, katot, helix, kolektör yü
 MF-04,Mod ve sıralama yönet,"Isınma, bekleme, TX, bozulmuş mod, bakım geçişleri",Kontrol kartı; Yazılım
 MF-05,Koru,"Helix aşırı akım, ark, aşırı sıcaklık, yansıyan güç, düşük gerilim korumaları",Kontrol kartı; EPC/HVPS
 MF-06,İzle ve BIT yap,"PBIT/CBIT/IBIT, telemetri ölçümü, arıza kaydı",Kontrol kartı; Yazılım
-MF-07,Raporla,Durum/arıza/telemetrinin EHKB'ye iletilmesi,Kontrol kartı
+MF-07,Raporla,Durum/arıza/telemetrinin RWR-GY'ye iletilmesi,Kontrol kartı
 MF-08,Isıyı at,Dağıtılan gücün soğutma ortamına iletilmesi,Termal/Mekanik
 MF-09,Personeli koru,"HV deşarj, kilitler, X-ışını sınırlama",EPC/HVPS; Mini-TWT; Termal/Mekanik
+MF-10,Kalibre et ve güç modunu yönet,"Lineer / sabit güç / satürasyon / kalibrasyon modları, foldback, kalibrasyon tabloları (K-11)",Kontrol kartı; Yazılım; SSPA sürücü

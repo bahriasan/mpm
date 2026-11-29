@@ -19,7 +19,7 @@ SC-EPC-09,MPC-05,"Telemetri bölücüleri (Vk, kolektör akımları)",İzleme,Do
 SC-SSPA-01,MPC-01,Giriş eşleme ve sınırlayıcı (limiter),"Giriş uyumu, aşırı giriş koruması","VSWR, hasar seviyesi"
 SC-SSPA-02,MPC-01,PIN RF anahtarı,Blanking (sürücü tarafı),"İzolasyon, anahtarlama süresi"
 SC-SSPA-03,MPC-01,Sabit eğimli eşitleyici,TWT sürüş eğiminin telafisi,"Eğim, artık dalgalanma"
-SC-SSPA-04,MPC-01,ALC (zayıflatıcı + dedektör + döngü),Giriş seviyesi ve kazanç dağılımı telafisi,"Aralık, oturma süresi"
+SC-SSPA-04,MPC-01,Kalibre VGA (değişken zayıflatıcı + dedektör),Giriş seviyesi ve kazanç dağılımı telafisi,"Aralık, oturma süresi"
 SC-SSPA-05,MPC-01,Kazanç katları (GaAs/GaN MMIC),Ön yükseltme,"Kazanç, Psat, doğrusallık"
 SC-SSPA-06,MPC-01,Bias ve sıralama devresi,"Gate-önce-drain sıralaması, inhibit ile bias kesme","Kesme süresi, bastırma"
 SC-SSPA-07,MPC-01,Bant kenarı filtreleri,Bant dışı kazanç düşüşü,Bastırma
@@ -36,7 +36,7 @@ SC-LV-04,MPC-04,DC bara (MPC-05 besleme yolu),EPC HV'ye güç aktarımı,Kayıp
 SC-LV-05,MPC-04,LV DC/DC dönüştürücüler,"SSPA drain/gate, kontrol beslemeleri","Verim, dalgalanma"
 SC-LV-06,MPC-04,Senkronizasyon saati,Tüm dönüştürücülerin ortak frekansı,"Frekans, faz"
 SC-CTL-01,MPC-06,MCU/FPGA,"Mod kontrolü, zaman kritik tetik yolu",Gecikme
-SC-CTL-02,MPC-06,RS-422 alıcı-verici,EHKB haberleşmesi,"Hız, yalıtım"
+SC-CTL-02,MPC-06,RS-422 alıcı-verici,RWR-GY haberleşmesi,"Hız, yalıtım"
 SC-CTL-03,MPC-06,Ayrık giriş arabirimleri,"TX, blanking, EMCON, WoW, sahte yük","Gecikme, gürültü bağışıklığı"
 SC-CTL-04,MPC-06,Programlanamaz inhibit lojiği,Emisyon emniyeti (yazılımdan bağımsız),"Gecikme, fail-safe"
 SC-CTL-05,MPC-06,Donanım koruma karşılaştırıcıları,"Helix akımı, yansıyan güç, aşırı sıcaklık",Algılama süresi
@@ -53,5 +53,5 @@ SC-CHS-07,MPC-07,Sıcaklık sensörleri (2 adet),Taban sıcaklığı,Doğruluk
 SC-SW-01,MPC-08,Mod/sıralama yöneticisi,"Durum makinesi, ısınma ve HV sıralaması",Geçiş süreleri
 SC-SW-02,MPC-08,BIT yöneticisi,PBIT/CBIT/IBIT,"Süre, kapsama"
 SC-SW-03,MPC-08,Koruma yöneticisi,"Yeniden deneme, foldback, kilitleme",Eşikler
-SC-SW-04,MPC-08,Telemetri ve haberleşme,EHKB protokolü,"Gecikme, hız"
+SC-SW-04,MPC-08,Telemetri ve haberleşme,RWR-GY protokolü,"Gecikme, hız"
 SC-SW-05,MPC-08,Arıza kaydı,Olay günlüğü,Güç kaybına dayanıklı yazma

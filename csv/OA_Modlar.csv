@@ -1,8 +1,9 @@
 ﻿ID,Mod,Açıklama,Geçiş tetikleyici (taslak)
 MD-01,Kapalı,Güç yok,Güç verilmesi → MD-02
-MD-02,Isınma,TWT katot ısınması; ışıma yasak,Isınma süresi dolar → MD-03
-MD-03,Hazır bekleme,"TX'e hızlı geçişe hazır, yüksek gerilim kontrollü",TX komutu → MD-04
+MD-02,Isınma,TWT katot ısınması; ışıma yasak,Isınma süresi dolar → MD-08
+MD-03,Hazır bekleme (sıcak),"MPM HV açık, ışın kapalı; TX'e ≤ 1 ms. Tehdit bölgesinde",TX komutu → MD-04; tehditsiz bölge / komut → MD-08
 MD-04,Işıma,Karıştırma sinyalinin yükseltilmesi,Kes/EMCON komutu → MD-03; arıza → MD-05
 MD-05,Bozulmuş,Azaltılmış güç veya koruma durumu,Arıza giderildi → MD-03; kritik arıza → MD-01
 MD-06,Bakım / BIT,Yerde test ve bakım,Bakım komutu (yerde)
 MD-07,Görev rolü: Self-protection / Eskort,MD-04 Işıma içinde seçilen rol; tehdit önceliklendirmesi ve teknik seçimi korunan platforma göre yapılır,YKİ komutu veya görev planı; ≤ 1 s (TBR)
+MD-08,Gözetleme (soğuk bekleme),"RWR aktif, MPM'de yalnız filaman, RF çıkışı yok; TX'e ≤ 2,5 s. Transit ve düşük tehdit","Görev verisi, YKİ komutu veya RWR tehdit algılaması → MD-03 (≤ 2 s)"
