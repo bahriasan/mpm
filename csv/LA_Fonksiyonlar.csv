@@ -7,7 +7,7 @@ LF-05,Yönlendir ve ışı,RF'nin dört TX antenden (FR/FL/AR/AL) birine yönlen
 LF-06,Emisyonu yetkilendir / engelle,"Master Arm, EMCON, WoW ve görev yetkisine göre ışımaya izin/engel",OA-06,LC-05
 LF-07,Modları yönet,"Kapalı, Isınma, Hazır bekleme, Işıma, Bozulmuş, Bakım geçişleri","OA-03, OA-06",LC-01
 LF-08,"İzle, BIT yap, raporla","PBIT/CBIT/IBIT, telemetri, arıza kaydı, bozulmuş durum tespiti","OA-05, OA-07",LC-06
-LF-09,Gücü şartlandır ve dağıt,28 VDC primer gücün koruma ve dağıtımı,OA-04,LC-07
+LF-09,"Gücü şartlandır, dağıt ve izle","28 VDC primer gücün kanal bazında koruması, dağıtımı, sıralaması, izlenmesi ve uzaktan kontrolü",OA-04,LC-07
 LF-10,Isıyı at,Dağıtılan ısının platform soğutmasına aktarılması,OA-04,LC-08
 LF-11,Görev verisini yükle ve kaydet,"Tehdit kütüphanesi ve parametre yükleme, görev sonrası kayıt",OA-07,LC-09
 LF-12,Eskort rolünü yönet,"Rol seçimi, korunan platformun göreli konumunu izleme ve hücre dışı uyarısı, paket bilgi paylaşımı, korunan frekans dışlama","OA-08, OA-09, OA-03",LC-01
