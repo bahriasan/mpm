@@ -6,3 +6,6 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Yerel üçüncü taraf kütüphaneler (PDF üretimi; repoya konmaz)
+tools/vendor/

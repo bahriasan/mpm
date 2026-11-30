@@ -57,7 +57,8 @@ tasarım dışı bırakıldı; jette J4 varyantı oldu. Güç taşıma ve frekan
 
 ## Ortak
 
-Her varyant dosyasının ilk sayfası (`Varyant`) parametreleri ve tabana göre tüm değişikliklerin günlüğünü içerir.
+Her tasarım xlsx'inin yanında aynı adlı PDF (gereksinim dokümanı) ve `csv_<kod>/` klasörü bulunur; ikisi de betikle
+üretilir. Her varyant dosyasının ilk sayfası (`Varyant`) parametreleri ve tabana göre tüm değişikliklerin günlüğünü içerir.
 Arcadia model sayfaları da varyanta göre güncellenir (kullanıcı kararı 2026-11-30): V1–V3 ve J1–J4'te yalnız PA (TX anten
 bileşeni, polarizasyon parçası; V3/J3'te RWR-GY polarizasyon seçimi LA'da); pod'da PA (SPDT, pod güç modülü, pod yapısı,
 LRM'ler) ve LA tahsisleri; jette OA (platform, pilot/YKİ, senaryolar, OS-11 manevra), PA arayüzleri ve J4'te MPM PA
@@ -71,11 +72,13 @@ Lineer alanın üst noktası ve sabit güç seviyesi P1dB − 3 dB (kullanıcı 
 py tools/varyantlar.py            # V1, V2, V3, P (IHA/) ve J0–J4, JP1, JP4 (Ucak/); seçmek için: py tools/varyantlar.py V2 JP4
 py tools/anten_trade.py           # Anten_Trade.xlsx
 py tools/model_cizim.py IHA       # IHA/Model_IHA.md + Model_IHA_Varyantlar.md (Arcadia diyagramları)
+py tools/pdf_uret.py              # tüm PDF'ler: model dokümanları + her tasarımın gereksinim dokümanı
 py tools/export_csv.py Tasarimlar/IHA/V1_QuadRidge_EgikTekPort.xlsx Tasarimlar/IHA/csv_V1   # diff için CSV
 ```
 
 - `tools/anten_model.py`: ortak sayısal model (anten verisi, ERP, kapsama, MPM DC); karşılaştırma ve varyantlar aynı modeli kullanır.
-- `tools/model_cizim.py`: Arcadia model diyagramları (Mermaid) — platform başına tek doküman.
+- `tools/model_cizim.py`: Arcadia model diyagramları (Mermaid) — platform başına ortak + varyant dokümanı.
+- `tools/pdf_uret.py`: PDF'ler (yerel Edge + yerel Mermaid; içerik dışarı gönderilmez).
 - `tools/varyant_ortak.py`: tabanı yükleyip fark uygulayan kitaplık (zincir kontrolü kaydetmeden önce yapılır).
 - `tools/varyantlar.py`: varyant farkları (`gercek_anten`, `twt_olcekle`, pod için `pod_donusumu`, jet için `jet_donusumu`,
   `uret_j0`, `j4_ek`).
