@@ -14,7 +14,7 @@ K-05'teki ±45° / ±135°'de kalır. Faz dizisi şimdilik kapsam dışı.
 
 ## IHA/ — MALE İHA
 
-**Arcadia model diyagramları:** [`IHA/Model_IHA.md`](IHA/Model_IHA.md) — OA, LA, PA, MPM (LA/PA) ve konfigürasyon
+**Arcadia model diyagramları:** [`IHA/Model_IHA.md`](IHA/Model_IHA.md) (ortak) ve [`IHA/Model_IHA_Varyantlar.md`](IHA/Model_IHA_Varyantlar.md) (farklar) — OA, LA, PA, MPM (LA/PA) ve konfigürasyon
 parçaları (alt bileşenler) Mermaid olarak; ortak kısımlar V0'dan bir kez, varyantlarda yalnız V0'a göre farklar
 (fark tablosu + fark diyagramları). `py tools/model_cizim.py IHA` ile model sayfalarından üretilir.
 
@@ -70,7 +70,7 @@ Lineer alanın üst noktası ve sabit güç seviyesi P1dB − 3 dB (kullanıcı 
 ```
 py tools/varyantlar.py            # V1, V2, V3, P (IHA/) ve J0–J4, JP1, JP4 (Ucak/); seçmek için: py tools/varyantlar.py V2 JP4
 py tools/anten_trade.py           # Anten_Trade.xlsx
-py tools/model_cizim.py IHA       # IHA/Model_IHA.md (Arcadia diyagramları)
+py tools/model_cizim.py IHA       # IHA/Model_IHA.md + Model_IHA_Varyantlar.md (Arcadia diyagramları)
 py tools/export_csv.py Tasarimlar/IHA/V1_QuadRidge_EgikTekPort.xlsx Tasarimlar/IHA/csv_V1   # diff için CSV
 ```
 

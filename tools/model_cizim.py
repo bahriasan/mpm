@@ -18,7 +18,7 @@ PLATFORM = {
     "IHA": dict(ad="MALE İHA", klasor="Tasarimlar/IHA", taban=("V0", "V0_Taban_IHA.xlsx"),
                 varyantlar=[("V1", "V1_QuadRidge_EgikTekPort.xlsx"), ("V2", "V2_QuadRidge_Dairesel_Hibrit.xlsx"),
                             ("V3", "V3_QuadRidge_HV_Anahtar.xlsx"), ("P", "P_Pod_OnArka.xlsx")],
-                cikti="Model_IHA.md"),
+                cikti="Model_IHA.md", cikti_var="Model_IHA_Varyantlar.md"),
 }
 MODEL = ["OA_Varliklar", "OA_Kabiliyetler", "OA_Faaliyetler", "OA_Senaryolar", "OA_Modlar", "LA_Fonksiyonlar", "LA_Bilesenler",
          "PA_Bilesenler", "MPM_Aktorler", "MPM_Fonksiyonlar", "MPM_Modlar", "MPM_LA_Fonksiyonlar", "MPM_LA_Bilesenler",
@@ -456,7 +456,7 @@ def uret(plat):
           "düzenlenmez. Diyagramlar GitHub'da doğrudan görüntülenir (Mermaid).", "",
           f"**Yapı:** ortak model tabandan (`{f0}`) bir kez çizilir. Varyantlar (" + ", ".join(k for k, _ in P["varyantlar"])
           + ") için yalnız tabana göre değişen model elemanları gösterilir. MPM'in yapısı bütün varyantlarda aynıdır; yalnız "
-          "değerleri değişir (bkz. §6.1).", ""]
+          "değerleri değişir (bkz. varyant dosyası §6.1).", ""]
     # ortaklık matrisi
     md += ["## 0. Ortak ve varyanta özgü kısımlar", "", "| Model sayfası | " + " | ".join(k for k, _ in P["varyantlar"]) + " |",
            "|---|" + "---|" * len(vw)]
@@ -466,7 +466,7 @@ def uret(plat):
             ids = sorted({x[1] for x in farklar[k] if x[0] == sh})
             hucre.append("ortak" if not ids else ", ".join(ids) if len(ids) <= 4 else f"{len(ids)} eleman")
         md.append(f"| {sh} | " + " | ".join(hucre) + " |")
-    md += ["", "*'ortak': tabanla aynı. Değerler (güç, ısı, kütle) bu tabloda değil, §6.1'de.*", ""]
+    md += ["", "*'ortak': tabanla aynı. Değerler (güç, ısı, kütle) bu tabloda değil, varyant dosyasında (§6.1).*", ""]
     # ortak diyagramlar
     md += ["## 1. Operasyonel analiz (OA) — ortak", ""]
     md += blok("1.1 Operasyonel varlıklar ve kabiliyetler", oa_varlik(wb0))
@@ -514,10 +514,18 @@ def uret(plat):
         for sh, eid, alan, a, b in fk:
             md.append(f"| {sh} | {eid} | {tab(alan)} | {tab(a, 110)} | {tab(b, 110)} |")
         md.append("")
-    out = kl / P["cikti"]
-    out.write_text("\n".join(md), encoding="utf-8")
-    n = sum(1 for x in md if x == "```mermaid")
-    print(f"{plat}: {out.relative_to(ROOT)} | {n} diyagram | farklar: " + ", ".join(f"{k} {len(v)}" for k, v in farklar.items()))
+    # GitHub tek sayfada sınırlı sayıda/boyutta Mermaid çiziyor: ortak model ve varyant farkları iki dosyada
+    i = md.index("## 6. Varyant farkları")
+    ortak = md[:i] + ["---", "", f"Varyant farkları: [{P['cikti_var']}]({P['cikti_var']})", ""]
+    var = [f"# Arcadia modeli — {P['ad']}: varyant farkları", "",
+           f"Ortak model (OA, LA, PA, MPM, konfigürasyon ağacı) ve ortaklık matrisi: [{P['cikti']}]({P['cikti']}). Bu dosya "
+           f"yalnız tabana (`{f0}`) göre değişenleri gösterir; `tools/model_cizim.py {plat}` ile üretilir.", ""] + md[i:]
+    for ad, icerik in ((P["cikti"], ortak), (P["cikti_var"], var)):
+        out = kl / ad
+        out.write_text("\n".join(icerik), encoding="utf-8")
+        n = sum(1 for x in icerik if x == "```mermaid")
+        print(f"{plat}: {out.relative_to(ROOT)} | {n} diyagram")
+    print("farklar: " + ", ".join(f"{k} {len(v)}" for k, v in farklar.items()))
     return out
 
 
