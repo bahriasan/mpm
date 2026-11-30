@@ -1,0 +1,11 @@
+﻿ID,Operasyonel Faaliyet,Sıra,Kabiliyet,MPM ile ilgisi
+OA-01,Tehdidi algıla,1,OC-01,"Yok (RWR LRM, pod içinde); pod varyantında yalnız ön/arka sektör, yön sektör düzeyinde"
+OA-02,Tehdidi tanımla ve önceliklendir,2,OC-01,"Yok (RWR LRU, EH sistemi içinde — K-12)"
+OA-03,Karşı tedbire karar ver,3,"OC-01, OC-03",Dolaylı (MPM hazır olma durumu girdi)
+OA-04,Tehdide yönelik karıştırma ışıması yap,4,"OC-01, OC-02",DOĞRUDAN — MPM'e tahsis edilecek ana faaliyet
+OA-05,Karıştırma etkinliğini izle,5,OC-01,Dolaylı (çıkış gücü/durum telemetrisi)
+OA-06,Işımayı sonlandır,6,OC-03,DOĞRUDAN — inhibit / kesme
+OA-07,Uçuş öncesi kontrol ve bakım yap,0,OC-04,"DOĞRUDAN — BIT, RADHAZ, bakım kolaylığı"
+OA-08,Korunan platformla aynı çözünürlük hücresinde konum tut,E1,OC-05,Yok (uçak uçuş kontrolü; EH sistemi yalnız izler ve uyarır)
+OA-09,Paketle tehdit ve durum bilgisi paylaş,E2,OC-05,Yok
+OA-10,Karıştırma gücünü tekniğe göre ayarla (adaptif kazanç / sabit güç / en yüksek güç),4a,"OC-01, OC-05",DOĞRUDAN — MPM güç modları (K-11)

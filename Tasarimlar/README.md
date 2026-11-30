@@ -7,7 +7,7 @@ Platforma göre iki klasör (kullanıcı kararı 2026-11-30):
 - `Ucak/` — jet uçak varyantları (gövde içi dağıtık; ortam, yatış zarfı ve platform arayüzleri jete göre).
 
 Taban (V0) `IHA/V0_Taban_IHA.xlsx`: MALE İHA, teorik anten, 150 W. Tüm varyantlar bundan türetilir; elle düzenlenen tek tasarım dosyası budur. Karşılaştırma dosyası
-`Anten_Trade.xlsx` iki platformu birlikte içerir (Ozet: MALE; Jet sayfası: J0–J4).
+`Anten_Trade.xlsx` iki platformu birlikte içerir (Ozet: MALE; Jet sayfası: J0–J4, JP1, JP4).
 
 Gerçek antenli varyantlarda anten yönleri 30° / 150° / 210° / 330° (burun ve kuyrukta aralık 60°, yanlarda 120°); taban
 K-05'teki ±45° / ±135°'de kalır. Faz dizisi şimdilik kapsam dışı.
@@ -35,12 +35,18 @@ MPM 135 W / DC 560 W, sistem ≈ 870 W ve ≈ 34,9 kg (limit 30 kg, ≈ 4,9 kg a
 | `Ucak/J1_QuadRidge_EgikTekPort_Jet.xlsx` | V1 anteni (±45° eğik): manevrada polarizasyon sıfıra düşebilir | 160 W | Yok |
 | `Ucak/J2_QuadRidge_Dairesel_Hibrit_Jet.xlsx` | V2 anteni (dairesel, yatıştan bağımsız) | 185 W | ≥ 250 W hibrit (özel) |
 | `Ucak/J3_QuadRidge_HV_Anahtar_Jet.xlsx` | V3 anteni (H/V): ±60° yatışta 3 dB → 180 W | 180 W | ≥ 230 W SPDT (**özel**) |
-| `Ucak/J4_127RH1_GenisHuzme_Jet.xlsx` | CAES/Frontgrade 127RH1 geniş hüzme (±45° eğik, 4 anten 30/150/210/330°) | 745 W | WRD650 adaptör ≥ 950 W; konvansiyonel TWT; MPM 115/200 VAC 3 faz 400 Hz (F-16 uyumlu, ≈ 9,2 A/faz) |
+| `Ucak/J4_127RH1_GenisHuzme_Jet.xlsx` | CAES/Frontgrade 127RH1 geniş hüzme (±45° eğik, 4 anten 30/150/210/330°) | 745 W | WRD650 adaptör ≥ 950 W; konvansiyonel TWT; MPM 115/200 VAC 3 faz 400 Hz (4. nesil jet uçağı uyumlu, ≈ 9,2 A/faz) |
+| `Ucak/JP1_Pod_QuadRidge_Jet.xlsx` | **Jet pod**: burun ve kuyrukta 1'er AS-48461-07 (J1 anteni, ±45° eğik), SPDT; koni ±9°; RWR ön/arka | 135 W | Pylon 115/200 VAC 3 faz → 28 VDC güç modülü (4. nesil jet uçağı uyumlu, ≈ 2,6 A/faz), ram hava + fan |
+| `Ucak/JP4_Pod_127RH1_Jet.xlsx` | **Jet pod**: burun ve kuyrukta 1'er 127RH1 (J4 anteni, ±45° eğik); koni ±24°; RWR ön/arka | 635 W | Konvansiyonel TWT, MPM 115/200 VAC 3 fazdan doğrudan; pod ≈ 2,9 kW (≈ 8,7 A/faz), ≈ 39 kg |
 
 **Jet (J0–J4), kullanıcı kararı 2026-11-30:** gövde içi dağıtık; J0–J3 anten konfigürasyonu taban / V1 / V2 / V3 ile aynı,
 J4 jet için saklanan 127RH1. Ortak farklar (TBR, K-J-01…04): irtifa 0–50.000 ft, ortam −54…+71 °C, MIL-STD-810H 514.8
 Kat. 12 (jet), 513.8 9 g / 13,5 g, görev ≥ 8 saat, ±60° yatış zarfı; 'MALE'ye özgü' kapsam etiketleri 'Jet'e özgü' oldu.
-Platform belli değil; elektrik arayüzü F-16 uyumlu (115/200 VAC 3 faz 400 Hz ve 28 VDC; 270 VDC yok).
+Platform belli değil; elektrik arayüzü 4. nesil jet uçağı uyumlu (115/200 VAC 3 faz 400 Hz ve 28 VDC; 270 VDC yok).
+
+**Jet pod'ları (JP1, JP4), kullanıcı kararı 2026-11-30:** jete takılan pod; önde ve arkada 1'er TX anten, RWR MALE pod'daki
+gibi sınırlı (ön/arka ±60° sektör, yön sektör düzeyinde). JP1 = J1 anteni (AS-48461-07), JP4 = J4 anteni (127RH1). Pylon
+beslemesi 4. nesil jet uçağı uyumlu 115/200 VAC 3 faz (MALE pod'daki 270 VDC yerine). Açık kararlar K-JP1-01…06, K-JP4-01…09; jet ortamı K-J-01…04.
 
 **Not — CAES/Frontgrade 127RH1** (7–18 GHz, 5–8 dBi, E 30° / H 60°, WRD650, 15 oz): MALE'de ≈ 745 W MPM gerektirdiği için
 tasarım dışı bırakıldı; jette J4 varyantı oldu. Güç taşıma ve frekansa göre kazanç yayımlanmamış.
@@ -58,7 +64,7 @@ Lineer alanın üst noktası ve sabit güç seviyesi P1dB − 3 dB (kullanıcı 
 ### Üretim
 
 ```
-py tools/varyantlar.py            # V1, V2, V3, P (IHA/) ve J0–J4 (Ucak/); seçmek için: py tools/varyantlar.py V2 J4
+py tools/varyantlar.py            # V1, V2, V3, P (IHA/) ve J0–J4, JP1, JP4 (Ucak/); seçmek için: py tools/varyantlar.py V2 JP4
 py tools/anten_trade.py           # Anten_Trade.xlsx
 py tools/export_csv.py Tasarimlar/IHA/V1_QuadRidge_EgikTekPort.xlsx Tasarimlar/IHA/csv_V1   # diff için CSV
 ```

@@ -1,0 +1,12 @@
+﻿ID,Mantıksal Bileşen,Fonksiyonlar,PA'ya tahsis (fiziksel bileşen)
+LC-01,Görev Yönetimi,"LF-01, LF-02, LF-07, LF-12",PC-01 RWR LRU (görev yöneticisi)
+LC-02,Teknik Üretimi,LF-03,PC-02 Jammer LRU
+LC-03,RF Güç Yükseltme,LF-04,PC-03 MPM
+LC-04,RF Dağıtım ve Işıma,LF-05,PC-04 RF Anahtar (SPDT)/kablolama; PC-05 Ön anten (burun); PC-06 Arka anten (kuyruk)
+LC-05,Emisyon Emniyeti,LF-06,PC-01 RWR LRU (yazılım + ayrık hat); PC-03 MPM (donanım inhibit)
+LC-06,Sağlık İzleme,LF-08,PC-01 RWR LRU (toplayıcı); her LRU'nun kendi BIT'i
+LC-07,Güç Yönetimi,LF-09,PC-07 Pod güç modülü (115/200 VAC 3 faz 400 Hz → 28 VDC)
+LC-08,Termal Yönetim,LF-10,PC-08 Pod yapısı ve soğutma (ram hava + fan); her LRM'nin ısı yolu
+LC-09,Veri Yönetimi,LF-11,PC-01 RWR LRU
+LC-10,Jammer RF Alma,LF-13,PC-02 Jammer LRU (ön kat) + PC-09 Jammer RX antenleri
+LC-11,Tehdit Algılama (RWR/ESM),LF-14,PC-01 RWR LRU + PC-10 RWR antenleri

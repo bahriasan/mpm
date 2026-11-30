@@ -20,7 +20,7 @@ MPM kütle limiti,"4,3 kg"
 Kapsama (≥ 23 dBW),ön/arka koni ±9° (6 GHz'te ≈ ±15°),yan sektörler kapsanmaz (kullanıcı kararı)
 Sistem kütlesi / yayın DC,"≈ 34,8 kg / ≈ 867 W",limit 30 kg / 1050 W
 Kaynak,Anten_Trade.xlsx (tools/anten_trade.py),aynı model: tools/anten_model.py
-Tabana göre değişiklik günlüğü (286 kayıt)
+Tabana göre değişiklik günlüğü (287 kayıt)
 Yer / ID,İşlem,Ayrıntı
 MPM-SA-002,değişti,en az 150 W CW → en az 135 W CW
 MPM-SA-002,deger yeniden yazıldı,≥135 W
@@ -210,7 +210,7 @@ EHS-SA-021,metin yeniden yazıldı,"EH podu, pylon üzerinden MIL-STD-704F uyuml
 EHS-SA-021,not,"Varyant P: Kullanıcı kararı (2026-11-29): pod varyantı; asıl görev karıştırma, RWR ikincil; algılama ve karıştırma yalnız ön ve arka; ön ve arkada 1'er TX anten"
 EHS-SA-021,not,AÇIK KARAR K-P-04 (Varyant P): 28 VDC ile ≈ 31 A pylon akımı gerekir.
 EHS-SA-022,değişti,"28 VDC baradan → pylon güç barasından (270 VDC, TBR)"
-EHS-LA-022,deger yeniden yazıldı,270 → 28 VDC; ≥ %92
+EHS-LA-022,deger yeniden yazıldı,270 VDC → 28 VDC; ≥ %92
 EHS-LA-022,metin yeniden yazıldı,"Güç Yönetimi (LC-07), 270 VDC pylon gücünü 28 VDC iç baraya ≥ %92 verimle dönüştürmeli ve korumalı olarak tüm LC'lere dağıtmalıdır."
 EHS-PA-038,deger yeniden yazıldı,≥ %92; ≤ 70 / ≤ 20 W
 EHS-PA-038,metin yeniden yazıldı,"Pod güç modülü (PC-07), 270 VDC pylon gücünü 28 VDC iç baraya ≥ %92 verimle dönüştürmeli ve korumalı dağıtmalı; iç kaybı Işıma'da ≤ 70 W, Hazır bekleme'de ≤ 20 "
@@ -219,7 +219,7 @@ EHS-PA-039,metin yeniden yazıldı,"Pod güç modülü ≤ 3,5 kg olmalı ve MTB
 EHS-SA-026,deger yeniden yazıldı,Ram hava + fan; ECS yok
 EHS-SA-026,metin yeniden yazıldı,"EH podu, ram hava girişi ve dahili fanlarla (yerde ve düşük hızda fanla) EHS-SA-006 ve EHS-SA-024 koşullarında, platform ECS'ine ihtiyaç duymadan çalışabilmelid"
 EHS-SA-026,not,"Varyant P: Kullanıcı kararı (2026-11-29): pod varyantı; asıl görev karıştırma, RWR ikincil; algılama ve karıştırma yalnız ön ve arka; ön ve arkada 1'er TX anten"
-EHS-SA-026,not,AÇIK KARAR K-P-03 (Varyant P): Işımada pod ısısı ≈ 700 W.
+EHS-SA-026,not,AÇIK KARAR K-P-03 (Varyant P): Işımada pod ısısı ≈ 730 W.
 EHS-LA-026,metin yeniden yazıldı,"Termal Yönetim (LC-08), tüm LC'lerin ısısını pod soğutma havasına (ram hava + fan) aktarmalıdır."
 EHS-PA-021,değişti,ECS havasına → pod soğutma havasına (ram hava + fan)
 EHS-PA-040,deger yeniden yazıldı,Ram hava + fan; ≤ 40/10 W; ≤ 11 kg
@@ -256,14 +256,14 @@ PA_Butceler!A28,hücre,PC-07 PDU iç kaybı → PC-07 güç modülü kaybı + PC
 PA_Butceler!B28,hücre,"30 → =ROUND((SUM(B24:B27)+40)/0.92-SUM(B24:B27),0)"
 PA_Butceler!C28,hücre,"5 → =ROUND((SUM(C24:C27)+10)/0.92-SUM(C24:C27),0)"
 PA_Butceler!D28,hücre,"5 → =ROUND((SUM(D24:D27)+5)/0.92-SUM(D24:D27),0)"
-PA_Butceler!G28,hücre,"EHS-PA-038 → Varyant P: 270→28 VDC %92 verim; fanlar 40/10/5 W (EHS-PA-038, EHS-PA-040)"
+PA_Butceler!G28,hücre,"EHS-PA-038 → Varyant P: 270 VDC→28 VDC %92 verim; fanlar 40/10/5 W (EHS-PA-038, EHS-PA-040)"
 PA_Butceler!C35,hücre,5.5 → 4.5
 PA_Butceler!G35,hücre,"TBR: RWR LRU görev yöneticisi dahil (K-12) → Varyant P: 2 kanallı RWR LRM, TBR"
 PA_Butceler!A38,hücre,PC-04 RF Anahtar (SP4T) + kablolama → PC-04 RF Anahtar (SPDT) + kablolama
 PA_Butceler!C38,hücre,3.5 → 1.5
 PA_Butceler!A39,hücre,PC-05/06 TX Anten (FR/FL/AR/AL) → PC-05/06 TX Anten (ön/arka)
 PA_Butceler!B39,hücre,4 → 2
-PA_Butceler!A40,hücre,PC-07 PDU → PC-07 Pod güç modülü (270→28 VDC)
+PA_Butceler!A40,hücre,PC-07 PDU → PC-07 Pod güç modülü (270 VDC→28 VDC)
 PA_Butceler!C40,hücre,2.4 → 3.5
 PA_Butceler!A41,hücre,"PC-08 Montaj/Soğutma → PC-08 Pod yapısı, radomlar, soğutma"
 PA_Butceler!C41,hücre,2 → 11
@@ -297,7 +297,7 @@ PA_Bilesenler!PC-09,model D,Gövde antenleri → LRM (pod içinde)
 PA_Bilesenler!PC-10,model B,"RWR antenleri (4 adet, 360°, TBR) → RWR antenleri (2 adet ön/arka, her biri ±60°, TBR)"
 PA_Bilesenler!PC-10,model D,Gövde antenleri → LRM (pod içinde)
 LA_Bilesenler!LC-04,model D,"PC-04 RF Anahtar (SP4T)/Kablolama; PC-05 Ön Antenler (FR, FL); PC-06 Arka Antenler (AR, AL) → PC-04 RF Anahtar (SPDT)/kablolama; PC-05 Ön anten (burun); PC-06 A"
-LA_Bilesenler!LC-07,model D,PC-07 Güç Dağıtım Birimi → PC-07 Pod güç modülü (270 → 28 VDC)
+LA_Bilesenler!LC-07,model D,PC-07 Güç Dağıtım Birimi → PC-07 Pod güç modülü (270 VDC → 28 VDC)
 LA_Bilesenler!LC-08,model D,PC-08 Montaj/Soğutma Arayüzü; her PC'nin ısı yolu → PC-08 Pod yapısı ve soğutma (ram hava + fan); her LRM'nin ısı yolu
 LA_Fonksiyonlar!LF-05,model C,RF'nin dört TX antenden (FR/FL/AR/AL) birine yönlendirilmesi ve ışınması → RF'nin iki TX antenden (ön/arka) birine yönlendirilmesi ve ±45° eğik doğrusal polariz
 LA_Fonksiyonlar!LF-09,model C,"28 VDC primer gücün kanal bazında koruması, dağıtımı, sıralaması, izlenmesi ve uzaktan kontrolü → 270 VDC pylon gücünün 28 VDC iç baraya dönüştürülmesi; kanal b"
@@ -306,5 +306,6 @@ LA_Fonksiyonlar!LF-14,model C,"6–18 GHz tehdit radarlarının 360° algılanma
 OA_Varliklar!OE-01,model D,None → Pod varyantı: EH sistemi harici yük (pod) olarak taşınır; karıştırma ve algılama yalnız ön ve arka (kullanıcı kararı 2026-11-29)
 OA_Faaliyetler!OA-01,model E,"Yok (RWR LRU, EH sistemi içinde — K-12) → Yok (RWR LRM, pod içinde); pod varyantında yalnız ön/arka sektör, yön sektör düzeyinde"
 MPM_Aktorler!ACT-03,model D,"MIL-STD-704F 28 VDC (TBR; 270 VDC alternatif) → Pod iç 28 VDC barası (pod güç modülünden; pylon 270 VDC, TBR)"
+MPM_Aktorler!ACT-04,model B,Soğutma Ortamı (platform soğuk plaka veya pod hava akışı) → Soğutma Ortamı (pod ram hava + fan)
 MPM_Aktorler!ACT-04,model F,Yüksek irtifada hava yoğunluğu düşük → hava soğutması zayıf → Pod ram hava + fan; yerde ve düşük hızda fan (K-P-03)
 MPM_Aktorler!ACT-08,model F,Pervaneli MALE titreşim spektrumu → Pod yapısı; harici yük taşıma titreşimi (K-P-02)

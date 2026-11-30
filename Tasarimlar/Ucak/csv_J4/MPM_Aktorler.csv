@@ -1,7 +1,7 @@
 ﻿ID,Aktör,Arayüz tipi,Fiziksel arayüz,Akan bilgi/enerji,Not
 ACT-01,EH Teknik Üreteci / Uyarıcı (Exciter),RF giriş,"SMA/TNC koaksiyel, 50 Ω","6–18 GHz karıştırma sinyali: lineer modda −60…−10 dBm, doyum modunda 0 ±3 dBm (K-11); RF susturma (blanking) TTL; mod talebi ve 1 ms durum mesajları",Karıştırma tekniği üretimi EH sisteminde; MPM yalnızca yükseltir
 ACT-02,TX Anten(ler)i + RF hattı,RF çıkış,Dalga kılavuzu veya yüksek güç koaksiyel (TBD tip),≥745 W CW (TBR); yansıyan güç MPM'e döner,Anten uyumsuzluğu/kırık kablo → tam yansıma senaryosu
-ACT-03,Platform AC Güç Barası,Primer güç,MIL-STD-704F 115/200 VAC 3 faz 400 Hz (F-16 uyumlu),"≤3040 W TX, ≤80 W bekleme (TBR); anahtarlama geçişleri, kesintiler",Jet güç bütçesi (28 VDC; 115 VAC mevcut)
+ACT-03,Platform AC Güç Barası,Primer güç,MIL-STD-704F 115/200 VAC 3 faz 400 Hz (4. nesil jet uçağı uyumlu),"≤3040 W TX, ≤80 W bekleme (TBR); anahtarlama geçişleri, kesintiler",Jet güç bütçesi (28 VDC; 115 VAC mevcut)
 ACT-04,Soğutma Ortamı (jet ECS avionik soğutma havası; sıvı PAO seçeneği),Termal,İletimle soğutma tabanı,≈ 2291 W ısı atımı TX'te (bkz. Guc_Butcesi),Jet ECS hava sıcaklığı ve debisi platforma bağlı (K-J-03)
 ACT-05,RWR LRU (RWR + görev yöneticisi),Kontrol/telemetri,RS-422 (TBR) + ayrık hatlar,"Mod komutları, durum/telemetri 10 Hz, arıza raporu",EMCON donanım inhibit hattı ayrı
 ACT-06,Platform Ayrık Sinyalleri,Emniyet,Ayrık (open/ground),"Weight-on-Wheels, Master Arm, EMCON hard-inhibit",Yazılımdan bağımsız RF inhibit

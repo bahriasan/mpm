@@ -8,7 +8,7 @@ Bağlam: öz-koruma EH sistemi (self-protection ve eskort rolleri), yalnız TX y
 - `Tasarimlar/` — bütün tasarımlar platforma göre iki klasörde; ayrıntı `Tasarimlar/README.md`.
   - `IHA/` — MALE İHA: **V0 taban** (`V0_Taban_IHA.xlsx`, ana çalışma kitabı: OA → EHS-SA/LA/PA → MPM-SA/LA/PA → ALT,
     bütçeler, trade ve açık kararlar), V1–V3 anten varyantları, pod (P).
-  - `Ucak/` — jet: J0 (tabanın jet uyarlaması) ve J1–J4.
+  - `Ucak/` — jet: J0 (tabanın jet uyarlaması), J1–J4 (gövde içi) ve JP1/JP4 (jete takılan pod).
   - `Anten_Trade.xlsx` — iki platformun karşılaştırması.
   - Her tasarımın yanında `csv_<kod>/` klasörü: metin tabanlı sayfaların CSV kopyası; GitHub'da okumak ve `git diff`
     ile hangi gereksinimin değiştiğini görmek için. Elle düzenlenmez, betikle üretilir.
@@ -18,7 +18,7 @@ Bağlam: öz-koruma EH sistemi (self-protection ve eskort rolleri), yalnız TX y
 ## Çalışma düzeni
 
 1. Ortak değişiklikleri yalnız taban `Tasarimlar/IHA/V0_Taban_IHA.xlsx` üzerinde yap.
-2. `py tools/export_csv.py` (taban CSV'si), `py tools/varyantlar.py` (V1–V3, P, J0–J4) ve `py tools/anten_trade.py` çalıştır.
+2. `py tools/export_csv.py` (taban CSV'si), `py tools/varyantlar.py` (V1–V3, P, J0–J4, JP1, JP4) ve `py tools/anten_trade.py` çalıştır.
 3. Varyant CSV'leri: `py tools/export_csv.py <xlsx> <klasör>` (ör. `Tasarimlar/IHA/V1_QuadRidge_EgikTekPort.xlsx Tasarimlar/IHA/csv_V1`).
 4. Çalışma kitaplarını ve CSV klasörlerini birlikte commit'le.
 

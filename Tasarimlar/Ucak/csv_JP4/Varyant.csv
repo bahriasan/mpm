@@ -1,0 +1,462 @@
+﻿"JP4 — Jet pod: burun ve kuyrukta 1'er CAES/Frontgrade 127RH1 (±45° eğik), SPDT, 115/200 VAC 3 faz pylon (4. nesil jet uçağı uyumlu), ram hava + fan"
+"Bu dosya tabandan (Tasarimlar/IHA/V0_Taban_IHA.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır."
+"Jet pod: burun ve kuyrukta 1'er CAES/Frontgrade 127RH1 (±45° eğik), SPDT, 115/200 VAC 3 faz pylon (4. nesil jet uçağı uyumlu), ram hava + fan. Kapsama konsepti: ön/arka koni (±24°, TBR), yan sektörlerde karıştırma yok. Gereken MPM çıkışı 635 W (taban 150 W). Mini-TWT + SSPA sürücü. Jete takılan pod: tek LRU (iç LRM'ler). Kapsama K-JP4-01, kütle K-JP4-02, soğutma K-JP4-03, pylon gücü K-JP4-04, radom K-JP4-05."
+Varyant parametreleri
+Parametre,Değer,Not
+Platform,"Jet, harici yük pod (TBR: savaş uçağı sınıfı, 4. nesil jet uçağı uyumlu)","Tek LRU, içinde LRM'ler"
+Anten,"CAES/Frontgrade 127RH1, ±45° eğik, 1 ön + 1 arka; WRD650 adaptör",7–18 GHz; 5–8 dBi; E 30° / H 60°; J4 anteniyle aynı
+RF yolu,SPDT + kısa kablo,"≈ 0,8 dB"
+RWR,"2 anten (ön/arka), sektör düzeyinde yön",İkincil görev (MALE pod'daki gibi)
+Besleme / soğutma,115/200 VAC 3 faz pylon (4. nesil jet uçağı uyumlu) → 28 VDC iç bara (%92); ram hava + fan,MPM AC'den doğrudan
+Bant içi kazanç,"5,0–8,0 dBi",en düşük 7 GHz'te
+Az HPBW,38–38°,18 GHz'te en dar
+Toplam kayıp (hat + marj + pol. + ek),"5,00 dB"
+Gereken / seçilen MPM çıkışı,"631,0 W / 635 W","flanşta, doymuş"
+Yükselteç,Mini-TWT + SSPA sürücü
+MPM DC (yayın) limiti,2595 W,"hesap ≈ 2593,3 W"
+MPM ısı (yayın),≈ 1958 W
+MPM kütle limiti,"11,6 kg"
+Kapsama (≥ 23 dBW),ön/arka koni ±24° (7 GHz'te ≈ ±25°),yan sektörler kapsanmaz (kullanıcı kararı)
+Sistem kütlesi / yayın DC,"≈ 39,2 kg / ≈ 2854 W",limit 30 kg / 1050 W
+Kaynak,Anten_Trade.xlsx (tools/anten_trade.py),aynı model: tools/anten_model.py
+Tabana göre değişiklik günlüğü (439 kayıt)
+Yer / ID,İşlem,Ayrıntı
+MPM-SA-002,değişti,en az 150 W CW → en az 635 W CW
+MPM-SA-002,deger yeniden yazıldı,≥635 W
+MPM-SA-002,not,Varyant JP4: Gerçek anten (127RH1) ile gereken çıkış 635 W (EHS-PA-002).
+MPM-SA-028,değişti,≤620 W → ≤2595 W
+MPM-SA-028,deger yeniden yazıldı,2595/120/80 W
+MPM-SA-030,not,Varyant JP4: Hesap verim ≈ %24.5 (sabit yükler düşük güçte oransal olarak büyür).
+MPM-SA-028,not,Varyant JP4: Kalibre DC modeli (TWT %33) ile hesap ≈ 2593 W.
+MPM-SA-037,değişti,"≤4,5 kg → ≤11,6 kg"
+MPM-SA-038,değişti,"≤3,0 L → ≤8,0 L"
+MPM-SA-073,değişti,"≥ 56 dB → ≥ 62,3 dB"
+MPM-SA-077,değişti,"≥ 46 dBm → ≥ 52,3 dBm"
+MPM-SA-077,değişti,"(≈ 40 W, TBR) → (≈ 169 W, TBR)"
+MPM-SA-087,değişti,≤ 45 A → ≤ 186 A
+MPM-LA-002,değişti,≥ 168 W → ≥ 712 W
+MPM-LA-003,değişti,≥ 200 W → ≥ 800 W
+MPM-LA-030,değişti,620/120/80 W → 2595/120/80 W
+MPM-LA-038,değişti,"≤ 4,5 kg → ≤ 11,6 kg"
+MPM-LA-039,değişti,"≤ 3,0 L → ≤ 8,0 L"
+MPM-LA-043,değişti,≈ 466 W → ≈ 1958 W
+MPM-LA-043,değişti,≈ 373 W → ≈ 1567 W
+MPM-LA-044,değişti,≥ 200 W CW → ≥ 800 W CW
+EHS-PA-107,değişti,≈ ≤ 19 dB → ≈ ≤ 13 dB
+EHS-PA-107,not,"Varyant JP4: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 62,3 ≈ 12,7 dB (Kosit_Butcesi B24)."
+MPM-LA-066,not,"Varyant JP4: Lineer kazanç 62,3 dB ile −47 dBm/MHz bant içi gürültü için zincir NF ≤ 5,2 dB gerekir."
+MPM-LA-072,değişti,"≥ 56 dB → ≥ 62,3 dB"
+MPM-LA-072,değişti,"≥ 46 dBm → ≥ 52,3 dBm"
+MPM-PA-002,değişti,≥ 168 W → ≥ 712 W
+MPM-PA-003,değişti,≥ 200 W CW → ≥ 800 W CW
+MPM-PA-004,değişti,≥ 200 W CW → ≥ 800 W CW
+MPM-PA-016,değişti,MPC-02 168 W'ta → MPC-02 712 W'ta
+MPM-PA-032,değişti,≤ 620 W → ≤ 2595 W
+MPM-PA-040,değişti,"(toplam ≤ 4,5 kg) → (toplam ≤ 11,6 kg)"
+MPM-PA-041,değişti,"(toplam ≤ 3,0 L) → (toplam ≤ 8,0 L)"
+MPM-PA-045,değişti,≈ 466 W → ≈ 1958 W
+MPM-PA-045,değişti,MPC-02 ≈ 350 W → MPC-02 ≈ 1455 W
+MPM-PA-072,değişti,"≥ 56 dB → ≥ 62,3 dB"
+MPM-PA-072,değişti,"≥ 46,5 dBm → ≥ 52,8 dBm"
+ALT-TWT-001,değişti,≥ 168 W → ≥ 712 W
+ALT-TWT-007,değişti,168 W'ta → 712 W'ta
+ALT-TWT-010,değişti,≥ 168 W → ≥ 712 W
+ALT-TWT-011,değişti,"7,5 mA → 17,8 mA"
+ALT-TWT-014,değişti,≤ 350 W → ≤ 1455 W
+ALT-TWT-016,değişti,"1,20 kg → 4,00 kg"
+ALT-TWT-016,değişti,"0,55 L → 2,30 L"
+ALT-TWT-029,değişti,"≥ 46,5 dBm → ≥ 52,8 dBm"
+ALT-EPC-001,değişti,"(−6,0 kV) → (−10,7 kV)"
+ALT-EPC-004,değişti,"≤ 69,5 W → ≤ 294,4 W"
+ALT-EPC-005,değişti,"≥ 9 kV → ≥ 16,0 kV"
+ALT-EPC-014,değişti,"0,95 kg → 3,00 kg"
+ALT-EPC-014,değişti,"0,65 L → 2,30 L"
+ALT-EPC-015,değişti,"≤ 70,6 W → ≤ 295,5 W"
+ALT-OUT-001,değişti,≥ 200 W CW → ≥ 800 W CW
+ALT-OUT-002,değişti,≥ 200 W CW → ≥ 800 W CW
+ALT-OUT-004,değişti,200 W → 800 W
+ALT-OUT-005,değişti,"≤ 18,3 W → ≤ 77,5 W"
+ALT-OUT-011,değişti,≥ 250 W → ≥ 1000 W
+ALT-OUT-011,değişti,(168 W kullanım) → (712 W kullanım)
+ALT-OUT-016,değişti,≥ 250 W → ≥ 1000 W
+ALT-LV-002,değişti,45 A → 186 A
+ALT-LV-002,değişti,620 W → 2595 W
+ALT-LV-021,değişti,≤ 45 A → ≤ 186 A
+ALT-LV-008,değişti,"0,45 kg → 1,30 kg"
+ALT-LV-008,değişti,"0,30 L → 0,80 L"
+MPM-LA-082,değişti,≤ 45 A → ≤ 186 A
+MPM-PA-082,değişti,≤ 45 A → ≤ 186 A
+ALT-LV-005,değişti,"620 W yayın akımında (≈ 22,1 A) → 2595 W yayın akımında (≈ 92,7 A)"
+ALT-LV-005,değişti,≤ 10 mΩ → ≤ 0 mΩ
+ALT-CHS-001,değişti,≈ 466 W → ≈ 1958 W
+ALT-CHS-009,değişti,"1,00 kg → 2,50 kg"
+ALT-CHS-009,değişti,"0,80 L → 1,90 L"
+MPM-PA-002,not,AÇIK KARAR K-JP4-07 (Varyant JP4): ≈ 712 W: mini-TWT sınıfının (≈ ≤ 250 W) üstünde; konvansiyonel TWT ve ayrı EPC gerekir.
+MPM-PA-007,not,"Varyant JP4: TWT doyum sürüşü ≈ 18,5 dBm: SSPA çıkışı yeniden boyutlandırılmalı."
+MPM-PA-045,değişti,"≤ 0,07 °C/W → ≤ 0,015 °C/W"
+ALT-TWT-014,değişti,"≤ 0,07 °C/W → ≤ 0,015 °C/W"
+ALT-CHS-001,değişti,"≤ 0,07 °C/W → ≤ 0,015 °C/W"
+MPM_Aktorler,toplu metin,≤620 W TX → ≤2595 W TX (1 hücre)
+MPM_Aktorler!ACT-02,model E,≥150 W CW (TBR); yansıyan güç MPM'e döner → ≥635 W CW (TBR); yansıyan güç MPM'e döner
+MPM_Aktorler!ACT-04,model E,~300 W ısı atımı TX'te (bkz. Guc_Butcesi) → ≈ 1958 W ısı atımı TX'te (bkz. Guc_Butcesi)
+MPM_LA_Arayuzler,toplu metin,≈ 466 W (yayın) → ≈ 1958 W (yayın) (1 hücre)
+MPM_PA_Butceler!B5,hücre,1.2 → 4.0
+MPM_PA_Butceler!C5,hücre,0.55 → 2.3
+MPM_PA_Butceler!B7,hücre,0.45 → 1.3
+MPM_PA_Butceler!C7,hücre,0.3 → 0.8
+MPM_PA_Butceler!B8,hücre,0.95 → 3.0
+MPM_PA_Butceler!C8,hücre,0.65 → 2.3
+MPM_PA_Butceler!B10,hücre,1 → 2.5
+MPM_PA_Butceler!C10,hücre,0.8 → 1.9
+MPM_PA_Butceler!B12,hücre,4.5 → 11.6
+MPM_PA_Butceler!C12,hücre,3 → 8.0
+MPM_PA_Butceler!G5,hücre,"PPM odaklı mini-TWT tipik 0,9–1,4 kg → Varyant JP4: TWT 712 W sınıfına ölçeklendi (TBR)"
+ALT_TWT_EPC_ICD!B4,hücre,-6 → -10.69
+ALT_TWT_EPC_ICD!B5,hücre,250 → 594
+ALT_TWT_EPC_ICD!G4,hücre,"Mini-TWT 6–18 GHz, 150–200 W sınıfı tipik −5…−7 kV → Varyant JP4: sabit perveans ölçeklemesi (V ∝ P^0,4, I ∝ P^0,6), TBR"
+EHS-SA-075,eklendi,Polarizasyon uyumsuzluğu
+EHS-LA-079,eklendi,Doğrusal polarizasyon (±45° eğik montaj) ve ERP zinciri
+EHS-PA-132,eklendi,TX anten besleme ve montaj açısı
+EHS-SA-004,not,AÇIK KARAR K-JP4-01 (Varyant JP4): Pod: eş zamanlı tehditler ön ve arka koniler arasında SPDT ile µs düzeyinde zaman paylaşımıyla karıştırılır; koni dışındaki t
+EHS-PA-036,metin yeniden yazıldı,"Ön ve arka TX antenleri pod burun ve kuyruk radomlarına, boresight azimutta 0° ve 180°, elevasyonda −5° (TBR) olacak şekilde yerleşmeli; doğrusal polarizasyonlu"
+EHS-PA-036,deger yeniden yazıldı,"≥ 5 dBi; 0°/180°, −5° (TBR); ≥ 800 W (TBR)"
+EHS-PA-036,not,Varyant JP4: Teorik 9 dBi / 90° × 45° anten yerine 127RH1; frekans taraması Anten_Trade.xlsx.
+EHS-PA-037,metin yeniden yazıldı,"Her TX anten (2 adet), besleme elemanları dahil ≤ 0,53 kg olmalı ve MTBF ≥ 50.000 saat olmalıdır."
+EHS-PA-037,deger yeniden yazıldı,"2 × 0,53 kg; 50.000 h"
+EHS-PA-098,not,Varyant JP4: 127RH1 tabandaki antenden büyük ve ağır; yerleşim ve kuplaj yeniden değerlendirilmeli.
+EHS-SA-002,not,"Varyant JP4: Ana hüzmede ERP 28,03 dBW (bant içi en düşük kazanç 5,0 dBi, 635 W, polarizasyon + ek kayıp 3,20 dB dahil)."
+EHS-PA-002,metin yeniden yazıldı,"MPM, tüm bant ve sıcaklık aralığında çıkış flanşında ≥ 635 W doymuş güç sağlamalı; bant içi değişim ≤ 3 dB p-p olmalıdır."
+EHS-PA-002,deger yeniden yazıldı,≥ 635 W
+EHS-PA-002,not,"Varyant JP4: PA_Butceler §1: en düşük kazanç 5,0 dBi, toplam kayıp 5,00 dB → gereken 631,0 W, seçilen 635 W (5 W'a yuvarlandı)."
+EHS-PA-013,değişti,≤ 620 W → ≤ 2595 W
+EHS-PA-013,deger yeniden yazıldı,≤ 2595 / ≤ 120 W
+EHS-PA-018,değişti,"≤ 4,5 kg → ≤ 11,6 kg"
+EHS-PA-021,değişti,≈ 466 W → ≈ 1958 W
+EHS-PA-033,değişti,≥ 200 W → ≥ 800 W
+EHS-PA-106,değişti,"≥ 56 dB → ≥ 62,3 dB"
+EHS-PA-106,not,Varyant JP4: Lineer üst sınır çıkış gücüyle ölçeklendi: 56 dB + 10·log(P/150).
+EHS-SA-022,not,AÇIK KARAR K-JP4-02 (Varyant JP4): Yayın toplamı ≈ 2856 W > 1050 W (MPM 2595 W).
+EHS-SA-023,not,"AÇIK KARAR K-JP4-02 (Varyant JP4): Sistem kütlesi ≈ 39,2 kg > 30 kg (TX antenleri 2 × 0,53 kg, MPM 11,6 kg)."
+PA_Butceler!B4,hücre,150 → 635
+PA_Butceler!B6,hücre,9 → 5.0
+PA_Butceler!G6,hücre,EHS-PA-036 — K-05 kapandı: ERP her antenin ana huzmesinde → Varyant JP4: 127RH1 bant içi en düşük kazanç (7 GHz); frekans taraması Anten_Trade.xlsx
+PA_Butceler!A13,hücre,None → Polarizasyon kaybı + ek kayıp (hibrit / adaptör)
+PA_Butceler!B13,hücre,None → 3.2
+PA_Butceler!C13,hücre,None → dB
+PA_Butceler!G13,hücre,"None → Varyant JP4: polarizasyon 3,00 dB + ek 0,2 dB"
+PA_Butceler!B9,hücre,=B5+B6-B7-B8 → =B5+B6-B7-B8-B13
+PA_Butceler!B16,hücre,90 → 37.9
+PA_Butceler!B17,hücre,45 → 37.9
+PA_Butceler!G16,hücre,Kadran genişliği; geçiş noktası −3 dB'de → Varyant JP4: en düşük kazançlı frekansta; 18 GHz'te ≈ 38°
+PA_Butceler!G17,hücre,9 dBi için gerekli; AÇIK KARAR K-06 → Varyant JP4: en düşük kazançlı frekansta; 18 GHz'te ≈ 38°
+PA_Butceler!B21,hücre,"=B5+B18-12*(30/B17)^2-B7-B8 → =B5+B6-MIN(12*(30/B17)^2,30)-B7-B8-B13"
+PA_Butceler!G20,hücre,Kayıp ≈ 12·(θ/HPBW)² dB; θ = 45° → Varyant JP4: gerçek kazanç (B6) ile; yan lob bölgesi 30 dB ile sınırlı
+PA_Butceler!B26,hücre,620 → 2595
+PA_Butceler!G26,hücre,"EHS-PA-013; kalibrasyon 2026-11-29: 515 → 620 W → Varyant JP4: EHS-PA-013 (2595 W, kalibre model)"
+PA_Butceler!C37,hücre,4.5 → 11.6
+PA_Butceler!C39,hücre,1 → 0.53
+PA_Butceler!G39,hücre,"EHS-PA-037 → Varyant JP4: anten 0,4 kg + besleme/adaptör payı 0,100 kg"
+Guc_Butcesi!B4,hücre,9 → 5.0
+Guc_Butcesi!D4,hücre,Geniş bant spiral/horn tipik; anten tedarikçisinden doğrulanmalı → Varyant JP4: 127RH1 bant içi en düşük kazanç
+Guc_Butcesi!B7,hücre,150 → 635
+Guc_Butcesi!B12,hücre,620 → 2595
+Guc_Butcesi!D12,hücre,"Kalibrasyon 2026-11-29: 515 → 620 W → Varyant JP4: MPM-SA-028 (2595 W, kalibre model)"
+Guc_Butcesi!A26,hücre,None → Polarizasyon + ek kayıp — girdi
+Guc_Butcesi!B26,hücre,None → 3.2
+Guc_Butcesi!C26,hücre,None → dB
+Guc_Butcesi!D26,hücre,"None → Varyant JP4: polarizasyon 3,00 dB + ek 0,2 dB"
+Guc_Butcesi!B15,hücre,=B3-B4+B5+B6 → =B3-B4+B5+B6+B26
+MPM_LA_Butceler!B4,hücre,150 → 635
+K-JP4-01,açık karar,Jet pod kapsaması: yalnız ön ve arka koni
+K-JP4-02,açık karar,Jet pod kütlesi ve askı
+K-JP4-03,açık karar,Jet pod soğutması (ram hava + fan)
+K-JP4-04,açık karar,Pylon güç arayüzü (4. nesil jet uçağı uyumlu)
+K-JP4-05,açık karar,Radom ve anten yerleşimi
+K-JP4-06,açık karar,Eğik polarizasyon jet yatışında
+K-JP4-07,açık karar,"Yüksek MPM gücü (635 W, konvansiyonel TWT)"
+K-JP4-08,açık karar,6–7 GHz bant boşluğu
+K-JP4-09,açık karar,Anten güç taşıma ve WRD650 adaptörü
+"EHS-SA,EHS-LA,EHS-PA",toplu metin,İHA'nın → uçağın (1 satır)
+"EHS-SA,EHS-LA,EHS-PA",toplu metin,İHA  → uçak  (5 satır)
+EHS-SA-006,değişti,MALE operasyon zarfında → jet operasyon zarfında
+EHS-SA-060,değişti,"gövde, kanat ve pervane gölgelemesi → gövde, kanat, kuyruk ve dış yük gölgelemesi"
+EHS-SA-024,değişti,[30.000 ft TBR] → [50.000 ft TBR]
+EHS-SA-024,deger yeniden yazıldı,0–50.000 ft (TBR)
+EHS-SA-024,not,"Varyant JP4: Kullanıcı kararı (2026-11-30): jet varyantı, gövde içi dağıtık; anten konfigürasyonu taban/V1/V2/V3 ile aynı"
+EHS-SA-025,değişti,"[−54 °C ile +55 °C, TBR] ortam → [−54 °C ile +71 °C, TBR] ortam"
+EHS-SA-025,not,AÇIK KARAR K-J-03 (Varyant JP4): Jet: yüksek hızda kinetik ısınma ve sıcak gün yer bekleme koşulu nedeniyle +71 °C (TBR).
+EHS-LA-025,değişti,0–30.000 ft → 0–50.000 ft
+EHS-PA-016,değişti,0–30.000 ft → 0–50.000 ft
+EHS-PA-041,değişti,0–30.000 ft → 0–50.000 ft
+EHS-LA-025,değişti,−54…+55 °C → −54…+71 °C
+EHS-PA-041,değişti,−54…+55 °C → −54…+71 °C
+EHS-SA-007,değişti,en az 24 saatlik → en az 8 saatlik (TBR)
+EHS-SA-007,deger yeniden yazıldı,≥ 8 saat (TBR)
+EHS-SA-007,not,Varyant JP4: Jet görevi (havada ikmal dahil) MALE'den kısa; 24 → 8 saat (TBR).
+EHS-LA-008,değişti,en az 24 saatlik → en az 8 saatlik
+EHS-LA-008,deger yeniden yazıldı,≥ 8 saat
+EHS-PA-016,değişti,24 saatlik görev → 8 saatlik görev
+EHS-PA-041,değişti,24 saatlik görev → 8 saatlik görev
+EHS-SA-027,değişti,"(pervaneli uçak titreşim kategorisi) → (jet uçak titreşim kategorisi, Kategori 12, TBR)"
+EHS-SA-027,not,AÇIK KARAR K-J-02 (Varyant JP4): Top yerleşimine göre MIL-STD-810H 519.8 (top atışı titreşimi) eklenebilir.
+EHS-PA-056,değişti,"(her eksen 3 g, TBR) → (her eksen 9 g, TBR)"
+EHS-PA-056,değişti,"(her eksen 4,5 g, TBR) → (her eksen 13,5 g, TBR)"
+MPM-SA-050,değişti,"(3 g, TBR) → (9 g, TBR)"
+MPM-SA-050,değişti,"(4,5 g, TBR) → (13,5 g, TBR)"
+MPM-SA-050,not,AÇIK KARAR K-J-02 (Varyant JP4): 9 g'de TWT ışın odaklaması ve helix akımı ALT-TWT-020 ile doğrulanmalı.
+ALT-TWT-020,değişti,3 g operasyonel ivmede → 9 g operasyonel ivmede
+ALT-TWT-020,değişti,3 g; → 9 g;
+ALT-CHS-015,değişti,"4,5 g → 13,5 g"
+ALT-EPC-019,değişti,"4,5 g → 13,5 g"
+MPM-SA-032,baslik yeniden yazıldı,Jet irtifa
+MPM-SA-033,baslik yeniden yazıldı,Jet ortam
+MPM-SA-034,baslik yeniden yazıldı,Jet ortam
+MPM-SA-035,baslik yeniden yazıldı,Jet ortam
+MPM-SA-034,değişti,"MALE pervaneli platform titreşim profilinde (MIL-STD-810H Yöntem 514.8, Kategori 13 — pervaneli uçak, uyarlanmış) → jet platform titreşim profilinde (MIL-STD-810H Yöntem 514.8, Kategori 12 — jet uçak, uyarlanmış)"
+MPM-LA-035,değişti,Kat. 13 → Kat. 12
+MPM-PA-037,değişti,Kat. 13 → Kat. 12
+ALT-TWT-015,değişti,Kat. 13 → Kat. 12
+ALT-CHS-004,değişti,ve pervane geçiş frekansı harmoniklerinden uzak tutulmalıdır → ve jet titreşim profilinin (Kat. 12) tepe bölgelerinden uzak tutulmalıdır
+MPM-SA-032,not,Varyant JP4: Jet tavanı ≈ 50.000 ft (TBR); 55.000 ft sınırı korunur.
+EHS-SA,toplu metin,±30° yatış zarfında → ±60° yatış zarfında (TBR) (1 satır)
+EHS-SA,toplu deger,yatış ±30° → yatış ±60° (TBR) (1 satır)
+EHS-SA-013,not,AÇIK KARAR K-J-01 (Varyant JP4): İnsanlı jette YKİ veri bağı yerine kokpit kontrol arayüzü; insansız jette (UCAV) aynen kalır.
+EHS-SA-028,not,"AÇIK KARAR K-J-01 (Varyant JP4): Jet çevre profilinde (titreşim, sıcaklık) MTBF tahmini yeniden yapılmalı."
+EHS-SA-057,not,"AÇIK KARAR K-J-04 (Varyant JP4): Jet kurban alıcı listesi (ateş kontrol radarı, IFF, TACAN, veri bağı) platformla güncellenmeli."
+MPM_Aktorler,toplu metin,MALE İHA güç bütçesi kısıtlı → Jet güç bütçesi (28 VDC; 115 VAC mevcut) (1 hücre)
+MPM_Aktorler,toplu metin,Pervaneli MALE titreşim spektrumu → Jet titreşim spektrumu (514.8 Kat. 12) ve 9 g ivme (1 hücre)
+OA_Varliklar,toplu metin,İHA'mız → uçağımız (jet) (1 hücre)
+OA_Varliklar,toplu metin,İHA'lar → uçaklar (1 hücre)
+OA_Varliklar,toplu metin,İHA → uçak (1 hücre)
+OA_Kabiliyetler,toplu metin,İHA → uçak (1 hücre)
+OA_Faaliyetler,toplu metin,İHA → uçak (1 hücre)
+OA_Senaryolar,toplu metin,İHA → uçak (1 hücre)
+OA_Varliklar!OE-01,model C,"Görevi icra eden, korunan platform → Görevi icra eden, korunan platform (jet; insanlı veya insansız, TBR K-J-01)"
+OA_Varliklar!OE-02,model B,YKİ / Operatör → Pilot / görev bilgisayarı (insansız jette YKİ / operatör)
+OA_Kabiliyetler,toplu metin,Operatör kontrolünde → Pilot / operatör kontrolünde (1 hücre)
+OA_Senaryolar!OS-05,model B,YKİ ile veri bağı kaybı → YKİ ile veri bağı kaybı (yalnız insansız jet; insanlıda pilot kontrolü sürer)
+OA_Senaryolar!OS-06,model B,"Yüksek irtifada uzun süreli karıştırma → Yüksek irtifa / yüksek hızda karıştırma (jet zarfı: 50.000 ft, +71 °C, TBR)"
+OA_Senaryolar!OS-11,model satırı eklendi,"Manevra sırasında karıştırma (±60° yatış, 9 g; jet)"
+OA_Modlar,toplu metin,YKİ komutu → pilot / YKİ komutu (2 hücre)
+PA_Bilesenler,toplu metin,İHA görev bilgisayarı / YKİ → uçak görev bilgisayarı (insansızda YKİ) (1 hücre)
+MPM_Aktorler!ACT-03,model D,MIL-STD-704F 28 VDC (TBR; 270 VDC alternatif) → MIL-STD-704F 28 VDC (4. nesil jet uçağı: 28 VDC ve 115/200 VAC 3 faz 400 Hz mevcut; 270 VDC yok)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu kapsam,MALE'ye özgü → Jet'e özgü (213 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu kgerekce,MALE'ye özgü → jet'e özgü (184 satır)
+EHS-SA-006,kgerekce yeniden yazıldı,OS-06 jet operasyon zarfı
+EHS-SA-007,kgerekce yeniden yazıldı,"Jet görev süresi (8 h, TBR)"
+EHS-SA-024,kgerekce yeniden yazıldı,Jet operasyon irtifası
+EHS-SA-025,kgerekce yeniden yazıldı,Jet sıcaklık zarfı
+EHS-SA-026,kgerekce yeniden yazıldı,Jet pod soğutması (ram hava + fan)
+EHS-SA-027,kgerekce yeniden yazıldı,"Jet harici yük titreşimi, jet ivmeleri (9 g)"
+EHS-SA-013,kgerekce yeniden yazıldı,İnsansız platform: YKİ veri bağı kaybı (insanlı jette kokpit)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu kgerekce,MALE → jet (14 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,"MALE dayanımı (24 saat ve üzeri) → Jet görev süresi (havada ikmalle, TBR) (1 satır)"
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,MALE dayanımı → Jet görev süresi (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,İHA elektrik sistemi → Uçak elektrik sistemi (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,İHA güç bütçesi → Uçak güç bütçesi (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,MALE operasyon zarfı → Jet operasyon zarfı (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,"MALE çevre koşulları (yerde sıcak, irtifada soğuk) → Jet çevre koşulları (yerde sıcak, kinetik ısınma, irtifada soğuk) (1 satır)"
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,Kompozit gövdeli İHA'da → Kompozit veya metal gövdeli uçakta (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,İHA paketinin → uçak paketinin (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,MALE ortamı → Jet ortamı (3 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,MALE platform DC barası (270 VDC alternatifi TBR). → Jet platform 28 VDC barası (4. nesil jet uçağı: 115/200 VAC 3 faz da mevcut; 270 VDC yok). (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,MALE tavan irtifası → Jet tavan irtifası (≈ 50.000 ft) (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,MALE faydalı yük kütle bütçesi. → Jet faydalı yük / istasyon kütle bütçesi. (1 satır)
+K-J-01,açık karar,Jet platformu ve ortam değerleri
+K-J-02,açık karar,Yüksek ivme ve titreşimde TWT
+K-J-03,açık karar,Jet pod soğutması ve sıcak ortam
+K-J-04,açık karar,Kurban alıcılar ve pod–platform izolasyonu (jet)
+EHS-SA-003,deger yeniden yazıldı,Ön/arka koni ±24° (TBR); yanlar yok
+EHS-SA-003,metin yeniden yazıldı,"EH podu, burun (0°) ve kuyruk (180°) radomlarındaki iki TX anten ile ön ve arka konilerde, boresight etrafında azimut ve elevasyonda en az ±24° (TBR; 7 GHz'te ≈"
+EHS-SA-003,not,"Varyant JP4: Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka sektör); JP1 = J1 anteni, JP4 "
+EHS-LA-003,deger yeniden yazıldı,Ön/arka koni ±24°
+EHS-LA-003,metin yeniden yazıldı,"RF Dağıtım ve Işıma (LC-04), RF'yi iki TX antenden (ön 0°, arka 180°) seçilen birine yönlendirmeli; ön ve arka konilerde kapsama sağlamalıdır."
+EHS-SA-031,deger yeniden yazıldı,≥ 23 dBW (±24° koni)
+EHS-SA-031,metin yeniden yazıldı,"EH sistemi, çalışma bandının tamamında, ön ve arka konilerin içinde (boresight ±24°, azimut ve elevasyon, TBR) en az 23 dBW ERP sağlamalıdır."
+EHS-LA-030,değişti,asal düzlem kenarlarında → ön/arka koni kenarlarında (±24°)
+EHS-PA-045,metin yeniden yazıldı,"Her TX anten, 6–18 GHz bant minimumunda, boresight ±24° (azimut ve elevasyon) noktalarında ≥ 0,0 dBi kazanç sağlamalıdır."
+EHS-PA-045,deger yeniden yazıldı,"≥ 0,0 dBi (±24°)"
+EHS-PA-045,not,"Varyant JP4: Gerekli: 23 − (28,03 dBW − 5,00 dB) ≈ −0,03 dBi. 127RH1 7 GHz'te ±24°'de ≈ 0,2 dBi (en kötü frekans)."
+EHS-SA-003,not,AÇIK KARAR K-JP4-01 (Varyant JP4): Azimutun ≈ %27–34'i ≥ 23 dBW (ön + arka koni); yan tehditler karıştırılamaz.
+EHS-SA-031,not,AÇIK KARAR K-JP4-01 (Varyant JP4): Azimutun ≈ %27–34'i ≥ 23 dBW (ön + arka koni); yan tehditler karıştırılamaz.
+EHS-SA-072,deger yeniden yazıldı,Ön/arka ±60° (TBR); yön sektör düzeyinde
+EHS-SA-072,metin yeniden yazıldı,"EH sistemi, 6–18 GHz'te (TBR: 2–18 GHz) tehdit radarlarını ön ve arka sektörlerde (boresight ±60°, TBR) algılamalı, görev verisindeki tehdit kütüphanesine göre "
+EHS-SA-072,not,"Varyant JP4: Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka sektör); JP1 = J1 anteni, JP4 "
+EHS-SA-072,not,AÇIK KARAR K-JP4-01 (Varyant JP4): Pod varyantında RWR ikincil görev: amacı karıştırmanın ön/arka anten seçimini beslemek.
+EHS-LA-072,deger yeniden yazıldı,Ön/arka ±60°; sektör
+EHS-LA-072,metin yeniden yazıldı,"LC-11 tehditleri ön ve arka sektörlerde (±60°, TBR) algılamalı, kimliklendirmeli, sektörünü (ön/arka) belirlemeli ve tehdit dosyasını LC-01'e vermelidir."
+EHS-PA-119,deger yeniden yazıldı,Ön/arka; sektör düzeyi
+EHS-PA-119,metin yeniden yazıldı,"RWR LRU, PC-10 antenleriyle 6–18 GHz'te ön ve arka sektörlerde (±60°, TBR) tehdit algılama, kimliklendirme ve sektör (ön/arka) belirleme yapmalıdır."
+EHS-PA-120,deger yeniden yazıldı,"2 × 0,3 kg"
+EHS-PA-120,metin yeniden yazıldı,"RWR antenleri (2 adet, ön ve arka, TBR) her biri boresight ±60° kapsama sağlamalı; her biri ≤ 0,3 kg (TBR) ve MTBF ≥ 100.000 h olmalıdır."
+EHS-PA-033,değişti,dört antenin her birine → iki antenin (ön/arka) her birine
+EHS-PA-033,değişti,SP4T → SPDT
+EHS-PA-033,değişti,"≤ 1,5 dB → ≤ 0,8 dB"
+EHS-PA-034,metin yeniden yazıldı,"RF Anahtar (SPDT), iki TX anten (ön/arka) arasındaki geçişi ≤ 50 µs içinde yapmalıdır."
+EHS-PA-035,deger yeniden yazıldı,"5/5 W; 1,5 kg; 30.000 h"
+EHS-PA-035,metin yeniden yazıldı,"RF Anahtar (SPDT) ve kablolama; ≤ 5/5 W tüketmeli, ≤ 1,5 kg olmalı ve MTBF ≥ 30.000 saat olmalıdır."
+EHS-SA-062,değişti,"≤ 1,5 dB → ≤ 0,8 dB"
+EHS-PA-100,değişti,"≤ 1,5 dB → ≤ 0,8 dB"
+EHS-PA-100,değişti,ECS havası → pod soğutma havası
+EHS-SA-060,değişti,"gövde, kanat, kuyruk ve dış yük gölgelemesi → pod radomları, pylon, kanat, gövde ve dış yük gölgelemesi"
+EHS-SA-060,not,"AÇIK KARAR K-JP4-05 (Varyant JP4): Pod: TX, RX ve RWR antenleri aynı pod içinde; ön/arka izolasyon pod içinde sağlanmalı."
+EHS-SA-021,deger yeniden yazıldı,"115/200 VAC 3 faz 400 Hz, MIL-STD-704F"
+EHS-SA-021,metin yeniden yazıldı,"EH podu, pylon üzerinden (MIL-STD-1760 sınıfı umbilikal, TBR) MIL-STD-704F uyumlu 115/200 VAC 3 faz 400 Hz bara ile beslenebilmelidir; arayüz 4. nesil jet uçağı"
+EHS-SA-021,not,"Varyant JP4: Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka sektör); JP1 = J1 anteni, JP4 "
+EHS-SA-021,not,"AÇIK KARAR K-JP4-04 (Varyant JP4): Işımada ≈ 2856 W → ≈ 8,7 A/faz (MIL-STD-1760 sınıf I primer AC ≈ 10 A/faz, TBR)."
+EHS-SA-022,değişti,28 VDC baradan → pylon güç barasından (115/200 VAC 3 faz 400 Hz)
+EHS-LA-022,deger yeniden yazıldı,115 VAC 3 faz → 28 VDC; ≥ %92
+EHS-LA-022,metin yeniden yazıldı,"Güç Yönetimi (LC-07), 115/200 VAC 3 faz 400 Hz pylon gücünü 28 VDC iç baraya ≥ %92 verimle dönüştürmeli ve korumalı olarak tüm LC'lere dağıtmalıdır; LC-03'e 115"
+EHS-PA-038,deger yeniden yazıldı,≥ %92; ≤ 21 / ≤ 20 W
+EHS-PA-038,metin yeniden yazıldı,"Pod güç modülü (PC-07), 115/200 VAC 3 faz 400 Hz pylon gücünü 28 VDC iç baraya ≥ %92 verimle dönüştürmeli ve korumalı dağıtmalı, MPM için 115/200 VAC 3 faz kont"
+EHS-PA-039,deger yeniden yazıldı,"3,5 kg; 20.000 h"
+EHS-PA-039,metin yeniden yazıldı,"Pod güç modülü ≤ 3,5 kg olmalı ve MTBF ≥ 20.000 saat olmalıdır."
+EHS-SA-026,deger yeniden yazıldı,Ram hava + fan; ECS yok
+EHS-SA-026,metin yeniden yazıldı,"EH podu, ram hava girişi ve dahili fanlarla (yerde ve düşük hızda fanla) EHS-SA-006 ve EHS-SA-024 koşullarında, platform ECS'ine ihtiyaç duymadan çalışabilmelid"
+EHS-SA-026,not,"Varyant JP4: Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka sektör); JP1 = J1 anteni, JP4 "
+EHS-SA-026,not,AÇIK KARAR K-JP4-03 (Varyant JP4): Işımada pod ısısı ≈ 2220 W.
+EHS-LA-026,metin yeniden yazıldı,"Termal Yönetim (LC-08), tüm LC'lerin ısısını pod soğutma havasına (ram hava + fan) aktarmalıdır."
+EHS-PA-021,değişti,ECS havasına → pod soğutma havasına (ram hava + fan)
+EHS-PA-040,deger yeniden yazıldı,Ram hava + fan; ≤ 40/10 W; ≤ 11 kg
+EHS-PA-040,metin yeniden yazıldı,"Pod yapısı ve soğutma sistemi (PC-08: gövde, radomlar, askı kulakları, ram hava girişi, fanlar, kanallar) soğutma havasını tüm LRM'lere dağıtmalı; fanlar Işıma'"
+EHS-SA-027,değişti,"(jet uçak titreşim kategorisi, Kategori 12, TBR) → (jet uçağı harici yük taşıma / captive carry titreşimi, TBR)"
+EHS-SA-023,değişti,"EH sisteminin RWR dahil toplam kütlesi 30 kg'ı (TBR) → EH podunun RWR, yapı, radomlar ve soğutma dahil toplam kütlesi 30 kg'ı (TBR)"
+EHS-SA-023,deger yeniden yazıldı,"≤ 30 kg (pod, RWR dahil)"
+EHS-SA-076,eklendi,Harici yük (pod) entegrasyonu
+EHS-LA-080,eklendi,Pod yapısı ve askı arayüzü
+EHS-PA-133,eklendi,"Pod yapısı, askı ve atım"
+MPM-SA-034,not,"AÇIK KARAR K-JP4-03 (Varyant JP4): Pod varyantı: MPM harici yük taşıma titreşimine maruz (MIL-STD-810H 514.8, TBR) ve ECS yerine pod soğutma havasıyla soğutulur"
+PA_Butceler!A6,hücre,"Anten kazancı, ana huzme, bant min. (PC-05/06, 4 anten) → Anten kazancı, ana huzme, bant min. (PC-05/06, 2 anten)"
+PA_Butceler!A7,hücre,"RF anahtar + kablo kaybı, 18 GHz (PC-04) → RF anahtar (SPDT) + kablo kaybı, 18 GHz (PC-04)"
+PA_Butceler!B7,hücre,1.5 → 0.8
+PA_Butceler!G7,hücre,"EHS-PA-033 → Varyant JP4: SPDT ≈ 0,4 dB + ≈ 0,5 m kablo ≈ 0,4 dB (EHS-PA-033, TBR); radom kaybı marjdan (K-JP4-05)"
+PA_Butceler!A14,hücre,"2) Kapsama: 4 anten (FR/FL/AR/AL), bilgi amaçlı ERP → 2) Kapsama: 2 anten (ön/arka), bilgi amaçlı ERP"
+PA_Butceler!B15,hücre,4 → 2
+PA_Butceler!G15,hücre,"K-05: boresight ±45°, ±135°; her kadran 360/4 = 90° → Varyant JP4: burun 0°, kuyruk 180°; yan sektörler kapsanmaz (kullanıcı kararı)"
+PA_Butceler!A20,hücre,"Kadran sınırında (geçiş noktası) ERP → Koni sınırında (boresight ±24°, azimut) ERP"
+PA_Butceler!B20,hücre,"=B5+B18-12*((180/B15)/B16)^2-B7-B8 → =B5+B6-MIN(12*(24/B16)^2,30)-B7-B8-B13"
+PA_Butceler!G20,hücre,"Varyant JP4: gerçek kazanç (B6) ile; yan lob bölgesi 30 dB ile sınırlı → Varyant JP4: en düşük kazançlı frekansta; en kötü 7 GHz'te ≈ 23,2 dBW"
+PA_Butceler!A21,hücre,"El ±30° kenarında ERP → Koni sınırında (boresight ±24°, elevasyon) ERP"
+PA_Butceler!B21,hücre,"=B5+B6-MIN(12*(30/B17)^2,30)-B7-B8-B13 → =B5+B6-MIN(12*(24/B17)^2,30)-B7-B8-B13"
+PA_Butceler!G21,hücre,EHS-SA-031 / EHS-PA-045. Köşe (Az ±45° + El ±30°) ≈ 20 dBW: asal düzlem gereksiniminin dışında → EHS-SA-031 / EHS-PA-045 (pod koni)
+PA_Butceler!B24,hücre,90 → 70
+PA_Butceler!C24,hücre,80 → 60
+PA_Butceler!D24,hücre,80 → 60
+PA_Butceler!B27,hücre,10 → 5
+PA_Butceler!C27,hücre,5 → 5
+PA_Butceler!D27,hücre,5 → 5
+PA_Butceler!G24,hücre,"TBR: RWR alıcıları + görev yöneticisi (K-12) → Varyant JP4: 2 kanallı RWR (ön/arka), TBR"
+PA_Butceler!A27,hücre,PC-04 RF Anahtar → PC-04 RF Anahtar (SPDT)
+PA_Butceler!A28,hücre,PC-07 PDU iç kaybı → PC-07 güç modülü kaybı + PC-08 fanlar
+PA_Butceler!B28,hücre,"30 → =ROUND(((B24+B25+B27)+40)/0.92-(B24+B25+B27),0)"
+PA_Butceler!C28,hücre,"5 → =ROUND(((C24+C25+C27)+10)/0.92-(C24+C25+C27),0)"
+PA_Butceler!D28,hücre,"5 → =ROUND(((D24+D25+D27)+5)/0.92-(D24+D25+D27),0)"
+PA_Butceler!G28,hücre,"EHS-PA-038 → Varyant JP4: 115 VAC 3 faz→28 VDC %92 verim; fanlar 40/10/5 W; MPM AC'den doğrudan (modül dışı) (EHS-PA-038, EHS-PA-040)"
+PA_Butceler!C35,hücre,5.5 → 4.5
+PA_Butceler!G35,hücre,"TBR: RWR LRU görev yöneticisi dahil (K-12) → Varyant JP4: 2 kanallı RWR LRM, TBR"
+PA_Butceler!A38,hücre,PC-04 RF Anahtar (SP4T) + kablolama → PC-04 RF Anahtar (SPDT) + kablolama
+PA_Butceler!C38,hücre,3.5 → 1.5
+PA_Butceler!A39,hücre,PC-05/06 TX Anten (FR/FL/AR/AL) → PC-05/06 TX Anten (ön/arka)
+PA_Butceler!B39,hücre,4 → 2
+PA_Butceler!A40,hücre,PC-07 PDU → PC-07 Pod güç modülü (115 VAC 3 faz→28 VDC)
+PA_Butceler!C40,hücre,2.4 → 3.5
+PA_Butceler!A41,hücre,"PC-08 Montaj/Soğutma → PC-08 Pod yapısı, radomlar, soğutma"
+PA_Butceler!C41,hücre,2 → 11
+PA_Butceler!G41,hücre,"EHS-PA-040 → Varyant JP4: gövde, radomlar, askı, ram hava girişi, fanlar (EHS-PA-040, TBR)"
+PA_Butceler!A43,hücre,"Sistem limiti (EHS-SA-023, RWR dahil) → Sistem limiti (EHS-SA-023, pod, RWR dahil)"
+PA_Butceler!B70,hücre,1.6 → 1.0
+PA_Butceler!A70,hücre,PC-09 + PC-10 anten kütlesi (kg) → PC-09 + PC-10 anten kütlesi (kg): 2 Jammer RX + 2 RWR (pod)
+PA_Butceler!A72,hücre,"Kütle kontrolü (≤ 30 kg) → Kütle kontrolü (≤ 30 kg, EHS-SA-023)"
+Guc_Butcesi!B5,hücre,1.5 → 0.8
+Guc_Butcesi!D5,hücre,"~1 m düşük kayıplı kablo + konnektörler → Varyant JP4: SPDT + ≈ 0,5 m kablo (pod)"
+PA_Bilesenler!PC-01,model B,RWR LRU (RWR/ESM + sistem görev yöneticisi) → RWR LRM (RWR/ESM + sistem görev yöneticisi; 2 kanal ön/arka)
+PA_Bilesenler!PC-01,model D,LRU → LRM (pod içinde)
+PA_Bilesenler!PC-01,model E,"PC-10 RWR antenleri, uçak görev bilgisayarı (insansızda YKİ), tüm LRU'lar (kontrol), MPM (darbe işareti), PC-07 PDU (veri) → PC-10 RWR antenleri, uçak görev bil"
+PA_Bilesenler!PC-02,model D,LRU → LRM (pod içinde)
+PA_Bilesenler!PC-03,model D,LRU — Model 2'de CI → LRM (pod içinde) — Model 2'de CI
+PA_Bilesenler!PC-04,model B,RF Anahtar (SP4T) ve Kablolama → RF Anahtar (SPDT) ve kısa kablolama
+PA_Bilesenler!PC-04,model D,LRU + kablo → LRM (pod içinde)
+PA_Bilesenler!PC-04,model E,"MPM, dört TX anten (FR/FL/AR/AL), RWR-GY (anahtar komutu) → MPM, iki TX anten (ön/arka), RWR-GY (anahtar komutu)"
+PA_Bilesenler!PC-05,model B,"TX Anten — Ön, 2 adet: FR (+45°), FL (−45°) → TX Anten — Ön, 1 adet (burun radomu, 0°, −5° depresyon TBR); CAES/Frontgrade 127RH1 EW hornu, WRD650–koaks adaptör"
+PA_Bilesenler!PC-05,model D,LRU → LRM (pod içinde)
+PA_Bilesenler!PC-06,model B,"TX Anten — Arka, 2 adet: AR (+135°), AL (−135°) → TX Anten — Arka, 1 adet (kuyruk radomu, 180°, −5° depresyon TBR); CAES/Frontgrade 127RH1 EW hornu, WRD650–koak"
+PA_Bilesenler!PC-06,model D,LRU → LRM (pod içinde)
+PA_Bilesenler!PC-07,model B,"Güç Dağıtım Birimi (PDU, SSPC kanallı, izlemeli) → Pod güç modülü (115/200 VAC 3 faz 400 Hz → 28 VDC, %92; SSPC kanallı, izlemeli)"
+PA_Bilesenler!PC-07,model D,LRU → LRM (pod içinde)
+PA_Bilesenler!PC-07,model E,"Platform 28 VDC barası, tüm PC'ler (güç), PC-01 RWR-GY (veri: kanal durumu/komut), platform 'EH güç kes' ayrığı → Pylon 115/200 VAC 3 faz 400 Hz (MIL-STD-1760 s"
+PA_Bilesenler!PC-08,model B,"Montaj / Soğutma Arayüzü → Pod yapısı: gövde, burun/kuyruk radomları, askı kulakları, ram hava girişi ve fanlar"
+PA_Bilesenler!PC-08,model D,Yapısal → Aracı seviyesinde tek LRU (yapı)
+PA_Bilesenler!PC-08,model E,"Platform ECS hava kanalı, tüm LRU'lar → Platform pylonu (askı, sway-brace, umbilikal), ram hava, tüm LRM'ler (montaj, soğutma havası)"
+PA_Bilesenler!PC-09,model B,"Jammer RX antenleri (2 adet ön/arka, TBR) → Jammer RX antenleri (2 adet ön/arka, pod içinde, TBR)"
+PA_Bilesenler!PC-09,model D,Gövde antenleri → LRM (pod içinde)
+PA_Bilesenler!PC-10,model B,"RWR antenleri (4 adet, 360°, TBR) → RWR antenleri (2 adet ön/arka, her biri ±60°, TBR)"
+PA_Bilesenler!PC-10,model D,Gövde antenleri → LRM (pod içinde)
+LA_Bilesenler!LC-04,model D,"PC-04 RF Anahtar (SP4T)/Kablolama; PC-05 Ön Antenler (FR, FL); PC-06 Arka Antenler (AR, AL) → PC-04 RF Anahtar (SPDT)/kablolama; PC-05 Ön anten (burun); PC-06 A"
+LA_Bilesenler!LC-07,model D,PC-07 Güç Dağıtım Birimi → PC-07 Pod güç modülü (115/200 VAC 3 faz 400 Hz → 28 VDC)
+LA_Bilesenler!LC-08,model D,PC-08 Montaj/Soğutma Arayüzü; her PC'nin ısı yolu → PC-08 Pod yapısı ve soğutma (ram hava + fan); her LRM'nin ısı yolu
+LA_Fonksiyonlar!LF-05,model C,RF'nin dört TX antenden (FR/FL/AR/AL) birine yönlendirilmesi ve ışınması → RF'nin iki TX antenden (ön/arka) birine yönlendirilmesi ve ±45° eğik doğrusal polariz
+LA_Fonksiyonlar!LF-09,model C,"28 VDC primer gücün kanal bazında koruması, dağıtımı, sıralaması, izlenmesi ve uzaktan kontrolü → 115/200 VAC 3 faz 400 Hz pylon gücünün 28 VDC iç baraya dönüşt"
+LA_Fonksiyonlar!LF-10,model C,Dağıtılan ısının platform soğutmasına aktarılması → Dağıtılan ısının pod soğutmasına (ram hava + fan) aktarılması
+LA_Fonksiyonlar!LF-14,model C,"6–18 GHz tehdit radarlarının 360° algılanması, kimliklendirilmesi ve yön bulma; jammer/MPM arızasında uyarının sürmesi → 6–18 GHz tehdit radarlarının ön ve arka"
+OA_Varliklar!OE-01,model D,None → Pod varyantı: EH sistemi harici yük (pod) olarak taşınır; karıştırma ve algılama yalnız ön ve arka (kullanıcı kararı 2026-11-30)
+OA_Faaliyetler!OA-01,model E,"Yok (RWR LRU, EH sistemi içinde — K-12) → Yok (RWR LRM, pod içinde); pod varyantında yalnız ön/arka sektör, yön sektör düzeyinde"
+MPM_Aktorler!ACT-04,model B,Soğutma Ortamı (platform soğuk plaka veya pod hava akışı) → Soğutma Ortamı (pod ram hava + fan)
+MPM_Aktorler!ACT-04,model F,Yüksek irtifada hava yoğunluğu düşük → hava soğutması zayıf → Pod ram hava + fan; yerde ve düşük hızda fan (K-JP4-03)
+MPM_Aktorler!ACT-08,model F,Jet titreşim spektrumu (514.8 Kat. 12) ve 9 g ivme → Pod yapısı; harici yük taşıma titreşimi (K-JP4-02)
+EHS-PA-013,değişti,"28 VDC MIL-STD-704F ile çalışmalı → MIL-STD-704F 115/200 VAC 3 faz 400 Hz ile çalışmalı (güç faktörü ≥ 0,95, TBR)"
+EHS-PA-013,değişti,tüketmelidir. → tüketmelidir (gerçek güç).
+MPM-SA-027,deger yeniden yazıldı,115/200 VAC 3 faz 400 Hz
+MPM-SA-027,metin yeniden yazıldı,"MPM, MIL-STD-704F 115/200 VAC 3 faz 400 Hz primer güçle (normal, anormal ve acil durum limitleri) çalışacak; güç faktörü ≥ 0,95 (TBR) olacaktır."
+MPM-SA-027,not,"AÇIK KARAR K-JP4-07 (Varyant JP4): 28 VDC'de ≈ 93 A gerekirdi; 115/200 VAC 3 fazda ≈ 7,9 A/faz."
+MPM-SA-028,değişti,"MPM DC giriş gücü → MPM giriş gücü (115 VAC, gerçek güç)"
+MPM-SA-086,değişti,28 VDC girişinin ani kesilmesinde → 115/200 VAC girişinin (bir veya daha çok fazın) ani kesilmesinde
+MPM-SA-087,deger yeniden yazıldı,≤ 22 A tepe/faz; ≤ 10 ms
+MPM-SA-087,metin yeniden yazıldı,"MPM'in açılış ani akımı faz başına tepe değeri ≤ 22 A (≈ 2× nominal tepe, TBR) ve nominal akıma oturma süresi ≤ 10 ms (TBR) olacaktır."
+MPM-LA-029,deger yeniden yazıldı,115/200 VAC 3 faz
+MPM-LA-029,metin yeniden yazıldı,"MLC-04, MIL-STD-704F 115/200 VAC 3 faz 400 Hz normal, anormal ve acil limitlerinde çalışmalı, güç faktörünü düzeltmeli ve ani akımı sınırlamalıdır."
+MPM-LA-082,deger yeniden yazıldı,≤ 22 A/faz; ≤ 10 ms
+MPM-LA-082,metin yeniden yazıldı,MLC-04 açılış ani akımını faz başına ≤ 22 A tepe ve ≤ 10 ms oturma süresiyle sınırlamalıdır.
+MPM-PA-031,deger yeniden yazıldı,704F AC; ≤ 2× nominal
+MPM-PA-031,metin yeniden yazıldı,"MPC-04, MIL-STD-704F 115/200 VAC 3 faz 400 Hz normal/anormal/acil limitlerinde çalışmalı; ani akımı ≤ 2× nominal tepe akımla sınırlamalıdır."
+MPM-PA-033,değişti,MPC-04 hold-up kondansatörü → MPC-04 hold-up kondansatörü (PFC çıkış barasında)
+MPM-PA-056,değişti,MPC-04 (28 VDC) → MPC-04 (115/200 VAC 3 faz)
+MPM-PA-082,deger yeniden yazıldı,≤ 22 A/faz; ≤ 10 ms
+MPM-PA-082,metin yeniden yazıldı,MPC-04 ani akım elemanı açılışta faz başına ≤ 22 A tepe ve ≤ 10 ms oturma süresi sağlamalıdır.
+ALT-LV-001,deger yeniden yazıldı,704F AC
+ALT-LV-001,metin yeniden yazıldı,"Giriş bölümü MIL-STD-704F 115/200 VAC 3 faz 400 Hz normal, anormal ve acil durum geçişlerinde hasarsız çalışmalı; faz kaybına ve ters faz sırasına hasarsız daya"
+ALT-LV-002,deger yeniden yazıldı,≤ 22 A/faz
+ALT-LV-002,metin yeniden yazıldı,"Açılışta ani akım faz başına ≤ 2 × nominal tepe (≈ 22 A; 2595 W / (√3 · 200 V · 0,95) ≈ 7,9 A rms) ile sınırlanmalıdır."
+ALT-LV-004,deger yeniden yazıldı,"≥ 1,25 J; ≥ 12 µF @ 650 V"
+ALT-LV-004,metin yeniden yazıldı,"Hold-up bankı PFC çıkış barasında (≈ 650 V, TBR) 650 V'tan 450 V'a kadar ≥ 1,25 J kullanılabilir enerji (≈ ≥ 12 µF) sağlamalı; kesintide yalnız kontrol beslemel"
+ALT-LV-005,deger yeniden yazıldı,≥ %96; ≤ 105 W
+ALT-LV-005,metin yeniden yazıldı,"EMI filtresi, ani akım elemanı ve 3 faz PFC doğrultucunun toplam kaybı 2595 W yayın giriş gücünde ≤ 105 W olmalıdır (verim ≥ %96, TBR)."
+ALT-LV-015,değişti,28 VDC giriş pinleri → 115/200 VAC giriş pinleri
+ALT-LV-016,değişti,28 VDC girişi → 115/200 VAC girişi
+ALT-LV-020,deger yeniden yazıldı,< 100 V rms; faz kaybı; ≤ 100 µs
+ALT-LV-020,metin yeniden yazıldı,MPC-04 EPC Giriş/LV: herhangi bir faz gerilimi < 100 V rms (TBR) olduğunda veya faz kaybında ≤ 100 µs içinde 'giriş kaybı' kesmesi üretmeli; HV inverter durdurm
+ALT-LV-021,deger yeniden yazıldı,≤ 22 A/faz; ≤ 10 ms
+ALT-LV-021,metin yeniden yazıldı,"MPC-04 EPC Giriş/LV: Soft-start, 704F normal ve anormal gerilim aralığında faz başına tepe akımı ≤ 22 A ve nominale oturma süresini ≤ 10 ms tutmalıdır."
+ALT-LV-022,eklendi,3 faz PFC doğrultucu ve güç kalitesi
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu tahsis,Mini-TWT → Konvansiyonel TWT (56 satır)
+ALT,toplu metin,MPC-02 Mini-TWT: → MPC-02 Konvansiyonel TWT: (12 satır)
+MPM-SA-040,değişti,Mini-TWT katot ömrü → TWT katot ömrü
+MPM_PA_Bilesenler!MPC-02,model B,"Mini-TWT → Konvansiyonel TWT (≈ 712 W, TBR)"
+MPM_PA_Bilesenler!MPC-02,model D,"Satın alınan bileşen (kritik) → Satın alınan bileşen (kritik, uzun tedarik)"
+MPM_PA_Bilesenler!MPC-02,model E,"Gridli, PPM odaklı, harmonik bastırmalı helix, 4 kademeli kolektör → Gridli, PPM veya solenoid odaklı (TBR), harmonik bastırmalı helix, çok kademeli kolektör; a"
+MPM_PA_Bilesenler!MPC-04,model E,"MIL-STD-704F EMI filtresi, inrush sınırlayıcı, hold-up kondansatörü, LV DC/DC → MIL-STD-704F AC EMI filtresi, 3 faz aktif PFC doğrultucu (≈ 650 V DC bara, TBR),"
+MPM_PA_Bilesenler!MPC-04,model F,"28 VDC (dış), MPC-05, MPC-01, MPC-06 → 115/200 VAC 3 faz 400 Hz (dış), MPC-05, MPC-01, MPC-06"
+ALT_Bilesenler!SC-LV-01,model C,"EMI filtresi (diferansiyel + ortak mod) → EMI filtresi (3 faz AC, diferansiyel + ortak mod)"
+ALT_Bilesenler!SC-LV-02,model D,"Ani akım, ters polarite, aşırı gerilim → Ani akım, faz kaybı ve ters faz sırası, aşırı gerilim"
+ALT_Bilesenler!SC-LV-03,model C,"Hold-up kondansatör bankı → Hold-up kondansatör bankı (PFC çıkış barasında, ≈ 650 V)"
+ALT_Bilesenler!SC-LV-07,model satırı eklendi,MPC-04
+PA_Bilesenler!PC-03,model B,MPM (SSPA + TWT + EPC) → MPM (SSPA + konvansiyonel TWT + EPC; 115/200 VAC 3 faz girişli)
+MPM_Aktorler!ACT-03,model B,Platform DC Güç Barası → Platform AC Güç Barası
+MPM_Aktorler!ACT-03,model D,MIL-STD-704F 28 VDC (4. nesil jet uçağı: 28 VDC ve 115/200 VAC 3 faz 400 Hz mevcut; 270 VDC yok) → MIL-STD-704F 115/200 VAC 3 faz 400 Hz (4. nesil jet uçağı uyu
+Guc_Butcesi!A13,hücre,Primer bara gerilimi → Primer bara: 115/200 VAC 3 faz 400 Hz — eşdeğer √3 · V_LL · PF
+Guc_Butcesi!B13,hücre,28 → =SQRT(3)*200*0.95
+Guc_Butcesi!C13,hücre,VDC → V
+Guc_Butcesi!D13,hücre,"MIL-STD-704F → Varyant JP4: MIL-STD-704F AC; PF 0,95 (TBR); 4. nesil jet uçağı uyumlu"
+Guc_Butcesi!A24,hücre,"Bara akımı (yayın) → Faz akımı (yayın, rms)"
+Guc_Butcesi!A19,hücre,"TWT+EPC DC gücü (gereksinim Pout'ta, 0,5 dB çıkış kaybı dahil) → TWT+EPC giriş gücü (gereksinim Pout'ta, 0,5 dB çıkış kaybı ve PFC kaybı dahil)"
+Guc_Butcesi!B19,hücre,=B7*10^(0.5/10)/(B8*B9) → =B7*10^(0.5/10)/(B8*B9)/0.96
+EHS-SA-001,not,AÇIK KARAR K-JP4-08 (Varyant JP4): 127RH1 bandı 7–18 GHz: 6–7 GHz sağlanmıyor.

@@ -8,7 +8,7 @@ Anten,"Teorik 9 dBi, 90° × 45°, 4 adet ±45°/±135°",Polarizasyon kaybı yo
 MPM çıkışı,150 W,taban ile aynı
 Ortam,"0–50.000 ft; −54…+71 °C; 514.8 Kat. 12; 513.8 9 g / 13,5 g",TBR (K-J-01)
 Görev süresi,≥ 8 saat (TBR),MALE: 24 saat
-Tabana göre değişiklik günlüğü (85 kayıt)
+Tabana göre değişiklik günlüğü (97 kayıt)
 Yer / ID,İşlem,Ayrıntı
 "EHS-SA,EHS-LA,EHS-PA",toplu metin,İHA'nın → uçağın (1 satır)
 "EHS-SA,EHS-LA,EHS-PA",toplu metin,İHA  → uçak  (5 satır)
@@ -78,9 +78,9 @@ PA_Bilesenler,toplu metin,İHA görev bilgisayarı / YKİ → uçak görev bilgi
 PA_Bilesenler!PC-08,model E,"Platform ECS hava kanalı, tüm LRU'lar → Uçak ECS (avionik soğutma havası; sıvı PAO seçeneği K-J-03), tüm LRU'lar"
 PA_Bilesenler!PC-09,model D,"Gövde antenleri → Gövde antenleri (jet gövdesine gömülü, K-J-04)"
 PA_Bilesenler!PC-10,model D,"Gövde antenleri → Gövde antenleri (jet gövdesine gömülü, K-J-04)"
-MPM_Aktorler!ACT-03,model D,MIL-STD-704F 28 VDC (TBR; 270 VDC alternatif) → MIL-STD-704F 28 VDC (F-16: 28 VDC ve 115/200 VAC 3 faz 400 Hz mevcut; 270 VDC yok)
 MPM_Aktorler!ACT-04,model B,Soğutma Ortamı (platform soğuk plaka veya pod hava akışı) → Soğutma Ortamı (jet ECS avionik soğutma havası; sıvı PAO seçeneği)
 MPM_Aktorler!ACT-04,model F,Yüksek irtifada hava yoğunluğu düşük → hava soğutması zayıf → Jet ECS hava sıcaklığı ve debisi platforma bağlı (K-J-03)
+MPM_Aktorler!ACT-03,model D,MIL-STD-704F 28 VDC (TBR; 270 VDC alternatif) → MIL-STD-704F 28 VDC (4. nesil jet uçağı: 28 VDC ve 115/200 VAC 3 faz 400 Hz mevcut; 270 VDC yok)
 "EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu kapsam,MALE'ye özgü → Jet'e özgü (213 satır)
 "EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu kgerekce,MALE'ye özgü → jet'e özgü (184 satır)
 EHS-SA-006,kgerekce yeniden yazıldı,OS-06 jet operasyon zarfı
@@ -91,6 +91,18 @@ EHS-SA-026,kgerekce yeniden yazıldı,Jet ECS soğutması
 EHS-SA-027,kgerekce yeniden yazıldı,"Jet uçak titreşimi (Kat. 12), jet ivmeleri (9 g)"
 EHS-SA-013,kgerekce yeniden yazıldı,İnsansız platform: YKİ veri bağı kaybı (insanlı jette kokpit)
 "EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu kgerekce,MALE → jet (14 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,"MALE dayanımı (24 saat ve üzeri) → Jet görev süresi (havada ikmalle, TBR) (1 satır)"
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,MALE dayanımı → Jet görev süresi (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,İHA elektrik sistemi → Uçak elektrik sistemi (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,İHA güç bütçesi → Uçak güç bütçesi (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,MALE operasyon zarfı → Jet operasyon zarfı (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,"MALE çevre koşulları (yerde sıcak, irtifada soğuk) → Jet çevre koşulları (yerde sıcak, kinetik ısınma, irtifada soğuk) (1 satır)"
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,Kompozit gövdeli İHA'da → Kompozit veya metal gövdeli uçakta (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,İHA paketinin → uçak paketinin (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,MALE ortamı → Jet ortamı (3 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,MALE platform DC barası (270 VDC alternatifi TBR). → Jet platform 28 VDC barası (4. nesil jet uçağı: 115/200 VAC 3 faz da mevcut; 270 VDC yok). (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,MALE tavan irtifası → Jet tavan irtifası (≈ 50.000 ft) (1 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu gerekce,MALE faydalı yük kütle bütçesi. → Jet faydalı yük / istasyon kütle bütçesi. (1 satır)
 K-J-01,açık karar,Jet platformu ve ortam değerleri
 K-J-02,açık karar,Yüksek ivme ve titreşimde TWT
 K-J-03,açık karar,Jet soğutması ve sıcak ortam

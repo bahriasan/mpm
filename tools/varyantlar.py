@@ -12,7 +12,7 @@ from copy import copy
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from anten_model import GV, JET, PV, model, pv  # noqa: E402
+from anten_model import FREQS, GV, JET, PV, gain_bw, model, pv, sistem_dc  # noqa: E402
 from varyant_ortak import Varyant, mpm_twt, tr, yukari  # noqa: E402
 
 M = model()
@@ -145,10 +145,28 @@ def model_anten(v, A, P, heat):
 
 
 KONI = 9  # pod: ön/arka koni yarı açısı (°), 18 GHz'te ≥ 23 dBW sınırı ≈ ±9,8° → ±9° (TBR)
+
+
+def koni_bilgi(kod, koni=None):
+    """Pod konisi: her frekansta ≥ 23 dBW yarı açısı ve ±koni noktasındaki kazanç/ERP (en kötü frekans)."""
+    m = M[kod]
+    pdbw, L = 10 * math.log10(m["psel"]), m["L"]
+    th, ed = [], []
+    for f in FREQS:
+        p = gain_bw(kod, f)
+        if not p:
+            continue
+        g, az, el = p
+        hp = min(az, el)
+        erp = pdbw + g - L
+        th.append((hp * math.sqrt(max(erp - 23, 0) / 12), f))
+        if koni is not None:
+            ed.append((g - 12 * (koni / hp) ** 2, f, erp - 12 * (koni / hp) ** 2))
+    return dict(th_min=min(th), th_lo=th[0], th_hi=th[-1], edge=min(ed) if ed else None)
 UKP = ("Kullanıcı kararı (2026-11-29): pod varyantı; asıl görev karıştırma, RWR ikincil; algılama ve karıştırma yalnız "
        "ön ve arka; ön ve arkada 1'er TX anten")
 ANT["P"] = dict(
-    dosya="IHA/P_Pod_OnArka.xlsx", pod=True, n_ant=2,
+    dosya="IHA/P_Pod_OnArka.xlsx", pod=True, n_ant=2, koni=KONI, pylon="270",
     baslik="Pod: burun ve kuyrukta 1'er AS-48461-07 (tek port, ±45° eğik), SPDT, 270 VDC pylon beslemesi, ram hava + fan soğutma",
     konsept=f"ön/arka koni (±{KONI}°, TBR), yan sektörlerde karıştırma yok",
     ozet_ek="Pod tek LRU (iç LRM'ler). Kapsama K-P-01, kütle/sürüklenme K-P-02, soğutma K-P-03, pylon gücü K-P-04, "
@@ -288,7 +306,7 @@ def gercek_anten(v, kod, A, m, P, dclim, mlim, heat, lin):
     v.rep("EHS-PA-106", "≥ 56 dB", f"≥ {tr(lin)} dB")
     v.note("EHS-PA-106", "Lineer üst sınır çıkış gücüyle ölçeklendi: 56 dB + 10·log(P/150).")
     # 5) sistem bütçeleri
-    sysdc = (pv("dcoth", kod) + dclim) / pv("conv", kod)
+    sysdc = sistem_dc(kod, dclim)
     sysm = pv("moth", kod) + mlim + n * atah
     mlim_sys = A.get("mlim_sys", GV["mlim"])
     if sysdc > GV["dclim"]:
@@ -473,7 +491,7 @@ def twt_olcekle(v, kod, A, P):
     v.rep("ALT-CHS-009", "0,80 L", f"{tr(A['mpc']['chs'][1], 2)} L")
     if t["pt"] > 250:
         v.note("MPM-PA-002", f"≈ {ptr} W: mini-TWT sınıfının (≈ ≤ 250 W) üstünde; konvansiyonel TWT ve ayrı EPC gerekir.",
-               acik=f"K-{kod}-04")
+               acik=A.get("k_twt", f"K-{kod}-04"))
         v.note("MPM-PA-007", f"TWT doyum sürüşü ≈ {tr(10 * math.log10(t['pt'] * 1000) - 40)} dBm: SSPA çıkışı yeniden "
                              "boyutlandırılmalı.")
     d = bdeg(P)
@@ -496,18 +514,26 @@ def twt_olcekle(v, kod, A, P):
 
 
 # ======================================================================== pod: EHS seviyesi mimari değişiklikleri
-def pod_donusumu(v, A, m, P, o):
+def pod_donusumu(v, kod, A, m, P, o):
+    """Pod mimarisi (MALE P ve jet JP1/JP4): ön/arka koni, sınırlı RWR, SPDT, pod güç modülü, pod yapısı."""
+    KONI = A["koni"]
+    kp = f"K-{kod}-"
+    jet = A.get("jet", False)
+    ac = A.get("pylon") == "AC"
+    mpm_ac_ = bool(A.get("acfe"))
+    uk = UKJP if jet else UKP
+    kb = koni_bilgi(kod, KONI)
     L = m["L"]
     pdbw = 10 * math.log10(P)
     edge = 23 - (pdbw - L)
-    ll = pv("lline", "P")
-    conv = pv("conv", "P")
+    ll = pv("lline", kod)
+    conv = pv("conv", kod)
     # --- kapsama: ön/arka koni
     v.set("EHS-SA-003", deger=f"Ön/arka koni ±{KONI}° (TBR); yanlar yok",
           metin=f"EH podu, burun (0°) ve kuyruk (180°) radomlarındaki iki TX anten ile ön ve arka konilerde, boresight "
-                f"etrafında azimut ve elevasyonda en az ±{KONI}° (TBR; 6 GHz'te ≈ ±15°) içinde ışıma yapabilmelidir; yan "
+                f"etrafında azimut ve elevasyonda en az ±{KONI}° (TBR; {tr(kb['th_lo'][1], 0)} GHz'te ≈ ±{tr(kb['th_lo'][0], 0)}°) içinde ışıma yapabilmelidir; yan "
                 f"sektörlerde karıştırma gereksinimi yoktur.")
-    v.note("EHS-SA-003", UKP)
+    v.note("EHS-SA-003", uk)
     v.set("EHS-LA-003", deger=f"Ön/arka koni ±{KONI}°",
           metin="RF Dağıtım ve Işıma (LC-04), RF'yi iki TX antenden (ön 0°, arka 180°) seçilen birine yönlendirmeli; ön ve "
                 "arka konilerde kapsama sağlamalıdır.")
@@ -517,18 +543,18 @@ def pod_donusumu(v, A, m, P, o):
     v.rep("EHS-LA-030", "asal düzlem kenarlarında", f"ön/arka koni kenarlarında (±{KONI}°)")
     v.set("EHS-PA-045", metin=f"Her TX anten, 6–18 GHz bant minimumunda, boresight ±{KONI}° (azimut ve elevasyon) noktalarında "
                               f"≥ {tr(edge)} dBi kazanç sağlamalıdır.", deger=f"≥ {tr(edge)} dBi (±{KONI}°)")
-    v.note("EHS-PA-045", f"Gerekli: 23 − ({tr(pdbw, 2)} dBW − {tr(L, 2)} dB) ≈ {tr(edge, 2)} dBi. AS-48461-07 18 GHz'te ±{KONI}°'de "
-                         f"≈ {tr(18 - 12 * (KONI / 10) ** 2)} dBi (en kötü frekans).")
+    v.note("EHS-PA-045", f"Gerekli: 23 − ({tr(pdbw, 2)} dBW − {tr(L, 2)} dB) ≈ {tr(edge, 2)} dBi. {A['kisa']} "
+                         f"{tr(kb['edge'][1], 0)} GHz'te ±{KONI}°'de ≈ {tr(kb['edge'][0])} dBi (en kötü frekans).")
     for rid in ("EHS-SA-003", "EHS-SA-031"):
         v.note(rid, f"Azimutun ≈ %{100 * m['covin_min']:.0f}–{100 * m['covin_max']:.0f}'i ≥ 23 dBW (ön + arka koni); yan "
-                    f"tehditler karıştırılamaz.", acik="K-P-01")
+                    f"tehditler karıştırılamaz.", acik=kp + "01")
     # --- RWR: ön/arka sektör, ikincil
     v.set("EHS-SA-072", deger="Ön/arka ±60° (TBR); yön sektör düzeyinde",
           metin="EH sistemi, 6–18 GHz'te (TBR: 2–18 GHz) tehdit radarlarını ön ve arka sektörlerde (boresight ±60°, TBR) "
                 "algılamalı, görev verisindeki tehdit kütüphanesine göre kimliklendirmeli ve tehdidin sektörünü (ön/arka) "
                 "bildirmelidir.")
-    v.note("EHS-SA-072", UKP)
-    v.note("EHS-SA-072", "Pod varyantında RWR ikincil görev: amacı karıştırmanın ön/arka anten seçimini beslemek.", acik="K-P-01")
+    v.note("EHS-SA-072", uk)
+    v.note("EHS-SA-072", "Pod varyantında RWR ikincil görev: amacı karıştırmanın ön/arka anten seçimini beslemek.", acik=kp + "01")
     v.set("EHS-LA-072", deger="Ön/arka ±60°; sektör",
           metin="LC-11 tehditleri ön ve arka sektörlerde (±60°, TBR) algılamalı, kimliklendirmeli, sektörünü (ön/arka) "
                 "belirlemeli ve tehdit dosyasını LC-01'e vermelidir.")
@@ -548,30 +574,46 @@ def pod_donusumu(v, A, m, P, o):
     for rid in ("EHS-SA-062", "EHS-PA-100"):
         v.rep(rid, "≤ 1,5 dB", f"≤ {tr(ll)} dB")
     v.rep("EHS-PA-100", "ECS havası", "pod soğutma havası")
-    v.rep("EHS-SA-060", "gövde, kanat ve pervane gölgelemesi", "pod radomları, pylon, kanat, gövde ve pervane gölgelemesi")
-    v.note("EHS-SA-060", "Pod: TX, RX ve RWR antenleri aynı pod içinde; ön/arka izolasyon pod içinde sağlanmalı.", acik="K-P-05")
-    # --- güç: 270 VDC pylon → 28 VDC iç bara
-    v.set("EHS-SA-021", deger="270 VDC (TBR), MIL-STD-704F",
-          metin="EH podu, pylon üzerinden MIL-STD-704F uyumlu 270 VDC (TBR; alternatif 115 VAC 400 Hz) bara ile "
-                "beslenebilmelidir.")
-    v.note("EHS-SA-021", UKP)
-    v.note("EHS-SA-021", "28 VDC ile ≈ 31 A pylon akımı gerekir.", acik="K-P-04")
-    v.rep("EHS-SA-022", "28 VDC baradan", "pylon güç barasından (270 VDC, TBR)", alan=("metin",))
-    v.set("EHS-LA-022", deger=f"270 → 28 VDC; ≥ %{round(conv * 100)}",
-          metin=f"Güç Yönetimi (LC-07), 270 VDC pylon gücünü 28 VDC iç baraya ≥ %{round(conv * 100)} verimle dönüştürmeli ve "
-                f"korumalı olarak tüm LC'lere dağıtmalıdır.")
-    yayin = pv("dcoth", "P") + o["dclim"]
+    if jet:
+        v.rep("EHS-SA-060", "gövde, kanat, kuyruk ve dış yük gölgelemesi", "pod radomları, pylon, kanat, gövde ve dış yük gölgelemesi")
+    else:
+        v.rep("EHS-SA-060", "gövde, kanat ve pervane gölgelemesi", "pod radomları, pylon, kanat, gövde ve pervane gölgelemesi")
+    v.note("EHS-SA-060", "Pod: TX, RX ve RWR antenleri aynı pod içinde; ön/arka izolasyon pod içinde sağlanmalı.", acik=kp + "05")
+    # --- güç: pylon → pod güç modülü → 28 VDC iç bara (MALE: 270 VDC; jet: 4. nesil jet uçağı uyumlu 115/200 VAC 3 faz)
+    besl = "115/200 VAC 3 faz 400 Hz" if ac else "270 VDC"
+    yayin = pv("dcoth", kod) + (0 if mpm_ac_ else o["dclim"])
     kayip = math.ceil(yayin / conv - yayin)
+    sysdc = sistem_dc(kod, o["dclim"])
+    if ac:
+        v.set("EHS-SA-021", deger="115/200 VAC 3 faz 400 Hz, MIL-STD-704F",
+              metin="EH podu, pylon üzerinden (MIL-STD-1760 sınıfı umbilikal, TBR) MIL-STD-704F uyumlu 115/200 VAC 3 faz 400 Hz "
+                    "bara ile beslenebilmelidir; arayüz 4. nesil jet uçağı elektrik sistemiyle uyumlu olmalıdır (270 VDC kullanılmaz)"
+                    + ("; MPM bu baradan doğrudan, diğer LRM'ler pod güç modülünden 28 VDC ile beslenir." if mpm_ac_ else "."))
+        v.note("EHS-SA-021", uk)
+        v.note("EHS-SA-021", f"Işımada ≈ {sysdc:.0f} W → ≈ {tr(sysdc / (math.sqrt(3) * 200 * PF_AC))} A/faz "
+                             f"(MIL-STD-1760 sınıf I primer AC ≈ 10 A/faz, TBR).", acik=kp + "04")
+    else:
+        v.set("EHS-SA-021", deger="270 VDC (TBR), MIL-STD-704F",
+              metin="EH podu, pylon üzerinden MIL-STD-704F uyumlu 270 VDC (TBR; alternatif 115 VAC 400 Hz) bara ile "
+                    "beslenebilmelidir.")
+        v.note("EHS-SA-021", uk)
+        v.note("EHS-SA-021", "28 VDC ile ≈ 31 A pylon akımı gerekir.", acik=kp + "04")
+    v.rep("EHS-SA-022", "28 VDC baradan", f"pylon güç barasından ({besl}{'' if ac else ', TBR'})", alan=("metin",))
+    v.set("EHS-LA-022", deger=f"{'115 VAC 3 faz' if ac else '270 VDC'} → 28 VDC; ≥ %{round(conv * 100)}",
+          metin=f"Güç Yönetimi (LC-07), {besl} pylon gücünü 28 VDC iç baraya ≥ %{round(conv * 100)} verimle dönüştürmeli ve "
+                f"korumalı olarak tüm LC'lere dağıtmalıdır" + ("; LC-03'e 115/200 VAC 3 fazı doğrudan dağıtmalıdır." if mpm_ac_ else "."))
     v.set("EHS-PA-038", deger=f"≥ %{round(conv * 100)}; ≤ {kayip} / ≤ 20 W",
-          metin=f"Pod güç modülü (PC-07), 270 VDC pylon gücünü 28 VDC iç baraya ≥ %{round(conv * 100)} verimle dönüştürmeli ve "
-                f"korumalı dağıtmalı; iç kaybı Işıma'da ≤ {kayip} W, Hazır bekleme'de ≤ 20 W olmalıdır.")
+          metin=f"Pod güç modülü (PC-07), {besl} pylon gücünü 28 VDC iç baraya ≥ %{round(conv * 100)} verimle dönüştürmeli ve "
+                f"korumalı dağıtmalı" + (", MPM için 115/200 VAC 3 faz kontaktör/SSPC kanalı içermeli" if mpm_ac_ else "")
+                + f"; iç kaybı Işıma'da ≤ {kayip} W, Hazır bekleme'de ≤ 20 W olmalıdır.")
     v.set("EHS-PA-039", deger="3,5 kg; 20.000 h", metin="Pod güç modülü ≤ 3,5 kg olmalı ve MTBF ≥ 20.000 saat olmalıdır.")
     # --- soğutma: ram hava + fan
+    isi_pod = o["heat"] + pv("dcoth", kod) + kayip
     v.set("EHS-SA-026", deger="Ram hava + fan; ECS yok",
           metin="EH podu, ram hava girişi ve dahili fanlarla (yerde ve düşük hızda fanla) EHS-SA-006 ve EHS-SA-024 "
                 "koşullarında, platform ECS'ine ihtiyaç duymadan çalışabilmelidir.")
-    v.note("EHS-SA-026", UKP)
-    v.note("EHS-SA-026", "Işımada pod ısısı ≈ 700 W.", acik="K-P-03")
+    v.note("EHS-SA-026", uk)
+    v.note("EHS-SA-026", f"Işımada pod ısısı ≈ {round(isi_pod, -1):.0f} W.", acik=kp + "03")
     v.set("EHS-LA-026", metin="Termal Yönetim (LC-08), tüm LC'lerin ısısını pod soğutma havasına (ram hava + fan) aktarmalıdır.")
     v.rep("EHS-PA-021", "ECS havasına", "pod soğutma havasına (ram hava + fan)")
     v.set("EHS-PA-040", deger="Ram hava + fan; ≤ 40/10 W; ≤ 11 kg",
@@ -579,7 +621,11 @@ def pod_donusumu(v, A, m, P, o):
                 "soğutma havasını tüm LRM'lere dağıtmalı; fanlar Işıma'da ≤ 40 W, Hazır bekleme'de ≤ 10 W tüketmeli; "
                 "PC-08 ≤ 11 kg olmalıdır.")
     # --- mekanik ve harici yük
-    v.rep("EHS-SA-027", "(pervaneli uçak titreşim kategorisi)", "(pervaneli uçak titreşim kategorisi ve harici yük taşıma, TBR)")
+    if jet:
+        v.rep("EHS-SA-027", "(jet uçak titreşim kategorisi, Kategori 12, TBR)",
+              "(jet uçağı harici yük taşıma / captive carry titreşimi, TBR)")
+    else:
+        v.rep("EHS-SA-027", "(pervaneli uçak titreşim kategorisi)", "(pervaneli uçak titreşim kategorisi ve harici yük taşıma, TBR)")
     v.rep("EHS-SA-023", "EH sisteminin RWR dahil toplam kütlesi 30 kg'ı (TBR)",
           "EH podunun RWR, yapı, radomlar ve soğutma dahil toplam kütlesi 30 kg'ı (TBR)", alan=("metin",))
     v.set("EHS-SA-023", deger="≤ 30 kg (pod, RWR dahil)")
@@ -588,7 +634,7 @@ def pod_donusumu(v, A, m, P, o):
                "yük, flutter ve acil atım (jettison) uyumluluğu MIL-STD-8591'e göre gösterilmeli; elektrik arayüzü "
                "MIL-STD-1760 sınıfı (TBR) olmalıdır.",
                "Pod varyantı: EH sistemi harici yük olarak taşınır; platforma tek LRU olarak entegre edilir.",
-               "OE-01", "EH sistemi", "A+T", "MIL-STD-8591; MIL-STD-1760 (TBR)", notu=UKP, kg="Pod varyantı")
+               "OE-01", "EH sistemi", "A+T", "MIL-STD-8591; MIL-STD-1760 (TBR)", notu=uk, kg="Pod varyantı")
     la = v.add("EHS-LA", "Pod yapısı ve askı arayüzü",
                "Tüm LC'ler pod yapısı içinde, harici yük titreşim ve aerodinamik yük ortamında çalışacak şekilde yerleşmeli; "
                "askı ve elektrik arayüzü fiziksel bileşenlere tahsis edilmek üzere korunmalıdır.",
@@ -599,20 +645,21 @@ def pod_donusumu(v, A, m, P, o):
           "sökülebilmelidir.", "Harici yük gereksiniminin pod yapısına tahsisi", la, "PC-08 Pod yapısı/Soğutma", "A+T",
           "MIL-STD-8591; 1760 (TBR)", kg="Pod varyantı")
     v.note("MPM-SA-034", "Pod varyantı: MPM harici yük taşıma titreşimine maruz (MIL-STD-810H 514.8, TBR) ve ECS yerine pod "
-                         "soğutma havasıyla soğutulur; MPM 28 VDC iç baradan beslenir.", acik="K-P-03")
+                         "soğutma havasıyla soğutulur; MPM " + ("pylon 115/200 VAC 3 fazdan doğrudan" if mpm_ac_ else
+                                                                "28 VDC iç baradan") + " beslenir.", acik=kp + "03")
     # --- bütçe sayfaları
     b = "PA_Butceler"
     v.hucre(b, "A6", "Anten kazancı, ana huzme, bant min. (PC-05/06, 2 anten)")
     v.hucre(b, "A7", "RF anahtar (SPDT) + kablo kaybı, 18 GHz (PC-04)")
     v.hucre(b, "B7", ll, True)
-    v.hucre(b, "G7", f"{v.etiket}: SPDT ≈ 0,4 dB + ≈ 0,5 m kablo ≈ 0,4 dB (EHS-PA-033, TBR); radom kaybı marjdan (K-P-05)")
+    v.hucre(b, "G7", f"{v.etiket}: SPDT ≈ 0,4 dB + ≈ 0,5 m kablo ≈ 0,4 dB (EHS-PA-033, TBR); radom kaybı marjdan ({kp}05)")
     v.hucre(b, "A14", "2) Kapsama: 2 anten (ön/arka), bilgi amaçlı ERP")
     v.hucre(b, "B15", 2, True)
     v.hucre(b, "G15", f"{v.etiket}: burun 0°, kuyruk 180°; yan sektörler kapsanmaz (kullanıcı kararı)")
     v.hucre(b, "A20", f"Koni sınırında (boresight ±{KONI}°, azimut) ERP")
     v.hucre(b, "B20", f"=B5+B6-MIN(12*({KONI}/B16)^2,30)-B7-B8-B13")
-    v.hucre(b, "G20", f"{v.etiket}: en düşük kazançlı frekansta; en kötü 18 GHz'te ≈ "
-                      f"{tr(pdbw + 18 - 12 * (KONI / 10) ** 2 - L)} dBW")
+    v.hucre(b, "G20", f"{v.etiket}: en düşük kazançlı frekansta; en kötü {tr(kb['edge'][1], 0)} GHz'te ≈ "
+                      f"{tr(kb['edge'][2])} dBW")
     v.hucre(b, "A21", f"Koni sınırında (boresight ±{KONI}°, elevasyon) ERP")
     v.hucre(b, "B21", f"=B5+B6-MIN(12*({KONI}/B17)^2,30)-B7-B8-B13")
     v.hucre(b, "G21", "EHS-SA-031 / EHS-PA-045 (pod koni)")
@@ -622,15 +669,17 @@ def pod_donusumu(v, A, m, P, o):
     v.hucre(b, "A27", "PC-04 RF Anahtar (SPDT)")
     v.hucre(b, "A28", "PC-07 güç modülü kaybı + PC-08 fanlar")
     for c, fan in (("B", 40), ("C", 10), ("D", 5)):
-        v.hucre(b, f"{c}28", f"=ROUND((SUM({c}24:{c}27)+{fan})/{conv}-SUM({c}24:{c}27),0)")
-    v.hucre(b, "G28", f"{v.etiket}: 270→28 VDC %{round(conv * 100)} verim; fanlar 40/10/5 W (EHS-PA-038, EHS-PA-040)")
+        mod = f"({c}24+{c}25+{c}27)" if mpm_ac_ else f"SUM({c}24:{c}27)"
+        v.hucre(b, f"{c}28", f"=ROUND(({mod}+{fan})/{conv}-{mod},0)")
+    v.hucre(b, "G28", f"{v.etiket}: {'115 VAC 3 faz' if ac else '270 VDC'}→28 VDC %{round(conv * 100)} verim; fanlar 40/10/5 W"
+                      + ("; MPM AC'den doğrudan (modül dışı)" if mpm_ac_ else "") + " (EHS-PA-038, EHS-PA-040)")
     v.hucre(b, "C35", 4.5, True)
     v.hucre(b, "G35", f"{v.etiket}: 2 kanallı RWR LRM, TBR")
     v.hucre(b, "A38", "PC-04 RF Anahtar (SPDT) + kablolama")
     v.hucre(b, "C38", 1.5, True)
     v.hucre(b, "A39", "PC-05/06 TX Anten (ön/arka)")
     v.hucre(b, "B39", 2, True)
-    v.hucre(b, "A40", "PC-07 Pod güç modülü (270→28 VDC)")
+    v.hucre(b, "A40", f"PC-07 Pod güç modülü ({'115 VAC 3 faz' if ac else '270 VDC'}→28 VDC)")
     v.hucre(b, "C40", 3.5, True)
     v.hucre(b, "A41", "PC-08 Pod yapısı, radomlar, soğutma")
     v.hucre(b, "C41", 11, True)
@@ -646,16 +695,18 @@ def pod_donusumu(v, A, m, P, o):
     pa = "PA_Bilesenler"
     lrm = "LRM (pod içinde)"
     v.model(pa, "PC-01", B="RWR LRM (RWR/ESM + sistem görev yöneticisi; 2 kanal ön/arka)", D=lrm,
-            E="PC-10 RWR antenleri, İHA görev bilgisayarı / YKİ (pylon umbilikali üzerinden), tüm LRM'ler (kontrol), "
+            E=f"PC-10 RWR antenleri, {'uçak görev bilgisayarı (insansızda YKİ)' if jet else 'İHA görev bilgisayarı / YKİ'} "
+              "(pylon umbilikali üzerinden), tüm LRM'ler (kontrol), "
               "MPM (darbe işareti), PC-07 güç modülü (veri)")
     v.model(pa, "PC-02", D=lrm)
     v.model(pa, "PC-03", D="LRM (pod içinde) — Model 2'de CI")
     v.model(pa, "PC-04", B="RF Anahtar (SPDT) ve kısa kablolama", D=lrm, E="MPM, iki TX anten (ön/arka), RWR-GY (anahtar komutu)")
     v.model(pa, "PC-05", B=f"TX Anten — Ön, 1 adet (burun radomu, 0°, −5° depresyon TBR); {A['pa_ad']}", D=lrm)
     v.model(pa, "PC-06", B=f"TX Anten — Arka, 1 adet (kuyruk radomu, 180°, −5° depresyon TBR); {A['pa_ad']}", D=lrm)
-    v.model(pa, "PC-07", B=f"Pod güç modülü (270 VDC → 28 VDC, %{round(conv * 100)}; SSPC kanallı, izlemeli)", D=lrm,
-            E="Pylon 270 VDC (MIL-STD-1760 sınıfı umbilikal, TBR), tüm PC'ler (28 VDC), PC-01 RWR-GY (veri), platform "
-              "'EH güç kes' ayrığı")
+    v.model(pa, "PC-07", B=f"Pod güç modülü ({besl} → 28 VDC, %{round(conv * 100)}; SSPC kanallı, izlemeli)", D=lrm,
+            E=f"Pylon {besl} (MIL-STD-1760 sınıfı umbilikal, TBR), tüm PC'ler (28 VDC)"
+              + (", PC-03 MPM (115 VAC 3 faz kontaktör/SSPC)" if mpm_ac_ else "")
+              + ", PC-01 RWR-GY (veri), platform 'EH güç kes' ayrığı")
     v.model(pa, "PC-08", B="Pod yapısı: gövde, burun/kuyruk radomları, askı kulakları, ram hava girişi ve fanlar",
             D="Aracı seviyesinde tek LRU (yapı)",
             E="Platform pylonu (askı, sway-brace, umbilikal), ram hava, tüm LRM'ler (montaj, soğutma havası)")
@@ -663,21 +714,24 @@ def pod_donusumu(v, A, m, P, o):
     v.model(pa, "PC-10", B="RWR antenleri (2 adet ön/arka, her biri ±60°, TBR)", D=lrm)
     la = "LA_Bilesenler"
     v.model(la, "LC-04", D="PC-04 RF Anahtar (SPDT)/kablolama; PC-05 Ön anten (burun); PC-06 Arka anten (kuyruk)")
-    v.model(la, "LC-07", D="PC-07 Pod güç modülü (270 → 28 VDC)")
+    v.model(la, "LC-07", D=f"PC-07 Pod güç modülü ({besl} → 28 VDC)")
     v.model(la, "LC-08", D="PC-08 Pod yapısı ve soğutma (ram hava + fan); her LRM'nin ısı yolu")
     lf = "LA_Fonksiyonlar"
     v.model(lf, "LF-05", C=f"RF'nin iki TX antenden (ön/arka) birine yönlendirilmesi ve {A['pol_kisa']} ile ışınması")
-    v.model(lf, "LF-09", C="270 VDC pylon gücünün 28 VDC iç baraya dönüştürülmesi; kanal bazında koruma, dağıtım, sıralama, "
-                           "izleme ve uzaktan kontrol")
+    v.model(lf, "LF-09", C=f"{besl} pylon gücünün 28 VDC iç baraya dönüştürülmesi"
+                           + ("; LC-03'e 115/200 VAC 3 faz dağıtımı" if mpm_ac_ else "")
+                           + "; kanal bazında koruma, dağıtım, sıralama, izleme ve uzaktan kontrol")
     v.model(lf, "LF-10", C="Dağıtılan ısının pod soğutmasına (ram hava + fan) aktarılması")
     v.model(lf, "LF-14", C="6–18 GHz tehdit radarlarının ön ve arka sektörlerde (±60°, TBR) algılanması, kimliklendirilmesi ve "
                            "sektör (ön/arka) belirleme; jammer/MPM arızasında uyarının sürmesi")
     v.model("OA_Varliklar", "OE-01", D="Pod varyantı: EH sistemi harici yük (pod) olarak taşınır; karıştırma ve algılama "
-                                       "yalnız ön ve arka (kullanıcı kararı 2026-11-29)")
+                                       f"yalnız ön ve arka (kullanıcı kararı {'2026-11-30' if jet else '2026-11-29'})")
     v.model("OA_Faaliyetler", "OA-01", E="Yok (RWR LRM, pod içinde); pod varyantında yalnız ön/arka sektör, yön sektör düzeyinde")
-    v.model("MPM_Aktorler", "ACT-03", D="Pod iç 28 VDC barası (pod güç modülünden; pylon 270 VDC, TBR)")
-    v.model("MPM_Aktorler", "ACT-04", F="Pod ram hava + fan; yerde ve düşük hızda fan (K-P-03)")
-    v.model("MPM_Aktorler", "ACT-08", F="Pod yapısı; harici yük taşıma titreşimi (K-P-02)")
+    if not mpm_ac_:
+        v.model("MPM_Aktorler", "ACT-03", D=f"Pod iç 28 VDC barası (pod güç modülünden; pylon {besl}{'' if ac else ', TBR'})")
+    v.model("MPM_Aktorler", "ACT-04", B="Soğutma Ortamı (pod ram hava + fan)",
+            F=f"Pod ram hava + fan; yerde ve düşük hızda fan ({kp}03)")
+    v.model("MPM_Aktorler", "ACT-08", F=f"Pod yapısı; harici yük taşıma titreşimi ({kp}02)")
     v.rehber(f"{v.etiket}: pod mimarisi — EH sistemi platforma tek LRU (pod) olarak takılır; RWR, Jammer, MPM, SPDT, güç modülü "
              f"ve soğutma pod içinde LRM'dir. Algılama ve karıştırma yalnız ön ve arka.")
 
@@ -736,7 +790,7 @@ JET_DOSYA["J4"] = "Ucak/J4_127RH1_GenisHuzme_Jet.xlsx"
 ANT["J4"] = dict(
     dosya=JET_DOSYA["J4"], jet=True, acfe=pv("acfe", "J4"),
     baslik="Jet (gövde içi): CAES/Frontgrade 127RH1 geniş hüzmeli doğrusal EW hornu, ±45° eğik, 4 anten 30/150/210/330°",
-    kisa="127RH1", akg=0.43, ekkg=0.4, path=950, anma=1200, mkg=13.1, hacim=9.0,
+    kisa="127RH1", akg=0.43, ekkg=0.4, path=950, anma=1200, mkg=13.1, hacim=9.0, k_bant="K-J4-05",
     pa_ad="CAES/Frontgrade 127RH1 EW hornu, WRD650–koaks adaptörlü (≥ 950 W), ±45° eğik",
     pol_kisa="±45° eğik doğrusal polarizasyon",
     mpc=dict(twt=(4.6, 2.6), lv=(1.5, 0.9), epc=(3.4, 2.6), chs=(2.8, 2.2)),
@@ -755,8 +809,8 @@ ANT["J4"] = dict(
     kk=[("K-J4-04", "Çok yüksek MPM gücü (745 W)",
          "Düşük kazanç (5 dBi) yüzünden 28 dBW için MPM 745 W, TWT ≈ 836 W: mini-TWT sınıfının (≈ ≤ 250 W) çok üstünde, "
          "konvansiyonel TWT + ayrı EPC. MPM girişi ≈ 3,0 kW, ısı ≈ 2,3 kW, kütle ≈ 13 kg (TBR). 28 VDC'de ≈ 109 A "
-         "gerekeceğinden MPM 115/200 VAC 3 faz 400 Hz'ten beslenir (kullanıcı kararı 2026-11-30, F-16 uyumlu; ≈ 9,2 A/faz, "
-         "PFC doğrultucu); F-16 ana jeneratörü 60 kVA. Açık kalan: ısı, kütle, platform AC yük payı.",
+         "gerekeceğinden MPM 115/200 VAC 3 faz 400 Hz'ten beslenir (kullanıcı kararı 2026-11-30, 4. nesil jet uçağı uyumlu; ≈ 9,2 A/faz, "
+         "PFC doğrultucu); 4. nesil jet uçağı ana jeneratörü ≈ 40–60 kVA. Açık kalan: ısı, kütle, platform AC yük payı.",
          "(a) Sıvı (PAO) soğutma. (b) İki MPM'e böl. (c) ERP'yi sektör kenarı ağırlıklı yeniden dağıt. (d) Yüksek kazançlı "
          "anten (J1–J3). (e) Platform AC yük bütçesini teyit et.",
          "EHS-PA-002/013/018/021, MPM-SA-002/027/028/087, EHS-SA-022"),
@@ -779,39 +833,49 @@ ANT["J4"] = dict(
 
 
 PF_AC = 0.95  # J4 MPM giriş güç faktörü (TBR)
-UKA = ("Kullanıcı kararı (2026-11-30): J4 MPM'i 115/200 VAC 3 faz 400 Hz'ten beslenir; platform belli değil, F-16 uyumlu "
-       "(F-16: 115/200 VAC 3 faz 400 Hz ana bara ve 28 VDC; 270 VDC yok)")
+UKA = ("Kullanıcı kararı (2026-11-30): MPM 115/200 VAC 3 faz 400 Hz'ten beslenir; platform belli değil, 4. nesil jet uçağı uyumlu "
+       "(4. nesil jet uçağı: 115/200 VAC 3 faz 400 Hz ana bara ve 28 VDC; 270 VDC yok)")
 
 
 def j4_ek(v, m, o):
-    """127RH1'e özgü: MPM 115/200 VAC 3 faz 400 Hz girişli (F-16 uyumlu); bant boşluğu ve kapsama notları."""
-    lim = o["dclim"]
-    ifaz = lim / (math.sqrt(3) * 200 * PF_AC)
-    ipk = 2 * ifaz * math.sqrt(2)
-    pfc = math.ceil(lim * (1 - ANT["J4"]["acfe"]) / 5) * 5
-    eta = round(ANT["J4"]["acfe"] * 100)
-    i28 = lim / 28
-    # --- sistem seviyesi: iki bara (F-16 uyumlu)
+    """J4 (gövde içi): sistem seviyesinde iki bara (MPM 115/200 VAC 3 faz, diğerleri 28 VDC), kapsama notu."""
     v.set("EHS-SA-021", deger="28 VDC + 115/200 VAC 3 faz 400 Hz, MIL-STD-704F",
           metin="EH sistemi, MIL-STD-704F uyumlu 28 VDC ve 115/200 VAC 3 faz 400 Hz baralarıyla beslenebilmelidir: MPM 115/200 "
-                "VAC 3 fazdan, diğer LRU'lar 28 VDC'den. Arayüz F-16 elektrik sistemiyle uyumlu olmalıdır (270 VDC "
+                "VAC 3 fazdan, diğer LRU'lar 28 VDC'den. Arayüz 4. nesil jet uçağı elektrik sistemiyle uyumlu olmalıdır (270 VDC "
                 "kullanılmaz).")
     v.note("EHS-SA-021", UKA)
     v.rep("EHS-SA-022", "28 VDC baradan", "platform baralarından (28 VDC + 115/200 VAC 3 faz)", alan=("metin",))
     v.set("EHS-LA-022", deger="28 VDC + 115/200 VAC 3 faz",
           metin="Güç Yönetimi (LC-07), MIL-STD-704F 28 VDC gücü tüm LC'lere, 115/200 VAC 3 faz 400 Hz gücü LC-03'e korumalı "
                 "olarak dağıtmalıdır.")
-    v.rep("EHS-PA-013", "28 VDC MIL-STD-704F ile çalışmalı",
-          f"MIL-STD-704F 115/200 VAC 3 faz 400 Hz ile çalışmalı (güç faktörü ≥ {tr(PF_AC, 2)}, TBR)", alan=("metin",))
-    v.rep("EHS-PA-013", "tüketmelidir.", "tüketmelidir (gerçek güç).", alan=("metin",))
     v.rep("EHS-PA-038", "MIL-STD-704F 28 VDC gücü korumalı olarak dağıtmalı;",
           f"MIL-STD-704F 28 VDC gücü korumalı olarak dağıtmalı, MPM için 115/200 VAC 3 faz kontaktör/SSPC kanalı (≥ 15 A/faz, "
           f"TBR) içermeli;", alan=("metin",))
+    v.model("PA_Bilesenler", "PC-07", E="Platform 28 VDC ve 115/200 VAC 3 faz 400 Hz baraları; tüm PC'ler (28 VDC), PC-03 MPM "
+                                        "(115 VAC 3 faz kontaktör/SSPC kanalı), PC-01 RWR-GY (veri), platform 'EH güç kes' ayrığı")
+    v.model("LA_Fonksiyonlar", "LF-09", C="28 VDC (tüm LC'ler) ve 115/200 VAC 3 faz (LC-03) primer gücün kanal bazında "
+                                          "koruması, dağıtımı, sıralaması, izlenmesi ve uzaktan kontrolü")
+    v.note("EHS-SA-003", f"Geniş hüzmeyle bant içinde azimutun ≈ %{100 * m['covin_min']:.0f}–{100 * m['covin_max']:.0f}'i "
+                         f"≥ 23 dBW, El ±30° kenarında ≈ {tr(m['elmin_erp'])} dBW (AS-48461 ile %22–35 ve ≈ 0 dBW).")
+
+
+def mpm_ac(v, kod, A, m, o):
+    """MPM 115/200 VAC 3 faz 400 Hz girişli (4. nesil jet uçağı uyumlu): MPM-SA…ALT, MPM PA modeli, güç bütçesi (J4, JP4)."""
+    lim = o["dclim"]
+    ifaz = lim / (math.sqrt(3) * 200 * PF_AC)
+    ipk = 2 * ifaz * math.sqrt(2)
+    pfc = math.ceil(lim * (1 - A["acfe"]) / 5) * 5
+    eta = round(A["acfe"] * 100)
+    i28 = lim / 28
+    kt = A.get("k_twt", f"K-{kod}-04")
+    v.rep("EHS-PA-013", "28 VDC MIL-STD-704F ile çalışmalı",
+          f"MIL-STD-704F 115/200 VAC 3 faz 400 Hz ile çalışmalı (güç faktörü ≥ {tr(PF_AC, 2)}, TBR)", alan=("metin",))
+    v.rep("EHS-PA-013", "tüketmelidir.", "tüketmelidir (gerçek güç).", alan=("metin",))
     # --- MPM-SA
     v.set("MPM-SA-027", deger="115/200 VAC 3 faz 400 Hz",
           metin=f"MPM, MIL-STD-704F 115/200 VAC 3 faz 400 Hz primer güçle (normal, anormal ve acil durum limitleri) "
                 f"çalışacak; güç faktörü ≥ {tr(PF_AC, 2)} (TBR) olacaktır.")
-    v.note("MPM-SA-027", f"28 VDC'de ≈ {tr(i28, 0)} A gerekirdi; 115/200 VAC 3 fazda ≈ {tr(ifaz)} A/faz.", acik="K-J4-04")
+    v.note("MPM-SA-027", f"28 VDC'de ≈ {tr(i28, 0)} A gerekirdi; 115/200 VAC 3 fazda ≈ {tr(ifaz)} A/faz.", acik=kt)
     v.rep("MPM-SA-028", "MPM DC giriş gücü", "MPM giriş gücü (115 VAC, gerçek güç)", alan=("metin",))
     v.rep("MPM-SA-086", "28 VDC girişinin ani kesilmesinde", "115/200 VAC girişinin (bir veya daha çok fazın) ani kesilmesinde")
     v.set("MPM-SA-087", deger=f"≤ {tr(ipk, 0)} A tepe/faz; ≤ 10 ms",
@@ -855,9 +919,8 @@ def j4_ek(v, m, o):
           f"MPC-04 EPC Giriş/LV: 115/200 VAC 3 faz 400 Hz girişi aktif güç faktörü düzeltmeli doğrultucuyla (≈ 650 V DC bara, "
           f"TBR) EPC'ye vermeli; tam yükte güç faktörü ≥ {tr(PF_AC, 2)}, faz akımı dengesizliği ≤ %5 (TBR) olmalı; akım "
           f"harmonikleri platform ICD'sine (TBR; referans RTCA DO-160 Bölüm 16) uymalıdır.",
-          "AC girişli MPM (kullanıcı kararı, F-16 uyumlu)", "MPM-PA-031", "MPC-04 EPC Giriş/LV", "T",
-          f"PF ≥ {tr(PF_AC, 2)}; ≤ %5", notu=UKA, prefix="ALT-LV", kg="Jet J4: AC giriş")
-    v.note("EHS-SA-001", "127RH1 bandı 7–18 GHz: 6–7 GHz sağlanmıyor.", acik="K-J4-05")
+          "AC girişli MPM (kullanıcı kararı, 4. nesil jet uçağı uyumlu)", "MPM-PA-031", "MPC-04 EPC Giriş/LV", "T",
+          f"PF ≥ {tr(PF_AC, 2)}; ≤ %5", notu=UKA, prefix="ALT-LV", kg=f"Jet {kod}: AC giriş")
     # --- Arcadia model: konvansiyonel TWT ve AC girişli EPC (MPM PA ve alt bileşenler), sistem PA/LA güç arayüzü
     hepsi = ["EHS-SA", "EHS-LA", "EHS-PA", "MPM-SA", "MPM-LA", "MPM-PA", "ALT"]
     v.toplu(hepsi, "tahsis", "Mini-TWT", "Konvansiyonel TWT")
@@ -865,7 +928,7 @@ def j4_ek(v, m, o):
     v.rep("MPM-SA-040", "Mini-TWT katot ömrü", "TWT katot ömrü", alan=("metin",))
     mp = "MPM_PA_Bilesenler"
     v.model(mp, "MPC-02", B=f"Konvansiyonel TWT (≈ {round(m['pamp'])} W, TBR)", D="Satın alınan bileşen (kritik, uzun tedarik)",
-            E="Gridli, PPM veya solenoid odaklı (TBR), harmonik bastırmalı helix, çok kademeli kolektör; ayrı EPC (K-J4-04)")
+            E=f"Gridli, PPM veya solenoid odaklı (TBR), harmonik bastırmalı helix, çok kademeli kolektör; ayrı EPC ({kt})")
     v.model(mp, "MPC-04", E="MIL-STD-704F AC EMI filtresi, 3 faz aktif PFC doğrultucu (≈ 650 V DC bara, TBR), inrush "
                             "sınırlayıcı, hold-up kondansatörü (DC barada), LV DC/DC",
             F="115/200 VAC 3 faz 400 Hz (dış), MPC-05, MPC-01, MPC-06")
@@ -880,26 +943,20 @@ def j4_ek(v, m, o):
         if r[0] == "ALT-LV-022":
             r[6] = "MPC-04 EPC Giriş/LV: SC-LV-07"
     v.model("PA_Bilesenler", "PC-03", B="MPM (SSPA + konvansiyonel TWT + EPC; 115/200 VAC 3 faz girişli)")
-    v.model("PA_Bilesenler", "PC-07", E="Platform 28 VDC ve 115/200 VAC 3 faz 400 Hz baraları; tüm PC'ler (28 VDC), PC-03 MPM "
-                                        "(115 VAC 3 faz kontaktör/SSPC kanalı), PC-01 RWR-GY (veri), platform 'EH güç kes' ayrığı")
-    v.model("LA_Fonksiyonlar", "LF-09", C="28 VDC (tüm LC'ler) ve 115/200 VAC 3 faz (LC-03) primer gücün kanal bazında "
-                                          "koruması, dağıtımı, sıralaması, izlenmesi ve uzaktan kontrolü")
     v.model("MPM_Aktorler", "ACT-03", B="Platform AC Güç Barası",
-            D="MIL-STD-704F 115/200 VAC 3 faz 400 Hz (F-16 uyumlu)")
+            D="MIL-STD-704F 115/200 VAC 3 faz 400 Hz (4. nesil jet uçağı uyumlu)" + (", pylon umbilikali üzerinden" if A.get("pod") else ""))
     # --- güç bütçesi sayfası: 3 faz akım
     g = "Guc_Butcesi"
     v.hucre(g, "A13", "Primer bara: 115/200 VAC 3 faz 400 Hz — eşdeğer √3 · V_LL · PF")
     v.hucre(g, "B13", f"=SQRT(3)*200*{PF_AC}")
     v.hucre(g, "C13", "V")
-    v.hucre(g, "D13", f"{v.etiket}: MIL-STD-704F AC; PF {tr(PF_AC, 2)} (TBR); F-16 uyumlu")
+    v.hucre(g, "D13", f"{v.etiket}: MIL-STD-704F AC; PF {tr(PF_AC, 2)} (TBR); 4. nesil jet uçağı uyumlu")
     v.hucre(g, "A24", "Faz akımı (yayın, rms)")
     v.hucre(g, "A19", "TWT+EPC giriş gücü (gereksinim Pout'ta, 0,5 dB çıkış kaybı ve PFC kaybı dahil)")
-    v.hucre(g, "B19", f"=B7*10^(0.5/10)/(B8*B9)/{ANT['J4']['acfe']}")
-    v.note("EHS-SA-003", f"Geniş hüzmeyle bant içinde azimutun ≈ %{100 * m['covin_min']:.0f}–{100 * m['covin_max']:.0f}'i "
-                         f"≥ 23 dBW, El ±30° kenarında ≈ {tr(m['elmin_erp'])} dBW (AS-48461 ile %22–35 ve ≈ 0 dBW).")
+    v.hucre(g, "B19", f"=B7*10^(0.5/10)/(B8*B9)/{A['acfe']}")
 
 
-def jet_donusumu(v, kod, kutup=True):
+def jet_donusumu(v, kod, kutup=True, pod=False, ac=False):
     """Jet ortamı (tüm jet varyantlarında ortak): irtifa, sıcaklık, titreşim, ivme, görev süresi, platform adı."""
     # platform adı
     v.toplu(["EHS-SA", "EHS-LA", "EHS-PA"], "metin", "İHA'nın", "uçağın")
@@ -925,8 +982,9 @@ def jet_donusumu(v, kod, kutup=True):
     for rid in ("EHS-PA-016", "EHS-PA-041"):
         v.rep(rid, "24 saatlik görev", "8 saatlik görev")
     # soğutma
-    v.rep("EHS-SA-026", "uçak ortam kontrol sisteminden (ECS)", "uçak ortam kontrol sisteminden (ECS, avionik soğutma havası)")
-    v.note("EHS-SA-026", "Jet ECS hava giriş sıcaklığı ve debisi platforma bağlı; sıvı (PAO) soğutma seçeneği.", acik="K-J-03")
+    if not pod:
+        v.rep("EHS-SA-026", "uçak ortam kontrol sisteminden (ECS)", "uçak ortam kontrol sisteminden (ECS, avionik soğutma havası)")
+        v.note("EHS-SA-026", "Jet ECS hava giriş sıcaklığı ve debisi platforma bağlı; sıvı (PAO) soğutma seçeneği.", acik="K-J-03")
     # titreşim ve ivme
     v.rep("EHS-SA-027", "(pervaneli uçak titreşim kategorisi)", "(jet uçak titreşim kategorisi, Kategori 12, TBR)")
     v.note("EHS-SA-027", "Top yerleşimine göre MIL-STD-810H 519.8 (top atışı titreşimi) eklenebilir.", acik="K-J-02")
@@ -958,12 +1016,14 @@ def jet_donusumu(v, kod, kutup=True):
     # platforma bağlı diğer gereksinimler: değer korunur, jet etkisi not edilir
     v.note("EHS-SA-013", "İnsanlı jette YKİ veri bağı yerine kokpit kontrol arayüzü; insansız jette (UCAV) aynen kalır.",
            acik="K-J-01")
-    v.note("EHS-SA-021", "Jette 28 VDC ve 115 VAC 400 Hz baraları var; 28 VDC korunur.")
+    if not (pod or ac):
+        v.note("EHS-SA-021", "Jette 28 VDC ve 115 VAC 400 Hz baraları var; 28 VDC korunur.")
     v.note("EHS-SA-028", "Jet çevre profilinde (titreşim, sıcaklık) MTBF tahmini yeniden yapılmalı.", acik="K-J-01")
     v.note("EHS-SA-057", "Jet kurban alıcı listesi (ateş kontrol radarı, IFF, TACAN, veri bağı) platformla güncellenmeli.",
            acik="K-J-04")
-    v.note("EHS-SA-060", "Jette antenler arası mesafe MALE'den kısa; Kosit_Butcesi izolasyonları yeniden hesaplanmalı.",
-           acik="K-J-04")
+    if not pod:
+        v.note("EHS-SA-060", "Jette antenler arası mesafe MALE'den kısa; Kosit_Butcesi izolasyonları yeniden hesaplanmalı.",
+               acik="K-J-04")
     v.sayfa_rep("MPM_Aktorler", "MALE İHA güç bütçesi kısıtlı", "Jet güç bütçesi (28 VDC; 115 VAC mevcut)")
     v.sayfa_rep("MPM_Aktorler", "Pervaneli MALE titreşim spektrumu", "Jet titreşim spektrumu (514.8 Kat. 12) ve 9 g ivme")
     # Arcadia model sayfaları: OA (platform, aktörler, senaryolar), LA/PA arayüzleri
@@ -981,22 +1041,39 @@ def jet_donusumu(v, kod, kutup=True):
                                    "odaklaması ve helix akımı (K-J-02)"])
     v.sayfa_rep("OA_Modlar", "YKİ komutu", "pilot / YKİ komutu")
     v.model_rep("PA_Bilesenler", "İHA görev bilgisayarı / YKİ", "uçak görev bilgisayarı (insansızda YKİ)")
-    v.model("PA_Bilesenler", "PC-08", E="Uçak ECS (avionik soğutma havası; sıvı PAO seçeneği K-J-03), tüm LRU'lar")
-    v.model("PA_Bilesenler", "PC-09", D="Gövde antenleri (jet gövdesine gömülü, K-J-04)")
-    v.model("PA_Bilesenler", "PC-10", D="Gövde antenleri (jet gövdesine gömülü, K-J-04)")
-    v.model("MPM_Aktorler", "ACT-03", D="MIL-STD-704F 28 VDC (F-16: 28 VDC ve 115/200 VAC 3 faz 400 Hz mevcut; 270 VDC yok)")
-    v.model("MPM_Aktorler", "ACT-04", B="Soğutma Ortamı (jet ECS avionik soğutma havası; sıvı PAO seçeneği)",
-            F="Jet ECS hava sıcaklığı ve debisi platforma bağlı (K-J-03)")
+    if not pod:
+        v.model("PA_Bilesenler", "PC-08", E="Uçak ECS (avionik soğutma havası; sıvı PAO seçeneği K-J-03), tüm LRU'lar")
+        v.model("PA_Bilesenler", "PC-09", D="Gövde antenleri (jet gövdesine gömülü, K-J-04)")
+        v.model("PA_Bilesenler", "PC-10", D="Gövde antenleri (jet gövdesine gömülü, K-J-04)")
+        v.model("MPM_Aktorler", "ACT-04", B="Soğutma Ortamı (jet ECS avionik soğutma havası; sıvı PAO seçeneği)",
+                F="Jet ECS hava sıcaklığı ve debisi platforma bağlı (K-J-03)")
+    v.model("MPM_Aktorler", "ACT-03", D="MIL-STD-704F 28 VDC (4. nesil jet uçağı: 28 VDC ve 115/200 VAC 3 faz 400 Hz mevcut; 270 VDC yok)")
     # kapsam sütunu: MALE'ye özgü → jet'e özgü
     hepsi = ["EHS-SA", "EHS-LA", "EHS-PA", "MPM-SA", "MPM-LA", "MPM-PA", "ALT"]
     v.toplu(hepsi, "kapsam", "MALE'ye özgü", "Jet'e özgü")
     v.toplu(hepsi, "kgerekce", "MALE'ye özgü", "jet'e özgü")
     for rid, kg in (("EHS-SA-006", "OS-06 jet operasyon zarfı"), ("EHS-SA-007", "Jet görev süresi (8 h, TBR)"),
                     ("EHS-SA-024", "Jet operasyon irtifası"), ("EHS-SA-025", "Jet sıcaklık zarfı"),
-                    ("EHS-SA-026", "Jet ECS soğutması"), ("EHS-SA-027", "Jet uçak titreşimi (Kat. 12), jet ivmeleri (9 g)"),
+                    ("EHS-SA-026", "Jet pod soğutması (ram hava + fan)" if pod else "Jet ECS soğutması"),
+                    ("EHS-SA-027", "Jet harici yük titreşimi, jet ivmeleri (9 g)" if pod else
+                     "Jet uçak titreşimi (Kat. 12), jet ivmeleri (9 g)"),
                     ("EHS-SA-013", "İnsansız platform: YKİ veri bağı kaybı (insanlı jette kokpit)")):
         v.set(rid, kgerekce=kg)
     v.toplu(hepsi, "kgerekce", "MALE", "jet")
+    # gerekçe sütunu: MALE/İHA gerekçeleri jete
+    for eski, yeni in (("MALE dayanımı (24 saat ve üzeri)", "Jet görev süresi (havada ikmalle, TBR)"),
+                       ("MALE dayanımı", "Jet görev süresi"), ("İHA elektrik sistemi", "Uçak elektrik sistemi"),
+                       ("İHA güç bütçesi", "Uçak güç bütçesi"), ("MALE operasyon zarfı", "Jet operasyon zarfı"),
+                       ("MALE çevre koşulları (yerde sıcak, irtifada soğuk)",
+                        "Jet çevre koşulları (yerde sıcak, kinetik ısınma, irtifada soğuk)"),
+                       ("Kompozit gövdeli İHA'da", "Kompozit veya metal gövdeli uçakta"),
+                       ("İHA paketinin", "uçak paketinin"), ("MALE ortamı", "Jet ortamı"),
+                       ("MALE platform DC barası (270 VDC alternatifi TBR).",
+                        "Jet platform 28 VDC barası (4. nesil jet uçağı: 115/200 VAC 3 faz da mevcut; 270 VDC yok)."),
+                       ("MALE tavan irtifası", "Jet tavan irtifası (≈ 50.000 ft)"),
+                       ("MALE faydalı yük kütle bütçesi.", "Jet faydalı yük / istasyon kütle bütçesi."),
+                       ("MALE", "jet"), ("İHA'", "uçağ'"), ("İHA", "uçak")):
+        v.toplu(hepsi, "gerekce", eski, yeni)
     # açık kararlar
     v.kk("K-J-01", "Jet platformu ve ortam değerleri",
          "Platform belli değil (savaş uçağı sınıfı varsayıldı). İrtifa 50.000 ft, ortam +71 °C, 514.8 Kat. 12, 513.8 9 g / "
@@ -1006,16 +1083,132 @@ def jet_donusumu(v, kod, kutup=True):
          "9 g operasyonel ivmede mini-TWT ışın odaklaması ve helix akımı; jet titreşiminde faz modülasyonu ≤ 2° rms. Top "
          "atışı titreşimi (519.8) yerleşime bağlı.", "(a) Üretici 9 g verisi iste. (b) TWT'yi titreşim izolatörüyle monte et. "
          "(c) Kritik eksende ivmeyi sınırlayan yerleşim.", "MPM-SA-034, MPM-SA-050, ALT-TWT-015, ALT-TWT-020")
-    v.kk("K-J-03", "Jet soğutması ve sıcak ortam",
-         "Jet ECS avionik havası debisi ve giriş sıcaklığı platforma bağlı; ortam +71 °C ve kinetik ısınma MPM taban "
-         "plakasını (+71 °C) zorlar. MPM ısısı EHS-PA-021'de.", "(a) ECS ICD'siyle hava koşulunu kesinleştir. (b) Sıvı "
-         "(PAO) soğuk plaka. (c) Sıcak koşulda ışıma süresini sınırla.", "EHS-SA-025, EHS-SA-026, MPM-SA-033, MPM-PA-045")
-    v.kk("K-J-04", "Anten entegrasyonu (jet gövdesi)",
-         "TX antenleri gövde yüzeyinde radomlu yuvalara gömülü olmalı; sürüklenme, RCS ve yapısal kesit etkisi. Gerçek "
-         "antenlerde (AS-48461-07, 2 kg) boyut sorunu; geniş hüzme için 127RH1 bilgi amaçlı aday (Anten_Trade).",
-         "(a) Gömülü radomlu yuva. (b) Konformal anten. (c) Kanat ucu / dikey kuyruk yerleşimi.",
-         "EHS-SA-060, EHS-PA-036, EHS-PA-098")
-    v.rehber(f"{v.etiket}: jet platformu (gövde içi dağıtık). Ortam değerleri savaş uçağı sınıfı için TBR (K-J-01…04).")
+    if pod:
+        v.kk("K-J-03", "Jet pod soğutması ve sıcak ortam",
+             "Jet hızında ram hava debisi bol, ama yüksek Mach'ta toplam sıcaklık artar (M 0,9 deniz seviyesinde ≈ +35 °C); "
+             "ortam +71 °C ile MPM taban plakasını (+71 °C) zorlar. Yerde ve taksi sırasında yalnız fan.",
+             "(a) Ram hava + fan, yerde ışıma süresi sınırı. (b) Pod içi sıvı döngü + yüzey ısı değiştiricisi. "
+             "(c) Yüksek Mach'ta güç sınırlaması (foldback).", "EHS-SA-025, EHS-SA-026, MPM-SA-033, MPM-PA-045")
+        v.kk("K-J-04", "Kurban alıcılar ve pod–platform izolasyonu (jet)",
+             "Jet kurban alıcıları (ateş kontrol radarı, IFF, TACAN, veri bağı) ve pod antenleri ile platform antenleri "
+             "arasındaki izolasyon platform ve istasyon seçimine bağlı.",
+             "(a) İstasyon seçimiyle Kosit_Butcesi'ni yeniden hesapla. (b) Korunan frekans listesi ve susturma.",
+             "EHS-SA-057, EHS-SA-060")
+    else:
+        v.kk("K-J-03", "Jet soğutması ve sıcak ortam",
+             "Jet ECS avionik havası debisi ve giriş sıcaklığı platforma bağlı; ortam +71 °C ve kinetik ısınma MPM taban "
+             "plakasını (+71 °C) zorlar. MPM ısısı EHS-PA-021'de.", "(a) ECS ICD'siyle hava koşulunu kesinleştir. (b) Sıvı "
+             "(PAO) soğuk plaka. (c) Sıcak koşulda ışıma süresini sınırla.", "EHS-SA-025, EHS-SA-026, MPM-SA-033, MPM-PA-045")
+        v.kk("K-J-04", "Anten entegrasyonu (jet gövdesi)",
+             "TX antenleri gövde yüzeyinde radomlu yuvalara gömülü olmalı; sürüklenme, RCS ve yapısal kesit etkisi. Gerçek "
+             "antenlerde (AS-48461-07, 2 kg) boyut sorunu; geniş hüzme için 127RH1 bilgi amaçlı aday (Anten_Trade).",
+             "(a) Gömülü radomlu yuva. (b) Konformal anten. (c) Kanat ucu / dikey kuyruk yerleşimi.",
+             "EHS-SA-060, EHS-PA-036, EHS-PA-098")
+    v.rehber(f"{v.etiket}: jet platformu ({'harici yük pod' if pod else 'gövde içi dağıtık'}). Ortam değerleri savaş uçağı "
+             f"sınıfı için TBR (K-J-01…04).")
+
+
+# ======================================================================== jet pod'ları: JP1 (J1 anteni), JP4 (J4 anteni, 127RH1)
+UKJP = ("Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka "
+        "sektör); JP1 = J1 anteni, JP4 = J4 anteni; pylon 4. nesil jet uçağı uyumlu 115/200 VAC 3 faz")
+JET_DOSYA.update(JP1="Ucak/JP1_Pod_QuadRidge_Jet.xlsx", JP4="Ucak/JP4_Pod_127RH1_Jet.xlsx")
+
+
+def _jet_pod(jp, anten):
+    import copy as _c
+    A = _c.deepcopy(ANT["P"])
+    m = M[jp]
+    kb = koni_bilgi(jp)
+    koni = math.floor(kb["th_min"][0])
+    kp = f"K-{jp}-"
+    sysdc = sistem_dc(jp, m["dc"])
+    ifaz = sysdc / (math.sqrt(3) * 200 * PF_AC)
+    conv = pv("conv", jp)
+    isi = m["heat"] + pv("dcoth", jp) + (pv("dcoth", jp) + (0 if pv("acfe", jp) < 1 else m["dc"])) * (1 / conv - 1)
+    A.update(dosya=JET_DOSYA[jp], jet=True, pylon="AC", koni=koni, mlim_sys=GV["mlim"],
+             baslik=f"Jet pod: burun ve kuyrukta 1'er {anten} (±45° eğik), SPDT, 115/200 VAC 3 faz pylon (4. nesil jet uçağı uyumlu), "
+                    f"ram hava + fan",
+             konsept=f"ön/arka koni (±{koni}°, TBR), yan sektörlerde karıştırma yok",
+             ozet_ek=f"Jete takılan pod: tek LRU (iç LRM'ler). Kapsama {kp}01, kütle {kp}02, soğutma {kp}03, pylon gücü {kp}04, "
+                     f"radom {kp}05.",
+             kapsama_par=("Kapsama (≥ 23 dBW)", f"ön/arka koni ±{koni}° ({tr(kb['th_lo'][1], 0)} GHz'te ≈ "
+                                                 f"±{tr(kb['th_lo'][0], 0)}°)", "yan sektörler kapsanmaz (kullanıcı kararı)"),
+             notlar=[("EHS-SA-004", "Pod: eş zamanlı tehditler ön ve arka koniler arasında SPDT ile µs düzeyinde zaman "
+                                    "paylaşımıyla karıştırılır; koni dışındaki tehditler karıştırılamaz.", kp + "01")])
+    A["kk"] = [
+        (kp + "01", "Jet pod kapsaması: yalnız ön ve arka koni",
+         f"≥ 23 dBW yalnız boresight ±{koni}° ({tr(kb['th_min'][1], 0)} GHz'te ≈ ±{tr(kb['th_min'][0])}°, "
+         f"{tr(kb['th_lo'][1], 0)} GHz'te ≈ ±{tr(kb['th_lo'][0])}°) koniler içinde (azimutun ≈ "
+         f"%{100 * m['covin_min']:.0f}–{100 * m['covin_max']:.0f}'i); yan sektörlerde karıştırma yok. RWR yalnız ön/arka ±60° "
+         f"(TBR), yön sektör düzeyinde. Manevra yapan jette tehdit koni dışına hızla çıkabilir. Kullanıcı kararı: jamming "
+         f"öncelikli, RWR ikincil.",
+         "(a) Kabul: angajman geometrisi tehdidi ön/arka koniye alır. (b) Pod yanlarına anten ekle. (c) Ön/arka anteni "
+         "mekanik yönlendir.", "EHS-SA-003, EHS-SA-031, EHS-SA-072, EHS-LA-003, EHS-LA-030, EHS-LA-072, EHS-PA-045, EHS-PA-119, "
+                              "EHS-PA-120"),
+        (kp + "02", "Jet pod kütlesi ve askı",
+         f"Pod kütlesi ≈ {tr(m['sysm'])} kg > 30 kg (EHS-SA-023, TBR; ≈ {tr(m['sysm'] - 30)} kg aşım). Kaynak: pod yapısı/radom/"
+         f"soğutma ≈ 11 kg, güç modülü 3,5 kg, MPM ≈ {tr(PV['mmpm'][jp] + GV['mres'])} kg. Jet pylon kapasitesi MALE'den yüksek; "
+         f"limit platformla teyit edilmeli (kullanıcı kararı: limit tüm varyantlarda 30 kg, aşım açık karar).",
+         "(a) Platform pylon verisiyle limiti yeniden müzakere et. (b) Yapıyı kompozitle hafiflet. (c) RWR'yi platformda bırak.",
+         "EHS-SA-023, yeni EHS-SA (harici yük), PA_Butceler §4"),
+        (kp + "03", "Jet pod soğutması (ram hava + fan)",
+         f"Işımada pod ısısı ≈ {round(isi, -1):.0f} W (MPM ≈ {round(m['heat'])} W dahil). Jet hızında ram hava bol, ama yüksek "
+         f"Mach'ta toplam sıcaklık artar (M 0,9 deniz seviyesinde ≈ +35 °C); yerde ve taksi sırasında yalnız fan.",
+         "(a) Ram hava + fan, yerde ışıma süresi sınırı. (b) Pod içi sıvı döngü + yüzey ısı değiştiricisi. (c) Yüksek Mach'ta "
+         "güç sınırlaması (foldback).", "EHS-SA-026, EHS-LA-026, EHS-PA-021, EHS-PA-040"),
+        (kp + "04", "Pylon güç arayüzü (4. nesil jet uçağı uyumlu)",
+         f"Pod 115/200 VAC 3 faz 400 Hz pylon beslemesi (4. nesil jet uçağı: 115/200 VAC ve 28 VDC; 270 VDC yok). Işımada ≈ {sysdc:.0f} W → "
+         f"≈ {tr(ifaz)} A/faz (PF {tr(PF_AC, 2)}); MIL-STD-1760 sınıf I primer AC ≈ 10 A/faz (TBR)."
+         + (" MPM AC'den doğrudan (PFC'li), diğer LRM'ler pod güç modülünden 28 VDC." if pv("acfe", jp) < 1 else
+            " Pod güç modülü 115 VAC 3 faz → 28 VDC; MPM 28 VDC iç baradan."),
+         "(a) Kabul (4. nesil jet uçağı uyumlu). (b) Platformun 1760 sınıfını ve istasyon AC yük payını teyit et.",
+         "EHS-SA-021, EHS-SA-022, EHS-LA-022, EHS-PA-038"),
+        (kp + "05", "Radom ve anten yerleşimi",
+         f"{anten} burun/kuyruk radomuna sığmalı; radom kaybı 18 GHz'te ≤ 0,5 dB (TBR) bütçede yok, 1 dB tasarım marjından "
+         f"karşılanıyor. Pod içinde ön/arka TX–RX izolasyonu (≥ 85 dB) sağlanmalı; yüksek hızda radom yağmur erozyonu.",
+         "(a) Radom kaybını ölç, marjdan düş. (b) Radom kaybı > 0,5 dB ise MPM gücünü artır.",
+         "EHS-PA-036, EHS-SA-060, EHS-PA-108, PA_Butceler §1"),
+        (kp + "06", "Eğik polarizasyon jet yatışında",
+         f"±45° eğik montaj düz uçuşta H/V radara 3 dB; 45° yatışta dik polarizasyonlu radara ≥ 20 dB (pratikte sıfır).",
+         "(a) Kabul. (b) H/V seçilebilir çift polarizasyonlu sürüm (anahtar ≥ 1,25 × MPM gücü).",
+         "Yeni EHS-SA/LA/PA polarizasyon zinciri")]
+    A["param"] = [("Platform", "Jet, harici yük pod (TBR: savaş uçağı sınıfı, 4. nesil jet uçağı uyumlu)", "Tek LRU, içinde LRM'ler"),
+                  ("Anten", f"{anten}, ±45° eğik, 1 ön (burun) + 1 arka (kuyruk)", "J" + jp[2:] + " anteniyle aynı"),
+                  ("RF yolu", "SPDT + kısa kablo", "≈ 0,8 dB"),
+                  ("RWR", "2 anten (ön/arka), sektör düzeyinde yön", "İkincil görev (MALE pod'daki gibi)"),
+                  ("Besleme / soğutma", "115/200 VAC 3 faz pylon (4. nesil jet uçağı uyumlu) → 28 VDC iç bara (%92); ram hava + fan",
+                   "MPM AC'den doğrudan" if pv("acfe", jp) < 1 else "MPM 28 VDC iç baradan")]
+    return A
+
+
+ANT["JP1"] = _jet_pod("JP1", "AS-48461-07")
+_j4 = ANT["J4"]
+ANT["JP4"] = _jet_pod("JP4", "CAES/Frontgrade 127RH1")
+ANT["JP4"].update(
+    kisa="127RH1", akg=_j4["akg"], ekkg=0.2, path=800, anma=1000, mkg=11.6, hacim=8.0, acfe=_j4["acfe"],
+    mpc=dict(twt=(4.0, 2.3), lv=(1.3, 0.8), epc=(3.0, 2.3), chs=(2.5, 1.9)), la_pol=_j4["la_pol"],
+    pa_pol=(_j4["pa_pol"][0], _j4["pa_pol"][1].replace("≥ 950 W", "≥ 800 W"), _j4["pa_pol"][2].replace("≥ 950 W", "≥ 800 W")),
+    pa_ad="CAES/Frontgrade 127RH1 EW hornu, WRD650–koaks adaptörlü (≥ 800 W), ±45° eğik", pol_kisa=_j4["pol_kisa"],
+    k_twt="K-JP4-07", k_bant="K-JP4-08",
+    pa036=("Ön ve arka TX antenleri pod burun ve kuyruk radomlarına, boresight azimutta 0° ve 180°, elevasyonda −5° (TBR) "
+           "olacak şekilde yerleşmeli; doğrusal polarizasyonlu geniş hüzmeli EW hornu (CAES/Frontgrade 127RH1 sınıfı) ±45° eğik "
+           "kullanılmalı: 7–18 GHz'te kazanç ≥ 5 dBi (7 GHz) … 8 dBi (18 GHz), 3 dB hüzme E 30° / H 60°; VSWR ≤ 2,5:1; ≥ 800 W "
+           "CW (TBR, üretici verisi yayımlanmamış) taşımalıdır.", "≥ 5 dBi; 0°/180°, −5° (TBR); ≥ 800 W (TBR)"))
+ANT["JP4"]["kk"] += [
+    ("K-JP4-07", "Yüksek MPM gücü (635 W, konvansiyonel TWT)",
+     f"5 dBi kazanç için MPM {M['JP4']['psel']} W, TWT ≈ {round(M['JP4']['pamp'])} W: mini-TWT sınıfının üstünde; MPM girişi "
+     f"≈ {round(M['JP4']['dc'], -1):.0f} W (115/200 VAC 3 faz, PFC), ısı ≈ {round(M['JP4']['heat'], -1):.0f} W, kütle ≈ 11,6 kg "
+     f"(TBR); sistem ≈ {sistem_dc('JP4', M['JP4']['dc']):.0f} W > 1050 W.",
+     "(a) Sıvı soğutma. (b) Yüksek kazançlı anten (JP1). (c) Sistem güç limitini jet için yeniden müzakere et.",
+     "EHS-PA-002/013/018/021, MPM-SA-002/027/028, EHS-SA-022"),
+    ("K-JP4-08", "6–7 GHz bant boşluğu", "127RH1 bandı 7–18 GHz; EHS-SA-001 (6–18 GHz) 6–7 GHz'te sağlanmıyor.",
+     "(a) 6–7 GHz için ek anten. (b) Üreticiden 6–18 GHz sürüm iste. (c) EHS-SA-001'i 7–18 GHz'e daralt.", "EHS-SA-001, EHS-PA-036"),
+    ("K-JP4-09", "Anten güç taşıma ve WRD650 adaptörü",
+     "127RH1'in güç taşıma değeri yayımlanmamış; kullanım ≈ 635 W CW, 50.000 ft'te dalga kılavuzu ve adaptörde "
+     "korona/multipaction riski.", "(a) Üretici teyidi. (b) Basınçlandırılmış dalga kılavuzu. (c) Yüksek güç sürümü iste.",
+     "EHS-PA-036, EHS-PA-033")]
+ANT["JP4"]["param"][1] = ("Anten", "CAES/Frontgrade 127RH1, ±45° eğik, 1 ön + 1 arka; WRD650 adaptör",
+                          "7–18 GHz; 5–8 dBi; E 30° / H 60°; J4 anteniyle aynı")
 
 
 def uret_j0():
@@ -1041,13 +1234,17 @@ def uret(kod):
     v = Varyant(kod, A["baslik"], ozet)
     o = twt_olcekle(v, kod, A, P)
     gercek_anten(v, kod, A, m, P, o["dclim"], o["mlim"], o["heat"], o["lin"])
-    if A.get("pod"):
-        pod_donusumu(v, A, m, P, o)
     if A.get("jet"):
-        v.kaynak = f"Varyant {kod} (2026-11-30): jet, gerçek anten"
-        jet_donusumu(v, kod)
-        if kod == "J4":
-            j4_ek(v, m, o)
+        v.kaynak = f"Varyant {kod} (2026-11-30): jet, {'pod, ' if A.get('pod') else ''}gerçek anten"
+        jet_donusumu(v, kod, pod=A.get("pod", False), ac=bool(A.get("acfe")))
+    if A.get("pod"):
+        pod_donusumu(v, kod, A, m, P, o)
+    if A.get("acfe"):
+        mpm_ac(v, kod, A, m, o)
+    if kod == "J4":
+        j4_ek(v, m, o)
+    if A["kisa"] == "127RH1":
+        v.note("EHS-SA-001", "127RH1 bandı 7–18 GHz: 6–7 GHz sağlanmıyor.", acik=A["k_bant"])
     par = A["param"] + [
         ("Bant içi kazanç", f"{tr(m['gmin'])}–{tr(m['gmax'])} dBi", f"en düşük {m['fmin']} GHz'te"),
         ("Az HPBW", f"{tr(m['azmin'], 0)}–{tr(m['azmax'], 0)}°", "18 GHz'te en dar"),
@@ -1068,5 +1265,5 @@ def uret(kod):
 
 
 if __name__ == "__main__":
-    for k in (sys.argv[1:] or ["V1", "V2", "V3", "P", "J0", "J1", "J2", "J3", "J4"]):
+    for k in (sys.argv[1:] or ["V1", "V2", "V3", "P", "J0", "J1", "J2", "J3", "J4", "JP1", "JP4"]):
         uret_j0() if k == "J0" else uret(k)

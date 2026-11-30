@@ -93,8 +93,29 @@ for _j, _b in JET.items():
             _d[_j] = _d[_b]
 PV["pol"]["J3"] = 3.0
 PV["xpol"]["J3"] = 3.0
-PV["acfe"] = {"J4": 0.96}  # J4: MPM 115/200 VAC 3 faz girişli, PFC doğrultucu verimi (TBR; kullanıcı kararı 2026-11-30, F-16 uyumlu)
+# Jet pod'ları (kullanıcı kararı 2026-11-30): ön/arka 1'er anten, RWR MALE pod'daki gibi sınırlı; JP1 = J1 anteni,
+# JP4 = J4 anteni (127RH1). Pylon 4. nesil jet uçağı uyumlu 115/200 VAC 3 faz; pod güç modülü → 28 VDC (%92). JP4'te MPM AC'den doğrudan.
+JET.update({"JP1": "V1", "JP4": "R"})
+JET_HDR.update({"JP1": "JP1 — Jet pod, J1 anteni (AS-48461-07, ön/arka)", "JP4": "JP4 — Jet pod, J4 anteni (127RH1, ön/arka)"})
+for _j, _b in (("JP1", "V1"), ("JP4", "R")):
+    BORE[_j] = [0, 180]
+    for _d in PV.values():
+        if _b in _d:
+            _d[_j] = _d[_b]
+PV["lline"].update(JP1=0.8, JP4=0.8)
+PV["dcoth"].update(JP1=240, JP4=240)
+PV["conv"].update(JP1=0.92, JP4=0.92)
+PV["moth"].update(JP1=26.5, JP4=26.5)
+PV["mext"].update(JP1=0.05, JP4=0.2)   # JP1: 2 port yükü; JP4: 2 WRD650 adaptörü
+PV["mmpm"].update(JP1=4.0, JP4=11.3)   # JP4 ≈ 635 W konvansiyonel TWT (745 W'ta 12,8 kg'dan ölçek, TBR)
+PV["acfe"] = {"J4": 0.96, "JP4": 0.96}  # J4: MPM 115/200 VAC 3 faz girişli, PFC doğrultucu verimi (TBR; kullanıcı kararı 2026-11-30, 4. nesil jet uçağı uyumlu)
 PV["mmpm"]["J3"] = 4.7  # 180 W TWT sınıfı (V1 160 W 4,4 kg ile V2 185 W 4,8 kg arası) — varyant MPM tahsisi 5,0 kg
+
+
+def sistem_dc(v, dc):
+    """Platformdan çekilen yayın gücü: diğer yükler güç modülünden; MPM DC girişliyse o da modülden, AC girişliyse doğrudan."""
+    c = pv("conv", v)
+    return pv("dcoth", v) / c + (dc if pv("acfe", v) < 1 else dc / c)
 
 
 def taban_anten(v):
@@ -162,7 +183,7 @@ def model():
                       preq_dbw=preq_dbw, preq=preq, psel=psel, pamp=pamp, tech=tech, dc=dc,
                       heat=dc - psel, eff=psel / dc, lin=GV["lin0"] + 10 * math.log10(psel / 150),
                       erpmin=10 * math.log10(psel) + min(gs) - L, erpmax=10 * math.log10(psel) + max(gs) - L,
-                      sysdc=(pv("dcoth", v) + dc) / pv("conv", v), sysm=mall,
+                      sysdc=sistem_dc(v, dc), sysm=mall,
                       cov=[(rows[f]["cov"] if rows[f] else 0) for f in FREQS],
                       covmin=min((rows[f]["cov"] if rows[f] else 0) for f in FREQS),
                       covin_min=min(inb), covin_max=max(inb),
