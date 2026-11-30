@@ -61,7 +61,7 @@ VAR_HDR = {
     "V1": "V1 — Tek port, ±45° eğik montaj\nAS-48461-07",
     "V2": "V2 — Dairesel, özel 90° hibrit\nAS-48461-07",
     "V3": "V3 — H/V, hazır SPDT anahtar\nAS-48461-07",
-    "R": "Bilgi — CAES/Frontgrade 127RH1\n(±45° eğik; MALE bilgi, jette J4 varyantı)",
+    "R": "Bilgi — CAES/Frontgrade 127RH1\n(±45° eğik; bilgi — geniş hüzme adayı)",
     "P": "P — Pod: ön/arka 1'er anten\nAS-48461-07, tek port ±45° eğik",
 }
 PV = {  # varyanta özgü girdiler
@@ -82,10 +82,9 @@ PV = {  # varyanta özgü girdiler
 # Jet varyantları (kullanıcı kararı 2026-11-30): gövde içi dağıtık; anten konfigürasyonu taban/V1/V2/V3 ile aynı.
 # Fark: jet ortamı ve ±60° yatış zarfı (TBR). Polarizasyon: V2 dairesel 3 dB (değişmez); V3 H/V seçimi ±60° yatışta
 # en kötü 45° uyumsuzluk → 3 dB; V1 ±45° eğik: düz uçuşta 3 dB, ±45° yatışta bir polarizasyona sıfır (açık karar).
-JET = {"J0": "Taban", "J1": "V1", "J2": "V2", "J3": "V3", "J4": "R"}  # J4: 127RH1 geniş hüzme (kullanıcı kararı 2026-11-30)
+JET = {"J0": "Taban", "J1": "V1", "J2": "V2", "J3": "V3"}
 JET_HDR = {"J0": "J0 — Jet, taban (teorik 9 dBi)", "J1": "J1 — Jet, V1 anteni (±45° eğik)",
-           "J2": "J2 — Jet, V2 anteni (dairesel)", "J3": "J3 — Jet, V3 anteni (H/V anahtar)",
-           "J4": "J4 — Jet, 127RH1 geniş hüzme (±45° eğik)"}
+           "J2": "J2 — Jet, V2 anteni (dairesel)", "J3": "J3 — Jet, V3 anteni (H/V anahtar)"}
 for _j, _b in JET.items():
     BORE[_j] = BORE[_b]
     for _d in PV.values():
@@ -93,23 +92,27 @@ for _j, _b in JET.items():
             _d[_j] = _d[_b]
 PV["pol"]["J3"] = 3.0
 PV["xpol"]["J3"] = 3.0
-# Jet pod'ları (kullanıcı kararı 2026-11-30): ön/arka 1'er anten, RWR MALE pod'daki gibi sınırlı; JP1 = J1 anteni,
-# JP4 = J4 anteni (127RH1). Pylon 4. nesil jet uçağı uyumlu 115/200 VAC 3 faz; pod güç modülü → 28 VDC (%92). JP4'te MPM AC'den doğrudan.
-JET.update({"JP1": "V1", "JP4": "R"})
-JET_HDR.update({"JP1": "JP1 — Jet pod, J1 anteni (AS-48461-07, ön/arka)", "JP4": "JP4 — Jet pod, J4 anteni (127RH1, ön/arka)"})
-for _j, _b in (("JP1", "V1"), ("JP4", "R")):
-    BORE[_j] = [0, 180]
-    for _d in PV.values():
-        if _b in _d:
-            _d[_j] = _d[_b]
-PV["lline"].update(JP1=0.8, JP4=0.8)
-PV["dcoth"].update(JP1=240, JP4=240)
-PV["conv"].update(JP1=0.92, JP4=0.92)
-PV["moth"].update(JP1=26.5, JP4=26.5)
-PV["mext"].update(JP1=0.05, JP4=0.2)   # JP1: 2 port yükü; JP4: 2 WRD650 adaptörü
-PV["mmpm"].update(JP1=4.0, JP4=11.3)   # JP4 ≈ 635 W konvansiyonel TWT (745 W'ta 12,8 kg'dan ölçek, TBR)
-PV["acfe"] = {"J4": 0.96, "JP4": 0.96}  # J4: MPM 115/200 VAC 3 faz girişli, PFC doğrultucu verimi (TBR; kullanıcı kararı 2026-11-30, 4. nesil jet uçağı uyumlu)
-PV["mmpm"]["J3"] = 4.7  # 180 W TWT sınıfı (V1 160 W 4,4 kg ile V2 185 W 4,8 kg arası) — varyant MPM tahsisi 5,0 kg
+# Jet pod'u (kullanıcı kararı 2026-11-30): ön/arka 1'er anten, RWR MALE pod'daki gibi sınırlı; JP1 = J1 anteni.
+# Pylon 4. nesil jet uçağı uyumlu 115/200 VAC 3 faz; pod güç modülü → 28 VDC (%92).
+JET.update({"JP1": "V1"})
+JET_HDR.update({"JP1": "JP1 — Jet pod, J1 anteni (AS-48461-07, ön/arka)"})
+BORE["JP1"] = [0, 180]
+for _d in PV.values():
+    if "V1" in _d:
+        _d["JP1"] = _d["V1"]
+PV["lline"]["JP1"] = 0.8
+PV["dcoth"]["JP1"] = 240
+PV["conv"]["JP1"] = 0.92
+PV["moth"]["JP1"] = 26.5
+PV["mext"]["JP1"] = 0.05
+PV["acfe"] = {}  # AC girişli MPM yok (J4/JP4 kaldırıldı, kullanıcı kararı 2026-11-30)
+# RCS kabulü (kullanıcı kararı 2026-11-30): MALE İHA σ = 1 m², jet σ = 2 m² (+3 dB) → jet ERP ≥ 31 dBW (61 dBm), kapsama
+# içi minimum ≥ 26 dBW. Yalnız tek konvansiyonel TWT seçenekleri (6–18 GHz CW tek tüp ≈ 250–600 W).
+SIGMA = {"IHA": 1.0, "Jet": 2.0}
+PV["erp"] = {j: 31.0 for j in JET}
+PV["erpmin"] = {j: 26.0 for j in JET}
+# Konvansiyonel tek TWT'li MPM kütle tahmini (V'lerden √(P) ölçeği, TBR)
+PV["mmpm"].update(J0=5.8, J1=6.2, J2=6.7, J3=6.6, JP1=5.7)
 
 
 def sistem_dc(v, dc):
@@ -151,11 +154,11 @@ def model():
         el = [p[2] for p in pts.values() if p]
         fmin = min((f for f in FREQS if pts[f]), key=lambda f: pts[f][0])
         L = pv("lline", v) + GV["marj"] + PV["pol"][v] + PV["extra"][v]
-        preq_dbw = GV["erp"] + L - min(gs)
+        preq_dbw = pv("erp", v) + L - min(gs)
         preq = 10 ** (preq_dbw / 10)
-        psel = 150 if taban_anten(v) == "Taban" else math.ceil(preq / 5 - 1e-9) * 5
+        psel = 150 if v == "Taban" else math.ceil(preq / 5 - 1e-9) * 5
         pamp = psel * 10 ** (GV["lout"] / 10)
-        tech = "Mini-TWT + SSPA sürücü"
+        tech = "Mini-TWT + SSPA sürücü" if pamp <= 250 else "Konvansiyonel TWT + SSPA sürücü"
         dc = (pamp / GV["etwt"] / GV["eepc"] + GV["heat"] / GV["eepc"] + GV["sspa"] + GV["ctrl"]) / pv("acfe", v)
         gaps = araliklar(v)
         rows = {}
@@ -165,7 +168,7 @@ def model():
                 continue
             g, b_az, b_el = p
             erp = 10 * math.log10(psel) + g - L
-            pay = erp - GV["erpmin"]
+            pay = erp - pv("erpmin", v)
             th = 0 if pay < 0 else b_az * math.sqrt(min(pay, GV["cap"]) / GV["k"])
             thel = 0 if pay < 0 else b_el * math.sqrt(min(pay, GV["cap"]) / GV["k"])
             cov = sum(min(g_, 2 * th) for g_ in gaps) / 360

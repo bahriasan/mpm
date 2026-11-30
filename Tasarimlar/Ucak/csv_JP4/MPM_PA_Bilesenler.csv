@@ -1,9 +1,0 @@
-﻿ID,Fiziksel Bileşen,Gerçeklediği MLC,Tip,"Teknoloji (aday, TBR)",Arayüzler
-MPC-01,SSPA Sürücü Modülü,MLC-01,Alt montaj (CCA + RF modül),"GaN/GaAs MMIC zinciri, sabit eğimli eşitleyici, kalibre VGA, PIN RF anahtarı","Exciter (RF giriş), MPC-02 (RF), MPC-04 (LV), MPC-06 (bias/kontrol, inhibit)"
-MPC-02,"Konvansiyonel TWT (≈ 712 W, TBR)",MLC-02,"Satın alınan bileşen (kritik, uzun tedarik)","Gridli, PPM veya solenoid odaklı (TBR), harmonik bastırmalı helix, çok kademeli kolektör; ayrı EPC (K-JP4-07)","MPC-01 (RF giriş), MPC-03 (RF çıkış), MPC-05 (HV, grid), MPC-07 (ısı yolu)"
-MPC-03,Çıkış Montajı,MLC-03,Alt montaj (RF),"Çift yönlü kuplör + ileri/yansıyan dedektörler, sabit 18,5 GHz LPF, yüksek güç çıkış konnektörü","MPC-02, RF Anahtar (dış), MPC-06 (dedektörler)"
-MPC-04,EPC — Giriş/LV Bölümü,MLC-04,Alt montaj (CCA),"MIL-STD-704F AC EMI filtresi, 3 faz aktif PFC doğrultucu (≈ 650 V DC bara, TBR), inrush sınırlayıcı, hold-up kondansatörü (DC barada), LV DC/DC","115/200 VAC 3 faz 400 Hz (dış), MPC-05, MPC-01, MPC-06"
-MPC-05,EPC — HV Bölümü,"MLC-05, MLC-07 (HV koruma)",Alt montaj (kapsüllü HV),"HV trafo/çarpıcı, katot/helix/kolektör beslemeleri, ısıtıcı beslemesi, grid modülatörü, HV kesme, bleeder","MPC-04 (DC bara), MPC-02 (HV), MPC-06 (kontrol/telemetri)"
-MPC-06,Kontrol Kartı,"MLC-06, MLC-07, MLC-08 (ayrı donanım lojiği), MLC-09",Alt montaj (CCA),"MCU/FPGA, RS-422, NVM, ADC, donanım koruma karşılaştırıcıları; programlanamaz ayrık inhibit lojiği","RWR-GY (dış), platform ayrıkları (dış), tüm MPC'ler"
-MPC-07,Şasi ve Termal Yapı,MLC-10,Yapısal,"Al taban/soğuk plaka, kapak, EMI contası, X-ışını zırhı, konnektör paneli, iç kablaj","Platform montajı ve soğutma (dış), tüm MPC'ler"
-MPC-08,MPM Yazılımı (CSCI),"MLC-06, MLC-09 (yazılım kısmı)",Yazılım konfigürasyon kalemi,"Mod/sıralama, BIT, telemetri, arıza kaydı; emisyon emniyeti yolunda değil",MPC-06 üzerinde koşar

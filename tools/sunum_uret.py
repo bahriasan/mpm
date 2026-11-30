@@ -143,8 +143,10 @@ def uret(D):
     metin(sl, M, 2.3, W - 2 * M - 3, 1.3, "MPM (6–18 GHz) tasarım varyantları", boyut=40, renk="lt1", font=BASLIK, kalin=True,
           dikey=MSO_ANCHOR.BOTTOM, ad="Başlık")
     metin(sl, M, 3.8, W - 2 * M - 3, 1.6, [
-        ("Özet sunumu: 2 platform, 12 tasarım, her biri için MPM datasheet'i", {"boyut": 18}),
-        ("MALE İHA (V0–V3, P) · Jet uçağı (J0–J4, JP1, JP4) · Değerlerin çoğu TBR · 2026-11-30",
+        (f"Özet sunumu: 2 platform, {len(D)} tasarım, her biri için MPM datasheet'i", {"boyut": 18}),
+        ("MALE İHA (V0–V3, P) · Jet uçağı (J0–J3, JP1) · Değerlerin çoğu TBR · 2026-11-30",
+         {"boyut": 14, "yeni_satir": True}),
+        ("RCS kabulü: İHA σ = 1 m² → ERP 28 dBW (58 dBm); jet σ = 2 m² → ERP 31 dBW (61 dBm). Tek TWT.",
          {"boyut": 14, "yeni_satir": True})], renk="acik", ad="Alt başlık")
     for i, (d, ad) in enumerate(((2.4, "Radar halkası dış"), (1.3, "Radar halkası iç"))):
         o = (2.4 - d) / 2
@@ -153,19 +155,20 @@ def uret(D):
     # ---- genel tablo
     sl = pr.slides.add_slide(bos)
     baslik(sl, "Bütün tasarımlar: platform, kurulum ve anten alt modları")
-    hd = ["Platform", "Kurulum", "Kod", "Anten", "Polarizasyon", "TX anten (yön)", "Kapsama ≥ 23 dBW", "MPM çıkışı",
-          "Yükselteç", "MPM beslemesi", "MPM girişi", "Sistem kütle / güç"]
-    colW = [0.9, 0.8, 0.5, 1.45, 1.15, 1.25, 1.3, 0.8, 1.1, 1.15, 0.8, 1.13]  # toplam 12,33" = W − 2M
+    hd = ["Platform", "Kurulum", "Kod", "Anten", "Polarizasyon", "TX anten (yön)", "ERP hedefi · RCS σ",
+          "Kapsama (≥ 23 / 26 dBW)", "MPM çıkışı", "Yükselteç", "MPM beslemesi", "MPM girişi", "Sistem kütle / güç"]
+    colW = [0.8, 0.7, 0.45, 1.3, 1.0, 1.35, 0.9, 1.05, 0.7, 1.1, 1.0, 0.75, 1.23]  # toplam 12,33" = W − 2M
     tb = tablo(sl, [hd] + D, M, 1.2, colW, 0.38, "Genel tablo")
     for j, t in enumerate(hd):
-        hucre(tb.cell(0, j), t, kalin=True, renk="lt1", dolgu="dk2")
+        hucre(tb.cell(0, j), t, kalin=True, renk="lt1", dolgu="dk2", boyut=9)
     for i, x in enumerate(D, 1):
         kar = lambda ok, t: (t, {"kalin": not ok, "renk": "dk1" if ok else "kirmizi"})  # noqa: E731
-        vals = [x["platform"], x["kurulum"], x["kod"], x["anten"], x["pol"], x["ntx"], x["kapsama"], f"{bin_(x['P'])} W",
+        vals = [x["platform"], x["kurulum"], x["kod"], x["anten"], x["pol"], x["ntx"],
+                f"{tr(x['hedef'], 0)} dBW · {x['sigma']} m²", x["kapsama"], f"{bin_(x['P'])} W",
                 x["yukseltec"], x["besleme"], f"{bin_(x['dclim'])} W",
                 [kar(x["sysm_ok"], f"{tr(x['sysm'])} kg"), (" / ", {}), kar(x["sysdc_ok"], f"{bin_(x['sysdc'])} W")]]
         for j, v in enumerate(vals):
-            hucre(tb.cell(i, j), v, kalin=(j == 2), dolgu="lt1")
+            hucre(tb.cell(i, j), v, kalin=(j == 2), dolgu="lt1", boyut=9)
     # birleştirmeler: platform ve kurulum
     def birlestir(col, anahtar):
         i = 1
@@ -187,15 +190,16 @@ def uret(D):
     birlestir(1, lambda x: (x["platform"], x["kurulum"]))
     metin(sl, M, H - 1.15, W - 2 * M, 0.6, [
         ("Alt modlar: ", {"kalin": True}),
-        ("her platformda kurulum (gövde içi dağıtık / harici pod) ve anten–polarizasyon seçeneği. V0/J0 teorik anten tabanı; "
-         "J1–J3 V1–V3'ün jet karşılığı; J4 ve JP4 geniş hüzmeli anten. Kırmızı: sistem limiti aşımı (30 kg / 1050 W, TBR). "
-         "Bütün MPM'ler Lineer · Sabit güç · Satürasyon · Kalibrasyon modlarında çalışır.", {})], boyut=11, renk="gri",
+        ("kurulum (gövde içi / pod) ve anten–polarizasyon. V0/J0 teorik anten tabanı; J1–J3 V1–V3'ün jet karşılığı, "
+         "JP1 jet pod'u. ERP hedefi RCS kabulünden (İHA 1 m², jet 2 m²; sayfa 3). Her tasarımda tek TWT. "
+         "Kırmızı: sistem limiti aşımı (30 kg / 1050 W, TBR). Bütün MPM'ler Lineer · Sabit güç · Satürasyon · Kalibrasyon modlarında çalışır.", {})], boyut=11, renk="gri",
           ad="Açıklama")
     altlik(sl, 2)
+    rcs_sayfasi(pr, bos, D)
     # ---- datasheet'ler
     gw = W - 2 * M - 2 * 0.3
     w1, w2 = gw * 0.37, gw * 0.315
-    for n, x in enumerate(D, 3):
+    for n, x in enumerate(D, 4):
         sl = pr.slides.add_slide(bos)
         renk = PLAT[x["platform"]]
         C["_p"] = renk
@@ -210,39 +214,108 @@ def uret(D):
         tf.paragraphs[0].alignment = PP_ALIGN.CENTER
         metin(sl, M, 1.05, W - 2 * M, 0.3, f"Uygulama: {x['uygulama']}. Yükselteç: {x['yukseltec']}.", boyut=12, renk="gri",
               italik=True, ad="Uygulama")
-        kart = [(f"{bin_(x['P'])} W", f"doymuş çıkış · {tr(x['Pdbm'])} dBm"),
-                (f"{tr(x['lin'])} dB", "lineer kazanç (en az)"),
+        e = x["erp"]
+        kart = [(f"{bin_(x['P'])} W", f"doymuş çıkış, MPM flanşı · {tr(x['Pdbm'])} dBm"),
+                (f"{tr(e['sat']['erp0'] - 30)} dBW",
+                 f"ERP anten dahil (min) · hedef ≥ {tr(x['hedef'], 0)} dBW"),
                 (f"{bin_(x['dclim'])} W", "giriş gücü, yayında · " + ("115 VAC 3 faz" if x["besleme"].startswith("115") else "28 VDC")),
                 (f"{tr(x['kutle'])} kg", f"kütle · {tr(x['hacim'])} L hacim")]
         kw = (W - 2 * M - 3 * 0.3) / 4
         for i, (v, a) in enumerate(kart):
             kx = M + i * (kw + 0.3)
-            kutu(sl, kx, 1.5, kw, 1.0, "lt2", ad=f"Kart {i + 1}")
-            metin(sl, kx + 0.2, 1.55, kw - 0.4, 0.55, v, boyut=28, renk="dk2", font=BASLIK, kalin=True,
+            kutu(sl, kx, 1.45, kw, 0.9, "lt2", ad=f"Kart {i + 1}")
+            metin(sl, kx + 0.2, 1.47, kw - 0.4, 0.5, v, boyut=26, renk="dk2", font=BASLIK, kalin=True,
                   dikey=MSO_ANCHOR.MIDDLE, ad=f"Kart {i + 1} değer")
-            metin(sl, kx + 0.2, 2.1, kw - 0.4, 0.32, a, boyut=11, renk="gri", ad=f"Kart {i + 1} açıklama")
-        for (bas, veri_, tx, tw, ad) in (("RF performansı", x["rf"], M, w1, "RF tablosu"),
+            metin(sl, kx + 0.2, 1.97, kw - 0.4, 0.34, a, boyut=10.5, renk="gri", ad=f"Kart {i + 1} açıklama")
+        ty = 2.84
+        for (bas, veri_, tx, tw, ad) in (("RF performansı (MPM çıkış flanşında, anten hariç)", x["rf"], M, w1, "RF tablosu"),
                                          ("Güç ve zamanlama", x["guc"], M + w1 + 0.3, w2, "Güç tablosu"),
                                          ("Çevre ve mekanik", x["cevre"], M + w1 + w2 + 0.6, w2, "Çevre tablosu")):
-            metin(sl, tx, 2.7, tw, 0.32, bas, boyut=13, renk="dk2", kalin=True, ad=ad + " başlık")
-            t = tablo(sl, veri_, tx, 3.06, [tw * 0.5, tw * 0.5], 0.25, ad)
+            metin(sl, tx, ty - 0.36, tw, 0.32, bas, boyut=13, renk="dk2", kalin=True, ad=ad + " başlık")
+            t = tablo(sl, veri_, tx, ty, [tw * 0.5, tw * 0.5], 0.25, ad)
             for i, (a, b) in enumerate(veri_):
                 d = "lt1" if i % 2 else "lt2"
                 hucre(t.cell(i, 0), a, renk="gri", dolgu=d)
                 hucre(t.cell(i, 1), b, kalin=True, dolgu=d)
-        my = 3.06 + 9 * 0.25 + 0.2
-        metin(sl, M + w1 + 0.3, my, 2 * w2 + 0.3, 0.75, [
+        # anten dahil güç zinciri (sistem seviyesi)
+        ex, ew = M + w1 + 0.3, 2 * w2 + 0.3
+        ey = ty + 9 * 0.25 + 0.12
+        metin(sl, ex, ey, ew, 0.32, [("Anten dahil güç (sistem seviyesi, ana hüzme)", {}),
+                                     ("  beklenen değer, 1 dB tasarım marjı hariç", {"boyut": 10, "kalin": False, "renk": "gri"})],
+              boyut=13, renk="dk2", kalin=True, ad="ERP başlık")
+        ek = f", ek −{tr(e['ek'])} dB" if e["ek"] else ""
+        gaz = f"{tr(e['g0'])} dBi" if e["g0"] == e["g1"] else f"{tr(e['g0'])}–{tr(e['g1'])} dBi"
+        polt = f"pol. −{tr(e['pol'], 2).rstrip('0').rstrip(',')} dB" if e["pol"] else "pol. kaybı yok"
+        dbw = lambda v: f"{tr(v)} dBm ({tr(v - 30)} dBW)"  # noqa: E731
+        aralik = lambda a, b: dbw(a) if abs(a - b) < 0.05 else f"{tr(a)}–{tr(b)} dBm ({tr(a - 30)}–{tr(b - 30)} dBW)"  # noqa: E731
+        satirlar = [["Ölçüm noktası", "Doyum (satürasyon)", "Sabit güç / lineer üst sınır"],
+                    ["MPM çıkış flanşı", dbw(e["sat"]["flans"]), dbw(e["sg"]["flans"])],
+                    [f"Anten girişi (RF yolu −{tr(e['yol'])} dB{ek})", dbw(e["sat"]["giris"]), dbw(e["sg"]["giris"])],
+                    [f"ERP (anten {gaz}, {polt})", aralik(e["sat"]["erp0"], e["sat"]["erp1"]),
+                     aralik(e["sg"]["erp0"], e["sg"]["erp1"])],
+                    [f"Kapsama (ERP ≥ {tr(x['emin'], 0)} dBW)", e["kap"], "—"]]
+        t = tablo(sl, satirlar, ex, ey + 0.36, [ew * 0.34, ew * 0.33, ew * 0.33], 0.25, "ERP tablosu")
+        for i, r in enumerate(satirlar):
+            for j, v in enumerate(r):
+                if i == 0:
+                    hucre(t.cell(i, j), v, kalin=True, renk="lt1", dolgu="dk2")
+                else:
+                    hucre(t.cell(i, j), v, kalin=(j > 0), renk=("gri" if j == 0 else "dk1"), dolgu=("lt2" if i % 2 else "lt1"))
+        # modlar (RF sütununun altında)
+        metin(sl, M, ty + 13 * 0.25 + 0.3, w1, 0.62, [
             ("Güç modları: ", {"kalin": True, "renk": "dk2"}),
-            ("Lineer (sabit kazanç) · Sabit güç (P1dB − 3 dB) · Satürasyon · Kalibrasyon", {}),
+            ("Lineer · Sabit güç (P1dB − 3 dB) · Satürasyon · Kalibrasyon", {}),
             ("Durumlar: ", {"kalin": True, "renk": "dk2", "yeni_satir": True}),
-            ("Kapalı → Isınma → Bekleme-1 → Bekleme-2 → Yayın (TX ↔ susturma); Bozulmuş, Bakım/IBIT, EMCON inhibit", {})],
-            boyut=11, dolgu="lt2", ic=0.08, dikey=MSO_ANCHOR.MIDDLE, ad="Modlar")
-        metin(sl, M, H - 0.75, W - 2 * M, 0.28, f"Kaynak: {x['dosya']} (MPM-SA gereksinimleri; ısı EHS-PA-021). Değerler "
-              f"gereksinim sınırlarıdır, TBR.", boyut=10, renk="gri", ad="Kaynak")
-        altlik(sl, n)
+            ("Kapalı → Isınma → Bekleme-1 → Bekleme-2 → Yayın (↔ susturma); Bozulmuş, Bakım, EMCON inhibit", {})],
+            boyut=10, ad="Modlar")
+        metin(sl, M, H - 0.42, 9.5, 0.3, f"Kaynak: {x['dosya']} (MPM-SA; ısı EHS-PA-021; ERP: tools/anten_model.py). "
+              f"Değerler gereksinim sınırları, TBR.", boyut=10, renk="gri", ad="Kaynak")
+        metin(sl, W - M - 0.6, H - 0.42, 0.6, 0.3, str(n), boyut=10, renk="gri", hiza=PP_ALIGN.RIGHT, ad="Sayfa no")
     OUT.parent.mkdir(exist_ok=True)
     pr.save(OUT)
     return OUT
+
+
+def rcs_sayfasi(pr, bos, D):
+    """RCS kabulü ve ERP hedefi (kullanıcı kararı 2026-11-30). Analizlerin dayandığı varsayım açıkça yazılır."""
+    sl = pr.slides.add_slide(bos)
+    baslik(sl, "Analiz varsayımı: RCS kabulü ve ERP hedefi")
+    metin(sl, M, 1.15, W - 2 * M, 0.95, [
+        ("Kabul (kullanıcı kararı 2026-11-30): ", {"kalin": True, "renk": "dk2"}),
+        ("korunan platformun radar kesit alanı MALE İHA için σ = 1 m², jet uçağı için σ = 2 m² alınmıştır. Değerler "
+         "notional'dır; gerçek RCS gizli veridir ve bu çalışmada kullanılmamıştır. Gereken ERP, örtme oranı sabit "
+         "tutularak σ ile ölçeklenir: ERP = 28 dBW + 10·log(σ / 1 m²).", {})], boyut=13, ad="Kabul metni")
+    hd = ["Platform", "RCS kabulü σ", "ERP hedefi, ana hüzme (EHS-SA-002)", "Kapsama alt sınırı (EHS-SA-031)",
+          "Eskort hücresi (EHS-SA-051)", "MPM çıkışı (flanş)", "Yükselteç"]
+    sat = [hd]
+    for plat in ("MALE İHA", "Jet uçağı"):
+        xs = [x for x in D if x["platform"] == plat]
+        a, b = min(x["P"] for x in xs), max(x["P"] for x in xs)
+        sig = xs[0]["sigma"]
+        h, e = xs[0]["hedef"], xs[0]["emin"]
+        tip = sorted({x["yukseltec"] for x in xs})
+        sat.append([plat, f"{sig} m²", f"≥ {tr(h, 0)} dBW ({tr(h + 30, 0)} dBm)", f"≥ {tr(e, 0)} dBW ({tr(e + 30, 0)} dBm)",
+                    f"≤ {2 * sig} m² ({sig} + {sig} m²)", f"{bin_(a)}–{bin_(b)} W", " / ".join(tip)])
+    cw = [1.4, 1.2, 2.2, 2.1, 1.75, 1.6, 2.08]
+    t = tablo(sl, sat, M, 2.35, cw, 0.42, "RCS tablosu")
+    for i, r in enumerate(sat):
+        for j, v in enumerate(r):
+            if i == 0:
+                hucre(t.cell(i, j), v, kalin=True, renk="lt1", dolgu="dk2", boyut=11)
+            else:
+                hucre(t.cell(i, j), v, kalin=(j in (0, 2)), dolgu=("lt2" if i % 2 else "lt1"), boyut=12)
+    metin(sl, M, 3.85, W - 2 * M, 2.6, [
+        ("Sonuçlar", {"kalin": True, "renk": "dk2", "boyut": 15}),
+        ("• Jet hedefi İHA'dan 3 dB yüksek: aynı anten konfigürasyonunda MPM çıkışı yaklaşık 2 katına çıkar.",
+         {"yeni_satir": True}),
+        ("• Her tasarım tek tüp: İHA'da mini-TWT (≤ 250 W sınıfı), jette tek konvansiyonel TWT (≈ 300–410 W doyum). "
+         "Güç birleştirme (çoklu tüp) seçenek dışı bırakıldı.", {"yeni_satir": True}),
+        ("• Jette açık noktalar: AS-48461-07 anten portu 200 W CW; tek porttan beslenen J1, J3, JP1'de ≈ 225 W ile aşılır "
+         "(J2 hibritle porta ≈ 113 W). Sistem yayın gücü ≈ 1,4–1,7 kW, 1050 W limitini aşar; jet güç ve kütle limitleri "
+         "platformla yeniden tanımlanmalı (TBR).", {"yeni_satir": True}),
+        ("• Eskort hücresi her iki platformda aynı burn-through oranını verir (≈ 1,4×).", {"yeni_satir": True})],
+          boyut=13, ad="Sonuçlar")
+    altlik(sl, 3)
 
 
 PS = r"""

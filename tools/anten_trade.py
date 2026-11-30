@@ -507,14 +507,17 @@ for i, rowv in enumerate(SRC):
 widths(wsS, [10, 40, 50, 90])
 
 # ---------------------------------------------------------------- Jet (gövde içi dağıtık; anten konfigürasyonu taban/V1–V3)
+# Kullanıcı kararı 2026-11-30: RCS kabulü MALE İHA σ = 1 m², jet σ = 2 m² (+3 dB) → jet ERP ≥ 31 dBW (61 dBm);
+# yalnız tek konvansiyonel TWT seçenekleri (J0–J3, JP1).
 wsJ = wb.create_sheet("Jet", 1)
-JC = {"J0": "B", "J1": "C", "J2": "D", "J3": "E", "J4": "F", "JP1": "G", "JP4": "H"}
-POD = ("JP1", "JP4")
-cell(wsJ, "A1", "Jet varyantları (kullanıcı kararları 2026-11-30): J0–J4 gövde içi dağıtık (anten konfigürasyonu taban / V1 / "
-     "V2 / V3 ve 127RH1); JP1/JP4 jete takılan pod (ön/arka 1'er anten, J1 / J4 anteni)", F_T)
-cell(wsJ, "A2", "Mavi = girdi, siyah = formül, yeşil = Ozet/Girdiler bağlantısı. Değerler TBR (K-J-01…04). "
-     "Varyant dosyaları: Tasarimlar/Ucak/J0…J4_*.xlsx, JP1/JP4_Pod_*.xlsx", F_NOTE)
-for c, t in zip("ABCDEFGHIJ", ["Parametre"] + [JET_HDR[j] for j in JC] + ["Birim", "Not"]):
+JC = {"J0": "B", "J1": "C", "J2": "D", "J3": "E", "JP1": "F"}
+POD = ("JP1",)
+cell(wsJ, "A1", "Jet varyantları (kullanıcı kararları 2026-11-30): J0–J3 gövde içi dağıtık (anten konfigürasyonu taban / V1 / "
+     "V2 / V3), JP1 jete takılan pod; ERP ≥ 31 dBW (σ_jet = 2 m²), tek konvansiyonel TWT", F_T)
+cell(wsJ, "A2", "Mavi = girdi, siyah = formül, yeşil = Ozet/Girdiler bağlantısı. RCS kabulü: MALE İHA σ = 1 m² (ERP 28 dBW), "
+     "jet σ = 2 m² (ERP 31 dBW = 28 + 10·log(2/1)). Değerler TBR. Varyant dosyaları: Tasarimlar/Ucak/J0…J3_*.xlsx, JP1_Pod_*.xlsx",
+     F_NOTE)
+for c, t in zip("ABCDEFGH", ["Parametre"] + [JET_HDR[j] for j in JC] + ["Birim", "Not"]):
     cell(wsJ, f"{c}4", t, F_B, fill=FILL_H, wrap=True)
 wsJ.row_dimensions[4].height = 45
 JR = {}
@@ -535,8 +538,8 @@ def jrow(key, lab, vals, unit="", note="", fmt=None):
         else:
             font = F_IN
         cell(wsJ, f"{c}{r}", val, font, fmt, wrap=isinstance(val, str) and not val.startswith("="))
-    cell(wsJ, f"I{r}", unit)
-    cell(wsJ, f"J{r}", note, F_NOTE, wrap=True)
+    cell(wsJ, f"G{r}", unit)
+    cell(wsJ, f"H{r}", note, F_NOTE, wrap=True)
 
 
 def oz(key, j):
@@ -544,53 +547,51 @@ def oz(key, j):
 
 
 def ozp(key, j):
-    """Pod sütunlarında (JP) gövde içi Ozet değeri geçerli değil: pod girdisi (anten_model PV)."""
+    """Pod sütununda (JP1) gövde içi Ozet değeri geçerli değil: pod girdisi (anten_model PV)."""
     return pv(key, j) if j in POD else oz(key, j)
 
 
 jrow("esl", "MALE eşleniği (anten konfigürasyonu)", {j: JET[j] for j in JC})
-jrow("kons", "Kurulum / kapsama", {**{j: "Gövde içi; 4 sabit anten" for j in ("J0", "J1", "J2", "J3", "J4")},
-                                   **{j: "Harici pod; ön + arka 1'er anten" for j in POD}}, "", "Pod: RWR ön/arka sektör")
+jrow("kons", "Kurulum", {**{j: "Gövde içi; 4 sabit anten" for j in ("J0", "J1", "J2", "J3")},
+                        "JP1": "Harici pod; ön + arka 1'er anten"}, "", "Pod: RWR ön/arka sektör")
+jrow("sigma", "RCS kabulü (σ)", {j: 2 for j in JC}, "m²", "Kullanıcı kararı 2026-11-30; MALE İHA 1 m² (notional)", "0.0")
+jrow("erp", "ERP hedefi (ana hüzme)", lambda j: f"={GA['erp']}+10*LOG10([sigma]/1)", "dBW",
+     "28 dBW (σ 1 m²) + 10·log(σ_jet / σ_İHA) = 31 dBW (61 dBm)", "0.0")
 jrow("yatis", "Yatış zarfı (polarizasyon kaybı için)", {j: YATIS_J for j in JC}, "°", "Jet manevra zarfı, TBR (MALE: ±30°)", "0")
 jrow("pol", "Polarizasyon kaybı, tasarım değeri",
-     {"J0": oz("pol", "J0"), "J1": oz("pol", "J1"), "J2": oz("pol", "J2"),
-      "J3": "=-20*LOG10(COS(RADIANS(MIN([yatis],45))))", "J4": oz("pol", "J4"), "JP1": oz("pol", "JP1"),
-      "JP4": oz("pol", "JP4")}, "dB",
-     "J1: düz uçuşta 3 dB, ±45° yatışta dik polarizasyona sıfır (K-J1-04); J2: dairesel, yatıştan bağımsız; "
-     "J3: H/V'den uygun olanı seçilir, en kötü uyumsuzluk min(yatış, 45°); J4: J1 gibi ±45° eğik", "0.00")
+     lambda j: oz("pol", j), "dB",
+     "J1/JP1: düz uçuşta 3 dB, ±45° yatışta dik polarizasyona sıfır; J2: dairesel, yatıştan bağımsız; "
+     "J3: H/V'den uygun olanı seçilir, en kötü uyumsuzluk min(yatış, 45°)", "0.00")
 jrow("extra", "Ek kayıp (hibrit / anahtar)", lambda j: oz("extra", j), "dB", "", "0.0")
 jrow("lline", "RF anahtar + kablo kaybı, 18 GHz", lambda j: ozp("lline", j), "dB", "Pod: SPDT + kısa kablo", "0.0")
 jrow("gmin", "Bant içi en düşük kazanç", lambda j: oz("gmin", j), "dBi", "", "0.0")
 jrow("L", "Toplam kayıp", lambda j: f"=[lline]+{GA['marj']}+[pol]+[extra]", "dB", "", "0.00")
-jrow("preq", "Gereken MPM çıkış gücü", lambda j: f"=10^(({GA['erp']}+[L]-[gmin])/10)", "W", "", "0.0")
-jrow("psel", "Seçilen MPM çıkış gücü", {"J0": 150, **{j: "=CEILING([preq],5)" for j in ("J1", "J2", "J3", "J4", "JP1", "JP4")}}, "W",
-     "J0: taban 150 W (girdi)", "0")
-jrow("besl", "MPM primer beslemesi", {"J0": "28 VDC", "J1": "28 VDC", "J2": "28 VDC", "J3": "28 VDC",
-                                      "J4": "115/200 VAC 3 faz 400 Hz (4. nesil jet uçağı uyumlu)",
-                                      "JP1": "Pod iç 28 VDC (pylon 115/200 VAC 3 faz → güç modülü)",
-                                      "JP4": "Pylon 115/200 VAC 3 faz 400 Hz, doğrudan"}, "", "MIL-STD-704F; 4. nesil jet uçağında 270 VDC yok")
-jrow("acfe", "AC giriş katı (PFC) verimi", {j: pv("acfe", j) for j in JC}, "", "Yalnız AC girişli MPM (J4), TBR", "0%")
+jrow("preq", "Gereken MPM çıkış gücü", lambda j: "=10^(([erp]+[L]-[gmin])/10)", "W", "", "0.0")
+jrow("psel", "Seçilen MPM çıkış gücü", lambda j: "=CEILING([preq],5)", "W", "5 W'a yuvarlanır", "0")
+jrow("pt", "TWT doymuş gücü (0,5 dB çıkış kaybı öncesi)", lambda j: f"=[psel]*10^({GA['lout']}/10)", "W", "", "0")
+jrow("tup", "Yükselteç sınıfı", lambda j: '=IF([pt]<=250,"Mini-TWT",IF([pt]<=600,"Tek konvansiyonel TWT","Çok tüp"))', "",
+     "6–18 GHz CW: mini-TWT ≈ ≤ 250 W; tek konvansiyonel helix tüp ≈ 250–600 W (piyasa)")
+jrow("giris", "Anten (hibrit / anahtar) girişine giden güç", lambda j: "=[psel]*10^(-[lline]/10)", "W", "RF yolu sonrası", "0")
+jrow("port", "Anten portu başına güç", {"J0": "-", "J1": "=[giris]", "J2": "=[giris]*10^(-[extra]/10)/2",
+                                         "J3": "=[giris]*10^(-[extra]/10)", "JP1": "=[giris]"}, "W",
+     "AS-48461-07 sınırı 200 W CW/port; J2 hibritle iki porta böler", "0")
+jrow("portok", "Anten portu kontrolü (≤ 200 W)", {"J0": "-", **{j: '=IF([port]<=200,"UYGUN","AŞIM")' for j in ("J1", "J2", "J3", "JP1")}})
+jrow("besl", "MPM primer beslemesi", {**{j: "28 VDC" for j in ("J0", "J1", "J2", "J3")},
+                                      "JP1": "Pod iç 28 VDC (pylon 115/200 VAC 3 faz → güç modülü)"}, "",
+     "MIL-STD-704F; 4. nesil jet uçağında 270 VDC yok")
 jrow("dc", "MPM giriş gücü, yayın",
-     lambda j: f"=([psel]*10^({GA['lout']}/10)/{GA['etwt']}/{GA['eepc']}+{GA['heat']}/{GA['eepc']}+{GA['sspa']}+{GA['ctrl']})/[acfe]",
-     "W", "Kalibre model (TWT %33); J4: PFC kaybı dahil", "0.0")
-jrow("ifaz", "MPM besleme akımı, yayın", {**{j: "=[dc]/28" for j in ("J0", "J1", "J2", "J3", "JP1")},
-                                           "J4": "=[dc]/(SQRT(3)*200*0.95)", "JP4": "=[dc]/(SQRT(3)*200*0.95)"}, "A",
-     "28 VDC: bara akımı; J4: faz akımı rms (PF 0,95, TBR)", "0.0")
+     lambda j: f"=[pt]/{GA['etwt']}/{GA['eepc']}+{GA['heat']}/{GA['eepc']}+{GA['sspa']}+{GA['ctrl']}",
+     "W", "Kalibre model (TWT %33)", "0.0")
+jrow("ifaz", "MPM besleme akımı, yayın (28 VDC)", lambda j: "=[dc]/28", "A", "", "0.0")
 jrow("isi", "MPM ısı atımı, yayın", lambda j: "=[dc]-[psel]", "W", "", "0.0")
 jrow("dcoth", "Diğer yüklerin yayın DC'si", lambda j: ozp("dcoth", j), "W", "Pod: RWR 70 + Jammer 125 + SPDT 5 + fan 40", "0")
 jrow("conv", "Pod güç modülü verimi (pylon → 28 VDC)", lambda j: ozp("conv", j), "", "Gövde içinde 1 (PDU kaybı diğer yüklerde)",
      "0%")
-jrow("sysdc", "Sistem yayın gücü, platformdan", lambda j: "=[dcoth]/[conv]+[dc]/IF([acfe]<1,1,[conv])", "W",
-     "MPM AC girişliyse güç modülünden geçmez", "0")
-jrow("ipylon", "Platform AC faz akımı (115/200 VAC, PF 0,95)",
-     {**{j: "-" for j in ("J0", "J1", "J2", "J3")}, "J4": "=[dc]/(SQRT(3)*200*0.95)",
-      **{j: "=[sysdc]/(SQRT(3)*200*0.95)" for j in POD}}, "A",
-     "Pod: pylon toplamı (MIL-STD-1760 sınıf I ≈ 10 A/faz, TBR); J4: yalnız MPM", "0.0")
-jrow("sysdcok", "Kontrol (EHS-SA-022)", lambda j: f'=IF([sysdc]<={GA["dclim"]},"UYGUN","AŞIM")')
-jrow("mtah", "MPM kütle tahsisi", {"J0": oz("mtah", "J0"), "J1": oz("mtah", "J1"), "J2": oz("mtah", "J2"),
-                                   "J3": f"={PV['mmpm']['J3']}+{GA['mres']}", "J4": oz("mtah", "J4"),
-                                   **{j: f"={PV['mmpm'][j]}+{GA['mres']}" for j in POD}}, "kg",
-     "J3: 180 W TWT sınıfı, 4,7 kg tahmin + rezerv (varyant dosyası EHS-PA-018)", "0.0")
+jrow("sysdc", "Sistem yayın gücü, platformdan", lambda j: "=([dcoth]+[dc])/[conv]", "W", "", "0")
+jrow("sysdcok", "Kontrol (EHS-SA-022, 1050 W)", lambda j: f'=IF([sysdc]<={GA["dclim"]},"UYGUN","AŞIM")', "",
+     "Jet güç limiti platformla yeniden tanımlanmalı (K-Jn-05)")
+jrow("mtah", "MPM kütle tahsisi", lambda j: f"={PV['mmpm'][j]}+{GA['mres']}", "kg",
+     "Konvansiyonel tek TWT; V tabanlarından √(P) ölçeği, TBR", "0.0")
 jrow("sysm", "Sistem kütlesi",
      lambda j: (f"={oz('moth', j)[1:]}+[mtah]+{oz('amt', j)[1:]}+{oz('mext', j)[1:]}" if j not in POD else
                 f"={pv('moth', j)}+[mtah]+2*{PV['akg'][j]}+{pv('mext', j)}"), "kg",
@@ -604,21 +605,16 @@ ort = [("irt", "Operasyon irtifası", "0–50.000 ft (MALE 0–30.000 ft)"),
 for k, lab, t in ort:
     jrow(k, lab, {j: t for j in JC}, "", "Tüm jet varyantlarında ortak, TBR (K-J-01)")
 jrow("risk", "Varyanta özgü sonuç", {
-    "J0": "MALE tabanla aynı güç ve bütçe; yalnız ortam gereksinimleri değişir.",
-    "J1": "Güç MALE V1 ile aynı (160 W), ama sabit ±45° eğik polarizasyon manevrada sıfıra düşebilir (K-J1-04): "
-          "manevra yapan jet için zayıf seçenek.",
-    "J2": "Dairesel polarizasyon yatıştan bağımsız; güç MALE V2 ile aynı (185 W); özel hibrit riski sürer.",
-    "J3": "±60° yatışta en kötü polarizasyon kaybı 3 dB → MPM 120 → 180 W; hazır SPDT'ler (125/150 W) yetmez, "
-          "≥ 230 W özel anahtar gerekir (K-J3-03).",
-    "J4": "Geniş hüzme kapsamayı %22–35'ten %55–68'e, El ±30° kenar ERP'sini ≈ 0'dan ≈ 20,5 dBW'a çıkarır; ama 5 dBi "
-          "kazanç için MPM 745 W (konvansiyonel TWT, giriş ≈ 3,0 kW, ısı ≈ 2,3 kW); MPM 115/200 VAC 3 fazdan (≈ 9,2 A/faz, "
-          "4. nesil jet uçağı uyumlu); 6–7 GHz yok, güç taşıma yayımlanmamış (K-J4-04…07).",
-    "JP1": "MALE pod (P) ile aynı güç (135 W) ve kütle; kapsama ön/arka ±9° koni. Pylon 115/200 VAC 3 faz (4. nesil jet uçağı uyumlu, "
-           "≈ 2,6 A/faz); ±45° eğik polarizasyon manevrada sıfıra düşebilir (K-JP1-06).",
-    "JP4": "Geniş hüzme koniyi ±9°'den ±24°'ye genişletir; ama MPM 635 W (konvansiyonel TWT, AC'den doğrudan), pod ≈ 2,9 kW "
-           "ve ≈ 39 kg; 6–7 GHz yok, güç taşıma yayımlanmamış (K-JP4-07…09)."}, "", "")
+    "J0": "Teorik antenle 285 W; tek konvansiyonel TWT (≈ 320 W). Sistem ≈ 1,4 kW: 1050 W limiti jet için yeniden tanımlanmalı.",
+    "J1": "320 W, tek konvansiyonel TWT (≈ 360 W). Anten portuna ≈ 227 W: 200 W/port aşılır (K-J1-06; iki port eş fazlı "
+          "besleme önerisi). ±45° eğik polarizasyon manevrada sıfıra düşebilir (K-J1-04).",
+    "J2": "365 W, tek konvansiyonel TWT (≈ 410 W). Hibrit gücü iki porta böler (≈ 113 W/port, sınır içinde); hibrit ≥ 325 W "
+          "özel geliştirme. Polarizasyon yatıştan bağımsız: jet için en sağlam seçenek.",
+    "J3": "355 W, tek konvansiyonel TWT (≈ 400 W). Seçilen porta ≈ 224 W: 200 W/port aşılır (K-J3-06); SPDT ≥ 315 W özel.",
+    "JP1": "270 W, tek konvansiyonel TWT (≈ 300 W). Anten portuna ≈ 225 W: sınır aşılır (K-JP1-07). Pod ≈ 1,4 kW (pylon "
+           "≈ 4,4 A/faz), ≈ 36,5 kg."}, "", "")
 wsJ.row_dimensions[JR["risk"]].height = 105
-widths(wsJ, [44, 26, 26, 26, 26, 26, 26, 26, 8, 60])
+widths(wsJ, [44, 28, 28, 28, 28, 28, 8, 60])
 wsJ.freeze_panes = "B5"
 
 OUT.parent.mkdir(exist_ok=True)

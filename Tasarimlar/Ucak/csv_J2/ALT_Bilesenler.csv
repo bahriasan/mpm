@@ -56,5 +56,5 @@ SC-SW-03,MPC-08,Koruma yöneticisi,"Yeniden deneme, foldback, kilitleme",Eşikle
 SC-SW-04,MPC-08,Telemetri ve haberleşme,RWR-GY protokolü,"Gecikme, hız"
 SC-SW-05,MPC-08,Arıza kaydı,Olay günlüğü,Güç kaybına dayanıklı yazma
 SC-ANT-01,PC-05/06,"AS-48461-07 quad-ridge horn, H ve V portları",Işıma (iki ortogonal port),"200 W CW/port; port izleme ±1,5 dB / ±17°"
-SC-ANT-02,PC-05/06,Yüksek güçlü 90° hibrit (özel geliştirme),İki portu 90° fazla besleyerek dairesel polarizasyon,"≥ 250 W CW; ≤ 0,6 dB; ±0,5 dB / ±5°"
-SC-ANT-03,PC-05/06,50 Ω yük (hibritin izole portu),Ters el yansımasının sönümlenmesi,Yansıyan güç (TBR)
+SC-ANT-02,PC-05/06,Yüksek güçlü 90° hibrit (özel geliştirme),İki portu 90° fazla besleyerek dairesel polarizasyon,"≥ 325 W CW; ≤ 0,6 dB; ±0,5 dB / ±5°"
+SC-ANT-03,PC-05/06,50 Ω yük (hibritin izole portu),Ters el yansımasının sönümlenmesi,"≥ 325 W CW; ≤ 0,6 dB; ±0,5 dB / ±5°"

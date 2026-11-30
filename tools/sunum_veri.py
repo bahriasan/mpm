@@ -13,7 +13,7 @@ from openpyxl import load_workbook
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.stdout.reconfigure(encoding="utf-8")
-from anten_model import pv  # noqa: E402
+from anten_model import GV, PV, pv  # noqa: E402
 from varyantlar import ANT, M, koni_bilgi  # noqa: E402
 from varyant_ortak import tr  # noqa: E402
 
@@ -29,10 +29,9 @@ TASARIMLAR = [  # (kod, platform, kurulum, dosya, model anahtarı)
     ("J1", "Jet uçağı", "Gövde içi", "Ucak/J1_QuadRidge_EgikTekPort_Jet.xlsx", "J1"),
     ("J2", "Jet uçağı", "Gövde içi", "Ucak/J2_QuadRidge_Dairesel_Hibrit_Jet.xlsx", "J2"),
     ("J3", "Jet uçağı", "Gövde içi", "Ucak/J3_QuadRidge_HV_Anahtar_Jet.xlsx", "J3"),
-    ("J4", "Jet uçağı", "Gövde içi", "Ucak/J4_127RH1_GenisHuzme_Jet.xlsx", "J4"),
     ("JP1", "Jet uçağı", "Pod", "Ucak/JP1_Pod_QuadRidge_Jet.xlsx", "JP1"),
-    ("JP4", "Jet uçağı", "Pod", "Ucak/JP4_Pod_127RH1_Jet.xlsx", "JP4"),
 ]
+SIGMA = {"MALE İHA": 1, "Jet uçağı": 2}  # RCS kabulü (m²), kullanıcı kararı 2026-11-30; notional, gerçek değer gizli
 ANTEN = {  # kısa anten / polarizasyon tanımı (genel tablo)
     "V0": ("Teorik 9 dBi, 90° × 45°", "Belirtilmemiş, kayıp yok sayıldı"),
     "V1": ("AS-48461-07, tek port", "±45° eğik doğrusal"),
@@ -43,9 +42,7 @@ ANTEN = {  # kısa anten / polarizasyon tanımı (genel tablo)
     "J1": ("AS-48461-07, tek port", "±45° eğik doğrusal"),
     "J2": ("AS-48461-07 + 90° hibrit", "Dairesel"),
     "J3": ("AS-48461-07 + SPDT anahtar", "H/V seçilebilir"),
-    "J4": ("127RH1 geniş hüzme", "±45° eğik doğrusal"),
     "JP1": ("AS-48461-07, tek port", "±45° eğik doğrusal"),
-    "JP4": ("127RH1 geniş hüzme", "±45° eğik doğrusal"),
 }
 
 
@@ -68,6 +65,20 @@ def d(R, rid):
 def sayi(t):
     m = re.search(r"[\d.]+(?:,\d+)?", t.replace(".", "") if re.search(r"\d\.\d{3}", t) else t)
     return float(m.group(0).replace(",", ".")) if m else None
+
+
+def erp_zinciri(kod, mk, m, P, sg_dbm, kap):
+    """Anten dahil güç: MPM flanşı → anten girişi (RF yolu sonrası) → ERP (ana hüzme). Tasarım marjı (1 dB) düşülmez:
+    beklenen değerdir; EHS-SA-002'deki ERP gereksinimi (İHA 28 dBW, jet 31 dBW) bu marjla boyutlandırıldı."""
+    yol = pv("lline", mk)
+    ek, pol = PV["extra"][mk], PV["pol"][mk]
+    g0, g1 = (9.0, 9.0) if mk in ("Taban", "J0") else (m["gmin"], m["gmax"])
+    sat = 10 * math.log10(P * 1000)
+    out = {"yol": yol, "ek": ek, "pol": pol, "g0": g0, "g1": g1, "kap": kap}
+    for ad, dbm in (("sat", sat), ("sg", sg_dbm)):
+        giris = dbm - yol - ek
+        out[ad] = dict(flans=dbm, giris=giris, erp0=giris - pol + g0, erp1=giris - pol + g1)
+    return out
 
 
 def veri():
@@ -97,16 +108,19 @@ def veri():
         vib = re.search(r"Kategori (\d+)", R["MPM-SA-034"]["metin"])
         ivm = re.findall(r"\((\d+(?:,\d+)?) g", R["MPM-SA-050"]["metin"])
         ozet = (wb["Varyant"]["A1"].value if "Varyant" in wb.sheetnames else "Taban (V0): teorik 9 dBi anten, 4 sabit anten")
-        uyg = f"{plat}, {kur.lower()}; {ANTEN[kod][0]} ({ANTEN[kod][1].lower()}); {n} TX anten {yon}"
+        uyg = f"{plat}, {kur.lower()}; {ANTEN[kod][0]} ({ANTEN[kod][1]}); {n} TX anten {yon}"
+        sigma = SIGMA[plat]                                  # RCS kabulü, kullanıcı kararı 2026-11-30 (notional)
+        hedef, emin = pv("erp", mk), pv("erpmin", mk)
         out.append(dict(
             kod=kod, platform=plat, kurulum=kur, dosya=dosya.split("/")[-1], ozet=ozet, uygulama=uyg,
             anten=ANTEN[kod][0], pol=ANTEN[kod][1], ntx=f"{n} ({yon})", kapsama=kap,
+            sigma=sigma, hedef=hedef, emin=emin,
             P=P, Pdbm=round(10 * math.log10(P * 1000), 1), pt=pt, dclim=dclim,
             yukseltec=("Konvansiyonel TWT + SSPA" if konv else "Mini-TWT + SSPA"),
             besleme=("115/200 VAC 3 faz 400 Hz" if ac else ("28 VDC (pod iç bara)" if pod else "28 VDC")),
             kutle=sayi(d(R, "MPM-SA-037")), hacim=sayi(d(R, "MPM-SA-038")), isi=sayi(d(R, "EHS-PA-021")),
             lin=sayi(d(R, "MPM-SA-073")), verim=d(R, "MPM-SA-030"), sysm=round(sysm, 1), sysdc=round(sysdc),
-            sysm_ok=sysm <= 30, sysdc_ok=sysdc <= 1050,
+            sysm_ok=sysm <= 30, sysdc_ok=sysdc <= 1050, erp=erp_zinciri(kod, mk, m, P, sayi(d(R, "MPM-SA-077")), kap),
             rf=[["Frekans aralığı", d(R, "MPM-SA-001")],
                 ["Doymuş çıkış gücü (flanş)", f"{d(R, 'MPM-SA-002')} ({tr(10 * math.log10(P * 1000))} dBm)"],
                 ["Bant içi güç düzlüğü", d(R, "MPM-SA-003")],
@@ -121,7 +135,7 @@ def veri():
                 ["Giriş / çıkış VSWR", f"{d(R, 'MPM-SA-013')} / {d(R, 'MPM-SA-011')}"],
                 ["Uyumsuz yük dayanımı", d(R, "MPM-SA-012")]],
             guc=[["Primer güç", d(R, "MPM-SA-027")],
-                 ["Giriş gücü (yayın / bekleme-2 / -1)", d(R, "MPM-SA-028")],
+                 ["Giriş gücü (yayın / B2 / B1)", d(R, "MPM-SA-028")],
                  ["Toplam verim", d(R, "MPM-SA-030")],
                  ["Isı atımı (yayın)", d(R, "EHS-PA-021")],
                  ["Açılış ani akımı", d(R, "MPM-SA-087")],

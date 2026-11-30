@@ -7,7 +7,18 @@ Platforma göre iki klasör (kullanıcı kararı 2026-11-30):
 - `Ucak/` — jet uçak varyantları (gövde içi dağıtık; ortam, yatış zarfı ve platform arayüzleri jete göre).
 
 Taban (V0) `IHA/V0_Taban_IHA.xlsx`: MALE İHA, teorik anten, 150 W. Tüm varyantlar bundan türetilir; elle düzenlenen tek tasarım dosyası budur. Karşılaştırma dosyası
-`Anten_Trade.xlsx` iki platformu birlikte içerir (Ozet: MALE; Jet sayfası: J0–J4, JP1, JP4).
+`Anten_Trade.xlsx` iki platformu birlikte içerir (Ozet: MALE; Jet sayfası: J0–J3, JP1).
+
+**RCS kabulü ve ERP hedefi (kullanıcı kararı 2026-11-30):** korunan platformun radar kesit alanı MALE İHA için
+σ = 1 m², jet uçağı için σ = 2 m² alınmıştır. Değerler notional'dır; gerçek RCS gizli veridir ve bu depoda yoktur.
+Gereken ERP örtme oranı sabit tutularak σ ile ölçeklenir: ERP = 28 dBW + 10·log(σ / 1 m²).
+
+| Platform | σ | ERP hedefi (EHS-SA-002) | Kapsama alt sınırı (EHS-SA-031) | Eskort hücresi (EHS-SA-051) | Yükselteç |
+|---|---|---|---|---|---|
+| MALE İHA | 1 m² | ≥ 28 dBW (58 dBm) | ≥ 23 dBW | ≤ 2 m² (1 + 1) | Tek mini-TWT (120–185 W) |
+| Jet uçağı | 2 m² | ≥ 31 dBW (61 dBm) | ≥ 26 dBW | ≤ 4 m² (2 + 2) | Tek konvansiyonel TWT (270–365 W) |
+
+Yalnız tek tüplü seçenekler sunulur; güç birleştirme (çoklu tüp) kapsam dışıdır.
 
 Gerçek antenli varyantlarda anten yönleri 30° / 150° / 210° / 330° (burun ve kuyrukta aralık 60°, yanlarda 120°); taban
 K-05'teki ±45° / ±135°'de kalır. Faz dizisi şimdilik kapsam dışı.
@@ -34,46 +45,49 @@ MPM 135 W / DC 560 W, sistem ≈ 870 W ve ≈ 34,9 kg (limit 30 kg, ≈ 4,9 kg a
 ## Ucak/ — jet
 
 **Arcadia model diyagramları:** [`Ucak/Model_Ucak.md`](Ucak/Model_Ucak.md) (ortak, J0'dan),
-[`Ucak/Model_Ucak_Varyantlar.md`](Ucak/Model_Ucak_Varyantlar.md) (J1–J4 farkları) ve
-[`Ucak/Model_Ucak_Podlar.md`](Ucak/Model_Ucak_Podlar.md) (JP1, JP4 farkları); her birinin PDF'i yanında.
+[`Ucak/Model_Ucak_Varyantlar.md`](Ucak/Model_Ucak_Varyantlar.md) (J1–J3 farkları) ve
+[`Ucak/Model_Ucak_Podlar.md`](Ucak/Model_Ucak_Podlar.md) (JP1 farkları); her birinin PDF'i yanında.
 
 | Dosya | Anten ve polarizasyon | MPM çıkışı | Ek parça |
 |---|---|---|---|
-| `Ucak/J0_Taban_Jet.xlsx` | Taban anten konfigürasyonu | 150 W | — |
-| `Ucak/J1_QuadRidge_EgikTekPort_Jet.xlsx` | V1 anteni (±45° eğik): manevrada polarizasyon sıfıra düşebilir | 160 W | Yok |
-| `Ucak/J2_QuadRidge_Dairesel_Hibrit_Jet.xlsx` | V2 anteni (dairesel, yatıştan bağımsız) | 185 W | ≥ 250 W hibrit (özel) |
-| `Ucak/J3_QuadRidge_HV_Anahtar_Jet.xlsx` | V3 anteni (H/V): ±60° yatışta 3 dB → 180 W | 180 W | ≥ 230 W SPDT (**özel**) |
-| `Ucak/J4_127RH1_GenisHuzme_Jet.xlsx` | CAES/Frontgrade 127RH1 geniş hüzme (±45° eğik, 4 anten 30/150/210/330°) | 745 W | WRD650 adaptör ≥ 950 W; konvansiyonel TWT; MPM 115/200 VAC 3 faz 400 Hz (4. nesil jet uçağı uyumlu, ≈ 9,2 A/faz) |
-| `Ucak/JP1_Pod_QuadRidge_Jet.xlsx` | **Jet pod**: burun ve kuyrukta 1'er AS-48461-07 (J1 anteni, ±45° eğik), SPDT; koni ±9°; RWR ön/arka | 135 W | Pylon 115/200 VAC 3 faz → 28 VDC güç modülü (4. nesil jet uçağı uyumlu, ≈ 2,6 A/faz), ram hava + fan |
-| `Ucak/JP4_Pod_127RH1_Jet.xlsx` | **Jet pod**: burun ve kuyrukta 1'er 127RH1 (J4 anteni, ±45° eğik); koni ±24°; RWR ön/arka | 635 W | Konvansiyonel TWT, MPM 115/200 VAC 3 fazdan doğrudan; pod ≈ 2,9 kW (≈ 8,7 A/faz), ≈ 39 kg |
+| `Ucak/J0_Taban_Jet.xlsx` | Taban anten konfigürasyonu | 285 W | Tek konvansiyonel TWT |
+| `Ucak/J1_QuadRidge_EgikTekPort_Jet.xlsx` | V1 anteni (±45° eğik): manevrada polarizasyon sıfıra düşebilir | 320 W | Anten portuna ≈ 227 W > 200 W (K-J1-06) |
+| `Ucak/J2_QuadRidge_Dairesel_Hibrit_Jet.xlsx` | V2 anteni (dairesel, yatıştan bağımsız) | 365 W | ≥ 325 W hibrit (özel); porta ≈ 113 W |
+| `Ucak/J3_QuadRidge_HV_Anahtar_Jet.xlsx` | V3 anteni (H/V seçilebilir) | 355 W | ≥ 315 W SPDT (**özel**); porta ≈ 224 W > 200 W (K-J3-06) |
+| `Ucak/JP1_Pod_QuadRidge_Jet.xlsx` | **Jet pod**: burun ve kuyrukta 1'er AS-48461-07 (J1 anteni, ±45° eğik), SPDT; koni ±9°; RWR ön/arka | 270 W | Pylon 115/200 VAC 3 faz → 28 VDC güç modülü (≈ 4,4 A/faz), ram hava + fan; porta ≈ 225 W (K-JP1-07) |
 
-**Jet (J0–J4), kullanıcı kararı 2026-11-30:** gövde içi dağıtık; J0–J3 anten konfigürasyonu taban / V1 / V2 / V3 ile aynı,
-J4 jet için saklanan 127RH1. Ortak farklar (TBR, K-J-01…04): irtifa 0–50.000 ft, ortam −54…+71 °C, MIL-STD-810H 514.8
-Kat. 12 (jet), 513.8 9 g / 13,5 g, görev ≥ 8 saat, ±60° yatış zarfı; 'MALE'ye özgü' kapsam etiketleri 'Jet'e özgü' oldu.
-Platform belli değil; elektrik arayüzü 4. nesil jet uçağı uyumlu (115/200 VAC 3 faz 400 Hz ve 28 VDC; 270 VDC yok).
+**Jet (J0–J3), kullanıcı kararı 2026-11-30:** gövde içi dağıtık; anten konfigürasyonu taban / V1 / V2 / V3 ile aynı.
+ERP hedefi 31 dBW (σ = 2 m²) → MPM 285–365 W, tek konvansiyonel TWT (≈ 320–410 W doyum, 28 VDC). Ortak farklar
+(TBR, K-J-01…04): irtifa 0–50.000 ft, ortam −54…+71 °C, MIL-STD-810H 514.8 Kat. 12 (jet), 513.8 9 g / 13,5 g,
+görev ≥ 8 saat, ±60° yatış zarfı; 'MALE'ye özgü' kapsam etiketleri 'Jet'e özgü' oldu. Platform belli değil; elektrik
+arayüzü 4. nesil jet uçağı uyumlu (115/200 VAC 3 faz 400 Hz ve 28 VDC; 270 VDC yok).
 
-**Jet pod'ları (JP1, JP4), kullanıcı kararı 2026-11-30:** jete takılan pod; önde ve arkada 1'er TX anten, RWR MALE pod'daki
-gibi sınırlı (ön/arka ±60° sektör, yön sektör düzeyinde). JP1 = J1 anteni (AS-48461-07), JP4 = J4 anteni (127RH1). Pylon
-beslemesi 4. nesil jet uçağı uyumlu 115/200 VAC 3 faz (MALE pod'daki 270 VDC yerine). Açık kararlar K-JP1-01…06, K-JP4-01…09; jet ortamı K-J-01…04.
+**Jet pod'u (JP1), kullanıcı kararı 2026-11-30:** jete takılan pod; önde ve arkada 1'er TX anten (J1 anteni), RWR MALE
+pod'daki gibi sınırlı (ön/arka ±60° sektör, yön sektör düzeyinde). Pylon beslemesi 115/200 VAC 3 faz. MPM 270 W, pod
+≈ 1,4 kW ve ≈ 36,6 kg. Açık kararlar K-JP1-01…08; jet ortamı K-J-01…04.
 
-**Not — CAES/Frontgrade 127RH1** (7–18 GHz, 5–8 dBi, E 30° / H 60°, WRD650, 15 oz): MALE'de ≈ 745 W MPM gerektirdiği için
-tasarım dışı bırakıldı; jette J4 varyantı oldu. Güç taşıma ve frekansa göre kazanç yayımlanmamış.
+**Jette açık noktalar (31 dBW ile):** AS-48461-07 portu 200 W CW; tek porttan beslenen J1, J3, JP1'de aşılır (seçenekler:
+iki port eş fazlı besleme, üreticiden yüksek güçlü sürüm, ya da ERP ≈ 30,5 dBW). Sistem yayın gücü ≈ 1,4–1,7 kW
+(1050 W limiti) ve kütle 30 kg üzeri; jet güç/kütle limitleri platformla yeniden tanımlanmalı (K-Jn-05, K-JP1-08).
+
+**Not — CAES/Frontgrade 127RH1** (7–18 GHz, 5–8 dBi, E 30° / H 60°, WRD650, 15 oz): düşük kazancı tek tüple ulaşılamayan
+MPM gücü gerektirdiği için tasarım dışıdır; yalnız `Anten_Trade.xlsx`'te bilgi sütunu.
 
 ## Ortak
 
 Her tasarım xlsx'inin yanında aynı adlı PDF (gereksinim dokümanı) ve `csv_<kod>/` klasörü bulunur; ikisi de betikle
 üretilir. Her varyant dosyasının ilk sayfası (`Varyant`) parametreleri ve tabana göre tüm değişikliklerin günlüğünü içerir.
-Arcadia model sayfaları da varyanta göre güncellenir (kullanıcı kararı 2026-11-30): V1–V3 ve J1–J4'te yalnız PA (TX anten
+Arcadia model sayfaları da varyanta göre güncellenir (kullanıcı kararı 2026-11-30): V1–V3 ve J1–J3'te yalnız PA (TX anten
 bileşeni, polarizasyon parçası; V3/J3'te RWR-GY polarizasyon seçimi LA'da); pod'da PA (SPDT, pod güç modülü, pod yapısı,
-LRM'ler) ve LA tahsisleri; jette OA (platform, pilot/YKİ, senaryolar, OS-11 manevra), PA arayüzleri ve J4'te MPM PA
-(konvansiyonel TWT, 3 faz PFC'li EPC girişi, SC-LV-07). Ayrı model kolu yalnız platform ayrımında (IHA / Ucak).
+LRM'ler) ve LA tahsisleri; jette OA (platform, pilot/YKİ, senaryolar, OS-11 manevra), PA arayüzleri ve MPM PA
+(konvansiyonel TWT). Ayrı model kolu yalnız platform ayrımında (IHA / Ucak).
 Varyantlara özgü açık kararlar `Acik_Kararlar` sayfasında `K-V1-xx`, `K-V2-xx`, `K-V3-xx`, `K-P-xx`, `K-J-xx` / `K-Jn-xx` koduyla.
 Lineer alanın üst noktası ve sabit güç seviyesi P1dB − 3 dB (kullanıcı kararı 2026-11-30, İşPaketi-2 ile uyumlu).
 
 ### Üretim
 
 ```
-py tools/varyantlar.py            # V1, V2, V3, P (IHA/) ve J0–J4, JP1, JP4 (Ucak/); seçmek için: py tools/varyantlar.py V2 JP4
+py tools/varyantlar.py            # V1, V2, V3, P (IHA/) ve J0–J3, JP1 (Ucak/); seçmek için: py tools/varyantlar.py V2 JP1
 py tools/anten_trade.py           # Anten_Trade.xlsx
 py tools/model_cizim.py           # IHA/Model_IHA*.md ve Ucak/Model_Ucak*.md (Arcadia diyagramları)
 py tools/pdf_uret.py              # tüm PDF'ler: model dokümanları + her tasarımın gereksinim dokümanı
@@ -85,7 +99,7 @@ py tools/export_csv.py Tasarimlar/IHA/V1_QuadRidge_EgikTekPort.xlsx Tasarimlar/I
 - `tools/pdf_uret.py`: PDF'ler (yerel Edge + yerel Mermaid; içerik dışarı gönderilmez).
 - `tools/varyant_ortak.py`: tabanı yükleyip fark uygulayan kitaplık (zincir kontrolü kaydetmeden önce yapılır).
 - `tools/varyantlar.py`: varyant farkları (`gercek_anten`, `twt_olcekle`, pod için `pod_donusumu`, jet için `jet_donusumu`,
-  `uret_j0`, `j4_ek`).
+  `uret_j0`, `jet_mpm`, `jet_erp`).
 
 ### Çalışma kuralı
 

@@ -2,28 +2,28 @@
 
 Bu doküman `tools/model_cizim.py Ucak` ile çalışma kitaplarının model sayfalarından üretilir; elle düzenlenmez. Diyagramlar GitHub'da doğrudan görüntülenir (Mermaid).
 
-**Yapı:** ortak model tabandan (`J0_Taban_Jet.xlsx`) bir kez çizilir. Varyantlar (J1, J2, J3, J4, JP1, JP4) için yalnız tabana göre değişen model elemanları gösterilir. MPM'in yapısı bütün varyantlarda aynıdır; yalnız değerleri değişir (bkz. varyant dosyası §6.1).
+**Yapı:** ortak model tabandan (`J0_Taban_Jet.xlsx`) bir kez çizilir. Varyantlar (J1, J2, J3, JP1) için yalnız tabana göre değişen model elemanları gösterilir. MPM'in yapısı bütün varyantlarda aynıdır; yalnız değerleri değişir (bkz. varyant dosyası §6.1).
 
 ## 0. Ortak ve varyanta özgü kısımlar
 
-| Model sayfası | J1 | J2 | J3 | J4 | JP1 | JP4 |
-|---|---|---|---|---|---|---|
-| OA_Varliklar | ortak | ortak | ortak | ortak | OE-01 | OE-01 |
-| OA_Kabiliyetler | ortak | ortak | ortak | ortak | ortak | ortak |
-| OA_Faaliyetler | ortak | ortak | ortak | ortak | OA-01 | OA-01 |
-| OA_Senaryolar | ortak | ortak | ortak | ortak | ortak | ortak |
-| OA_Modlar | ortak | ortak | ortak | ortak | ortak | ortak |
-| LA_Fonksiyonlar | LF-05 | LF-05 | LF-02, LF-05 | LF-05, LF-09 | LF-05, LF-09, LF-10, LF-14 | LF-05, LF-09, LF-10, LF-14 |
-| LA_Bilesenler | ortak | ortak | ortak | ortak | LC-04, LC-07, LC-08 | LC-04, LC-07, LC-08 |
-| PA_Bilesenler | PC-05, PC-06 | PC-05, PC-06 | PC-05, PC-06 | PC-03, PC-05, PC-06, PC-07 | 10 eleman | 10 eleman |
-| MPM_Aktorler | ACT-02, ACT-03, ACT-04 | ACT-02, ACT-03, ACT-04 | ACT-02, ACT-03, ACT-04 | ACT-02, ACT-03, ACT-04 | ACT-02, ACT-03, ACT-04, ACT-08 | ACT-02, ACT-03, ACT-04, ACT-08 |
-| MPM_Fonksiyonlar | ortak | ortak | ortak | ortak | ortak | ortak |
-| MPM_Modlar | ortak | ortak | ortak | ortak | ortak | ortak |
-| MPM_LA_Fonksiyonlar | ortak | ortak | ortak | ortak | ortak | ortak |
-| MPM_LA_Bilesenler | ortak | ortak | ortak | ortak | ortak | ortak |
-| MPM_LA_Arayuzler | MLI-04, MLI-05, MLI-14 | MLI-04, MLI-05, MLI-14 | MLI-04, MLI-05, MLI-14 | MLI-04, MLI-05, MLI-14 | MLI-04, MLI-05, MLI-14 | MLI-04, MLI-05, MLI-14 |
-| MPM_PA_Bilesenler | ortak | ortak | ortak | MPC-02, MPC-04 | ortak | MPC-02, MPC-04 |
-| ALT_Bilesenler | SC-ANT-01, SC-ANT-02, SC-ANT-03 | SC-ANT-01, SC-ANT-02, SC-ANT-03 | SC-ANT-01, SC-ANT-02, SC-ANT-03, SC-ANT-04 | 7 eleman | SC-ANT-01, SC-ANT-02, SC-ANT-03, SC-ANT-04 | 8 eleman |
+| Model sayfası | J1 | J2 | J3 | JP1 |
+|---|---|---|---|---|
+| OA_Varliklar | ortak | ortak | ortak | OE-01 |
+| OA_Kabiliyetler | ortak | ortak | ortak | ortak |
+| OA_Faaliyetler | ortak | ortak | ortak | OA-01 |
+| OA_Senaryolar | ortak | ortak | ortak | ortak |
+| OA_Modlar | ortak | ortak | ortak | ortak |
+| LA_Fonksiyonlar | LF-05 | LF-05 | LF-02, LF-05 | LF-05, LF-09, LF-10, LF-14 |
+| LA_Bilesenler | ortak | ortak | ortak | LC-04, LC-07, LC-08 |
+| PA_Bilesenler | PC-05, PC-06 | PC-05, PC-06 | PC-05, PC-06 | 10 eleman |
+| MPM_Aktorler | ACT-02, ACT-03, ACT-04 | ACT-02, ACT-03, ACT-04 | ACT-02, ACT-03, ACT-04 | ACT-02, ACT-03, ACT-04, ACT-08 |
+| MPM_Fonksiyonlar | ortak | ortak | ortak | ortak |
+| MPM_Modlar | ortak | ortak | ortak | ortak |
+| MPM_LA_Fonksiyonlar | ortak | ortak | ortak | ortak |
+| MPM_LA_Bilesenler | ortak | ortak | ortak | ortak |
+| MPM_LA_Arayuzler | MLI-04, MLI-05, MLI-14 | MLI-04, MLI-05, MLI-14 | MLI-04, MLI-05, MLI-14 | MLI-04, MLI-05, MLI-14 |
+| MPM_PA_Bilesenler | MPC-02 | MPC-02 | MPC-02 | MPC-02 |
+| ALT_Bilesenler | SC-ANT-01, SC-ANT-02, SC-ANT-03 | SC-ANT-01, SC-ANT-02, SC-ANT-03 | SC-ANT-01, SC-ANT-02, SC-ANT-03, SC-ANT-04 | SC-ANT-01, SC-ANT-02, SC-ANT-03, SC-ANT-04 |
 
 *'ortak': tabanla aynı. Değerler (güç, ısı, kütle) bu tabloda değil, varyant dosyasında (§6.1).*
 
@@ -199,7 +199,7 @@ flowchart LR
     direction TB
     n_PC_01["<b>PC-01</b><br/>RWR LRU (RWR/ESM + sistem görev<br/>yöneticisi)<br/><i>LRU</i>"]
     n_PC_02["<b>PC-02</b><br/>Jammer LRU (Teknik Üreteci/DRFM +<br/>alıcı ön katı)<br/><i>LRU</i>"]
-    n_PC_03["<b>PC-03</b><br/>MPM (SSPA + TWT + EPC)<br/><i>LRU — Model 2'de CI</i>"]
+    n_PC_03["<b>PC-03</b><br/>MPM (SSPA + konvansiyonel TWT +<br/>EPC)<br/><i>LRU — Model 2'de CI</i>"]
     n_PC_04["<b>PC-04</b><br/>RF Anahtar (SP4T) ve Kablolama<br/><i>LRU + kablo</i>"]
     n_PC_05["<b>PC-05</b><br/>TX Anten — Ön, 2 adet: FR (+45°),<br/>FL (−45°)<br/><i>LRU</i>"]
     n_PC_06["<b>PC-06</b><br/>TX Anten — Arka, 2 adet: AR<br/>(+135°), AL (−135°)<br/><i>LRU</i>"]
@@ -238,7 +238,7 @@ Yuvarlak kutular anten, kesik çerçeveler platform tarafı (dış) arayüzlerdi
 flowchart TB
   n_PC_01["<b>PC-01</b><br/>RWR LRU (RWR/ESM + sistem<br/>görev yöneticisi)<br/><i>LRU</i>"]
   n_PC_02["<b>PC-02</b><br/>Jammer LRU (Teknik<br/>Üreteci/DRFM + alıcı ön katı)<br/><i>LRU</i>"]
-  n_PC_03["<b>PC-03</b><br/>MPM (SSPA + TWT + EPC)<br/><i>LRU — Model 2'de CI</i>"]
+  n_PC_03["<b>PC-03</b><br/>MPM (SSPA + konvansiyonel TWT<br/>+ EPC)<br/><i>LRU — Model 2'de CI</i>"]
   n_PC_04["<b>PC-04</b><br/>RF Anahtar (SP4T) ve Kablolama<br/><i>LRU + kablo</i>"]
   n_PC_05["<b>PC-05</b><br/>TX Anten — Ön, 2 adet: FR<br/>(+45°), FL (−45°)<br/><i>LRU</i>"]
   n_PC_06["<b>PC-06</b><br/>TX Anten — Arka, 2 adet: AR<br/>(+135°), AL (−135°)<br/><i>LRU</i>"]
@@ -406,8 +406,8 @@ flowchart TB
   n_ACT_01 -->|"MLI-02: Blanking TTL (zaman kritik tetik)"| n_MLC_01
   n_ACT_01 -->|"MLI-02: Blanking TTL (zaman kritik tetik)"| n_MLC_05
   n_MLC_01 -->|"MLI-03: RF sürüş ≈ +12 dBm"| n_MLC_02
-  n_MLC_02 -->|"MLI-04: RF ≥ 160 W"| n_MLC_03
-  n_MLC_03 -->|"MLI-05: RF ≥ 150 W (flanş), yansıyan güç geri…"| n_ACT_02
+  n_MLC_02 -->|"MLI-04: RF ≥ 320 W"| n_MLC_03
+  n_MLC_03 -->|"MLI-05: RF ≥ 285 W (flanş), yansıyan güç geri…"| n_ACT_02
   n_MLC_03 -->|"MLI-06: İleri/yansıyan güç dedektör çıkışları"| n_MLC_07
   n_MLC_03 -->|"MLI-06: İleri/yansıyan güç dedektör çıkışları"| n_MLC_09
   n_ACT_03 -->|"MLI-07: Primer güç"| n_MLC_04
@@ -423,12 +423,12 @@ flowchart TB
   n_MLC_07 -->|"MLI-13: Hızlı kesme komutu, olay bildirimi"| n_MLC_05
   n_MLC_07 -->|"MLI-13: Hızlı kesme komutu, olay bildirimi"| n_MLC_01
   n_MLC_07 -->|"MLI-13: Hızlı kesme komutu, olay bildirimi"| n_MLC_06
-  n_MLC_02 -->|"MLI-14: Isı akışı ≈ 466 W (yayın)"| n_MLC_10
-  n_MLC_02 -->|"MLI-14: Isı akışı ≈ 466 W (yayın)"| n_ACT_04
-  n_MLC_05 -->|"MLI-14: Isı akışı ≈ 466 W (yayın)"| n_MLC_10
-  n_MLC_05 -->|"MLI-14: Isı akışı ≈ 466 W (yayın)"| n_ACT_04
-  n_MLC_04 -->|"MLI-14: Isı akışı ≈ 466 W (yayın)"| n_MLC_10
-  n_MLC_04 -->|"MLI-14: Isı akışı ≈ 466 W (yayın)"| n_ACT_04
+  n_MLC_02 -->|"MLI-14: Isı akışı ≈ 852 W (yayın)"| n_MLC_10
+  n_MLC_02 -->|"MLI-14: Isı akışı ≈ 852 W (yayın)"| n_ACT_04
+  n_MLC_05 -->|"MLI-14: Isı akışı ≈ 852 W (yayın)"| n_MLC_10
+  n_MLC_05 -->|"MLI-14: Isı akışı ≈ 852 W (yayın)"| n_ACT_04
+  n_MLC_04 -->|"MLI-14: Isı akışı ≈ 852 W (yayın)"| n_MLC_10
+  n_MLC_04 -->|"MLI-14: Isı akışı ≈ 852 W (yayın)"| n_ACT_04
 ```
 
 #### 4.5 MPM mantıksal → fiziksel bileşenler (MLC → MPC)
@@ -451,7 +451,7 @@ flowchart LR
   subgraph sg_mpc["MPM fiziksel bileşenleri"]
     direction TB
     n_MPC_01["<b>MPC-01</b><br/>SSPA Sürücü Modülü<br/><i>Alt montaj (CCA + RF modül)</i>"]
-    n_MPC_02["<b>MPC-02</b><br/>Mini-TWT<br/><i>Satın alınan bileşen (kritik)</i>"]
+    n_MPC_02["<b>MPC-02</b><br/>Konvansiyonel TWT (≈ 320 W,<br/>tek tüp, TBR)<br/><i>Satın alınan bileşen (kritik,<br/>uzun tedarik)</i>"]
     n_MPC_03["<b>MPC-03</b><br/>Çıkış Montajı<br/><i>Alt montaj (RF)</i>"]
     n_MPC_04["<b>MPC-04</b><br/>EPC — Giriş/LV Bölümü<br/><i>Alt montaj (CCA)</i>"]
     n_MPC_05["<b>MPC-05</b><br/>EPC — HV Bölümü<br/><i>Alt montaj (kapsüllü HV)</i>"]
@@ -481,7 +481,7 @@ flowchart LR
 ```mermaid
 flowchart TB
   n_MPC_01["<b>MPC-01</b><br/>SSPA Sürücü Modülü"]
-  n_MPC_02["<b>MPC-02</b><br/>Mini-TWT"]
+  n_MPC_02["<b>MPC-02</b><br/>Konvansiyonel TWT (≈ 320<br/>W, tek tüp, TBR)"]
   n_MPC_03["<b>MPC-03</b><br/>Çıkış Montajı"]
   n_MPC_04["<b>MPC-04</b><br/>EPC — Giriş/LV Bölümü"]
   n_MPC_05["<b>MPC-05</b><br/>EPC — HV Bölümü"]
@@ -522,7 +522,7 @@ flowchart TB
 ```mermaid
 flowchart LR
   kok(["<b>MPM (PC-03)</b>"])
-  subgraph n_MPC_02_sg["MPC-02 Mini-TWT"]
+  subgraph n_MPC_02_sg["MPC-02 Konvansiyonel TWT (≈ 320 W, tek tüp, TB…"]
     direction TB
     n_SC_TWT_01["<b>SC-TWT-01</b><br/>Elektron tabancası (katot,<br/>ısıtıcı, shadow grid, anot)<br/><i>Katot akım yoğunluğu, grid<br/>kesim gerilimi, Cgk</i>"]
     n_SC_TWT_02["<b>SC-TWT-02</b><br/>Yavaş dalga yapısı (helix,<br/>destek çubukları,<br/>sever/zayıflatıcı)<br/><i>Kazanç, 2. harmonik, faz<br/>itmesi, AM/PM</i>"]

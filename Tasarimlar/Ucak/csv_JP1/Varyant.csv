@@ -1,9 +1,10 @@
 ﻿"JP1 — Jet pod: burun ve kuyrukta 1'er AS-48461-07 (±45° eğik), SPDT, 115/200 VAC 3 faz pylon (4. nesil jet uçağı uyumlu), ram hava + fan"
 "Bu dosya tabandan (Tasarimlar/IHA/V0_Taban_IHA.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır."
-"Jet pod: burun ve kuyrukta 1'er AS-48461-07 (±45° eğik), SPDT, 115/200 VAC 3 faz pylon (4. nesil jet uçağı uyumlu), ram hava + fan. Kapsama konsepti: ön/arka koni (±9°, TBR), yan sektörlerde karıştırma yok. Gereken MPM çıkışı 135 W (taban 150 W). Mini-TWT + SSPA sürücü. Jete takılan pod: tek LRU (iç LRM'ler). Kapsama K-JP1-01, kütle K-JP1-02, soğutma K-JP1-03, pylon gücü K-JP1-04, radom K-JP1-05."
+"Jet pod: burun ve kuyrukta 1'er AS-48461-07 (±45° eğik), SPDT, 115/200 VAC 3 faz pylon (4. nesil jet uçağı uyumlu), ram hava + fan. Kapsama konsepti: ön/arka koni (±9°, TBR), yan sektörlerde karıştırma yok. Gereken MPM çıkışı 270 W (taban 150 W). Konvansiyonel TWT + SSPA sürücü. Jete takılan pod: tek LRU (iç LRM'ler). Kapsama K-JP1-01, kütle K-JP1-02, soğutma K-JP1-03, pylon gücü K-JP1-04, radom K-JP1-05."
 Varyant parametreleri
 Parametre,Değer,Not
 Platform,"Jet, harici yük pod (TBR: savaş uçağı sınıfı, 4. nesil jet uçağı uyumlu)","Tek LRU, içinde LRM'ler"
+ERP hedefi / RCS kabulü,≥ 31 dBW (61 dBm); σ_jet = 2 m²,"İHA: 28 dBW, σ 1 m² (+3 dB)"
 Anten,"AS-48461-07, ±45° eğik, 1 ön (burun) + 1 arka (kuyruk)",J1 anteniyle aynı
 RF yolu,SPDT + kısa kablo,"≈ 0,8 dB"
 RWR,"2 anten (ön/arka), sektör düzeyinde yön",İkincil görev (MALE pod'daki gibi)
@@ -11,133 +12,135 @@ Besleme / soğutma,115/200 VAC 3 faz pylon (4. nesil jet uçağı uyumlu) → 28
 Bant içi kazanç,"11,5–18,0 dBi",en düşük 6 GHz'te
 Az HPBW,10–24°,18 GHz'te en dar
 Toplam kayıp (hat + marj + pol. + ek),"4,80 dB"
-Gereken / seçilen MPM çıkışı,"134,9 W / 135 W","flanşta, doymuş"
-Yükselteç,Mini-TWT + SSPA sürücü
-MPM DC (yayın) limiti,560 W,"hesap ≈ 557,7 W"
-MPM ısı (yayın),≈ 423 W
-MPM kütle limiti,"4,3 kg"
-Kapsama (≥ 23 dBW),ön/arka koni ±9° (6 GHz'te ≈ ±16°),yan sektörler kapsanmaz (kullanıcı kararı)
-Sistem kütlesi / yayın DC,"≈ 34,8 kg / ≈ 867 W",limit 30 kg / 1050 W
+Gereken / seçilen MPM çıkışı,"269,2 W / 270 W","flanşta, doymuş"
+Yükselteç,Konvansiyonel TWT + SSPA sürücü
+MPM DC (yayın) limiti,1085 W,"hesap ≈ 1079,3 W"
+MPM ısı (yayın),≈ 809 W
+MPM kütle limiti,"6,0 kg"
+Kapsama (≥ 26 dBW),ön/arka koni ±9° (6 GHz'te ≈ ±16°),yan sektörler kapsanmaz (kullanıcı kararı)
+Sistem kütlesi / yayın DC,"≈ 36,5 kg / ≈ 1434 W",limit 30 kg / 1050 W
 Kaynak,Anten_Trade.xlsx (tools/anten_trade.py),aynı model: tools/anten_model.py
-Tabana göre değişiklik günlüğü (384 kayıt)
+Tabana göre değişiklik günlüğü (418 kayıt)
 Yer / ID,İşlem,Ayrıntı
-MPM-SA-002,değişti,en az 150 W CW → en az 135 W CW
-MPM-SA-002,deger yeniden yazıldı,≥135 W
-MPM-SA-002,not,Varyant JP1: Gerçek anten (AS-48461-07) ile gereken çıkış 135 W (EHS-PA-002).
-MPM-SA-028,değişti,≤620 W → ≤560 W
-MPM-SA-028,deger yeniden yazıldı,560/120/80 W
-MPM-SA-030,not,Varyant JP1: Hesap verim ≈ %24.2 (sabit yükler düşük güçte oransal olarak büyür).
-MPM-SA-028,not,Varyant JP1: Kalibre DC modeli (TWT %33) ile hesap ≈ 558 W.
-MPM-SA-037,değişti,"≤4,5 kg → ≤4,3 kg"
-MPM-SA-038,değişti,"≤3,0 L → ≤2,9 L"
-MPM-SA-073,değişti,"≥ 56 dB → ≥ 55,5 dB"
-MPM-SA-077,değişti,"≥ 46 dBm → ≥ 45,5 dBm"
-MPM-SA-077,değişti,"(≈ 40 W, TBR) → (≈ 36 W, TBR)"
-MPM-SA-087,değişti,≤ 45 A → ≤ 40 A
-MPM-LA-002,değişti,≥ 168 W → ≥ 151 W
-MPM-LA-003,değişti,≥ 200 W → ≥ 170 W
-MPM-LA-030,değişti,620/120/80 W → 560/120/80 W
-MPM-LA-038,değişti,"≤ 4,5 kg → ≤ 4,3 kg"
-MPM-LA-039,değişti,"≤ 3,0 L → ≤ 2,9 L"
-MPM-LA-043,değişti,≈ 466 W → ≈ 423 W
-MPM-LA-043,değişti,≈ 373 W → ≈ 338 W
-MPM-LA-044,değişti,≥ 200 W CW → ≥ 170 W CW
-EHS-PA-107,değişti,≈ ≤ 19 dB → ≈ ≤ 19 dB
-EHS-PA-107,not,"Varyant JP1: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 55,5 ≈ 19,5 dB (Kosit_Butcesi B24)."
-MPM-LA-066,not,"Varyant JP1: Lineer kazanç 55,5 dB ile −47 dBm/MHz bant içi gürültü için zincir NF ≤ 12,0 dB gerekir."
-MPM-LA-072,değişti,"≥ 56 dB → ≥ 55,5 dB"
-MPM-LA-072,değişti,"≥ 46 dBm → ≥ 45,5 dBm"
-MPM-PA-002,değişti,≥ 168 W → ≥ 151 W
-MPM-PA-003,değişti,≥ 200 W CW → ≥ 170 W CW
-MPM-PA-004,değişti,≥ 200 W CW → ≥ 170 W CW
-MPM-PA-016,değişti,MPC-02 168 W'ta → MPC-02 151 W'ta
-MPM-PA-032,değişti,≤ 620 W → ≤ 560 W
-MPM-PA-040,değişti,"(toplam ≤ 4,5 kg) → (toplam ≤ 4,3 kg)"
-MPM-PA-041,değişti,"(toplam ≤ 3,0 L) → (toplam ≤ 2,9 L)"
-MPM-PA-045,değişti,≈ 466 W → ≈ 423 W
-MPM-PA-045,değişti,MPC-02 ≈ 350 W → MPC-02 ≈ 316 W
-MPM-PA-072,değişti,"≥ 56 dB → ≥ 55,5 dB"
-MPM-PA-072,değişti,"≥ 46,5 dBm → ≥ 46,0 dBm"
-ALT-TWT-001,değişti,≥ 168 W → ≥ 151 W
-ALT-TWT-007,değişti,168 W'ta → 151 W'ta
-ALT-TWT-010,değişti,≥ 168 W → ≥ 151 W
-ALT-TWT-011,değişti,"7,5 mA → 7,0 mA"
-ALT-TWT-014,değişti,≤ 350 W → ≤ 316 W
-ALT-TWT-016,değişti,"1,20 kg → 1,10 kg"
-ALT-TWT-016,değişti,"0,55 L → 0,51 L"
-ALT-TWT-029,değişti,"≥ 46,5 dBm → ≥ 46,0 dBm"
-ALT-EPC-001,değişti,"(−6,0 kV) → (−5,8 kV)"
-ALT-EPC-004,değişti,"≤ 69,5 W → ≤ 62,6 W"
-ALT-EPC-005,değişti,"≥ 9 kV → ≥ 8,6 kV"
-ALT-EPC-014,değişti,"0,95 kg → 0,87 kg"
-ALT-EPC-014,değişti,"0,65 L → 0,60 L"
-ALT-EPC-015,değişti,"≤ 70,6 W → ≤ 63,7 W"
-ALT-OUT-001,değişti,≥ 200 W CW → ≥ 170 W CW
-ALT-OUT-002,değişti,≥ 200 W CW → ≥ 170 W CW
-ALT-OUT-004,değişti,200 W → 170 W
-ALT-OUT-005,değişti,"≤ 18,3 W → ≤ 16,5 W"
-ALT-OUT-011,değişti,≥ 250 W → ≥ 210 W
-ALT-OUT-011,değişti,(168 W kullanım) → (151 W kullanım)
-ALT-OUT-016,değişti,≥ 250 W → ≥ 210 W
-ALT-LV-002,değişti,45 A → 40 A
-ALT-LV-002,değişti,620 W → 560 W
-ALT-LV-021,değişti,≤ 45 A → ≤ 40 A
-ALT-LV-008,değişti,"0,45 kg → 0,43 kg"
-ALT-LV-008,değişti,"0,30 L → 0,30 L"
-MPM-LA-082,değişti,≤ 45 A → ≤ 40 A
-MPM-PA-082,değişti,≤ 45 A → ≤ 40 A
-ALT-LV-005,değişti,"620 W yayın akımında (≈ 22,1 A) → 560 W yayın akımında (≈ 20,0 A)"
-ALT-LV-005,değişti,≤ 10 mΩ → ≤ 12 mΩ
-ALT-CHS-001,değişti,≈ 466 W → ≈ 423 W
-ALT-CHS-009,değişti,"1,00 kg → 0,93 kg"
-ALT-CHS-009,değişti,"0,80 L → 0,77 L"
-MPM-PA-045,değişti,"≤ 0,07 °C/W → ≤ 0,08 °C/W"
-ALT-TWT-014,değişti,"≤ 0,07 °C/W → ≤ 0,08 °C/W"
-ALT-CHS-001,değişti,"≤ 0,07 °C/W → ≤ 0,08 °C/W"
-MPM_Aktorler,toplu metin,≤620 W TX → ≤560 W TX (1 hücre)
-MPM_Aktorler!ACT-02,model E,≥150 W CW (TBR); yansıyan güç MPM'e döner → ≥135 W CW (TBR); yansıyan güç MPM'e döner
-MPM_LA_Arayuzler!MLI-04,model D,RF ≥ 160 W → RF ≥ 151 W
-MPM_LA_Arayuzler!MLI-05,model D,RF ≥ 150 W (flanş); yansıyan güç geri döner → RF ≥ 135 W (flanş); yansıyan güç geri döner
-MPM_Aktorler!ACT-04,model E,~300 W ısı atımı TX'te (bkz. Guc_Butcesi) → ≈ 423 W ısı atımı TX'te (bkz. Guc_Butcesi)
-MPM_LA_Arayuzler,toplu metin,≈ 466 W (yayın) → ≈ 423 W (yayın) (1 hücre)
-MPM_PA_Butceler!B5,hücre,1.2 → 1.1
-MPM_PA_Butceler!C5,hücre,0.55 → 0.51
-MPM_PA_Butceler!B7,hücre,0.45 → 0.43
-MPM_PA_Butceler!C7,hücre,0.3 → 0.3
-MPM_PA_Butceler!B8,hücre,0.95 → 0.87
-MPM_PA_Butceler!C8,hücre,0.65 → 0.6
-MPM_PA_Butceler!B10,hücre,1 → 0.93
-MPM_PA_Butceler!C10,hücre,0.8 → 0.77
-MPM_PA_Butceler!B12,hücre,4.5 → 4.3
-MPM_PA_Butceler!C12,hücre,3 → 2.9
-MPM_PA_Butceler!G5,hücre,"PPM odaklı mini-TWT tipik 0,9–1,4 kg → Varyant JP1: TWT 151 W sınıfına ölçeklendi (TBR)"
-ALT_TWT_EPC_ICD!B4,hücre,-6 → -5.75
-ALT_TWT_EPC_ICD!B5,hücre,250 → 235
+MPM-SA-002,değişti,en az 150 W CW → en az 270 W CW
+MPM-SA-002,deger yeniden yazıldı,≥270 W
+MPM-SA-002,not,Varyant JP1: Gerçek anten (AS-48461-07) ile gereken çıkış 270 W (EHS-PA-002).
+MPM-SA-028,değişti,≤620 W → ≤1085 W
+MPM-SA-028,deger yeniden yazıldı,1085/120/80 W
+MPM-SA-030,not,Varyant JP1: Hesap verim ≈ %25.0 (sabit yükler düşük güçte oransal olarak büyür).
+MPM-SA-028,not,Varyant JP1: Kalibre DC modeli (TWT %33) ile hesap ≈ 1079 W.
+MPM-SA-037,değişti,"≤4,5 kg → ≤6,0 kg"
+MPM-SA-038,değişti,"≤3,0 L → ≤4,1 L"
+MPM-SA-073,değişti,"≥ 56 dB → ≥ 58,6 dB"
+MPM-SA-077,değişti,"≥ 46 dBm → ≥ 48,6 dBm"
+MPM-SA-077,değişti,"(≈ 40 W, TBR) → (≈ 72 W, TBR)"
+MPM-SA-087,değişti,≤ 45 A → ≤ 78 A
+MPM-LA-002,değişti,≥ 168 W → ≥ 303 W
+MPM-LA-003,değişti,≥ 200 W → ≥ 340 W
+MPM-LA-030,değişti,620/120/80 W → 1085/120/80 W
+MPM-LA-038,değişti,"≤ 4,5 kg → ≤ 6,0 kg"
+MPM-LA-039,değişti,"≤ 3,0 L → ≤ 4,1 L"
+MPM-LA-043,değişti,≈ 466 W → ≈ 809 W
+MPM-LA-043,değişti,≈ 373 W → ≈ 647 W
+MPM-LA-044,değişti,≥ 200 W CW → ≥ 340 W CW
+EHS-PA-107,değişti,≈ ≤ 19 dB → ≈ ≤ 16 dB
+EHS-PA-107,not,"Varyant JP1: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 58,6 ≈ 16,4 dB (Kosit_Butcesi B24)."
+MPM-LA-066,not,"Varyant JP1: Lineer kazanç 58,6 dB ile −47 dBm/MHz bant içi gürültü için zincir NF ≤ 8,9 dB gerekir."
+MPM-LA-072,değişti,"≥ 56 dB → ≥ 58,6 dB"
+MPM-LA-072,değişti,"≥ 46 dBm → ≥ 48,6 dBm"
+MPM-PA-002,değişti,≥ 168 W → ≥ 303 W
+MPM-PA-003,değişti,≥ 200 W CW → ≥ 340 W CW
+MPM-PA-004,değişti,≥ 200 W CW → ≥ 340 W CW
+MPM-PA-016,değişti,MPC-02 168 W'ta → MPC-02 303 W'ta
+MPM-PA-032,değişti,≤ 620 W → ≤ 1085 W
+MPM-PA-040,değişti,"(toplam ≤ 4,5 kg) → (toplam ≤ 6,0 kg)"
+MPM-PA-041,değişti,"(toplam ≤ 3,0 L) → (toplam ≤ 4,1 L)"
+MPM-PA-045,değişti,≈ 466 W → ≈ 809 W
+MPM-PA-045,değişti,MPC-02 ≈ 350 W → MPC-02 ≈ 623 W
+MPM-PA-072,değişti,"≥ 56 dB → ≥ 58,6 dB"
+MPM-PA-072,değişti,"≥ 46,5 dBm → ≥ 49,1 dBm"
+ALT-TWT-001,değişti,≥ 168 W → ≥ 303 W
+ALT-TWT-007,değişti,168 W'ta → 303 W'ta
+ALT-TWT-010,değişti,≥ 168 W → ≥ 303 W
+ALT-TWT-011,değişti,"7,5 mA → 10,7 mA"
+ALT-TWT-014,değişti,≤ 350 W → ≤ 624 W
+ALT-TWT-016,değişti,"1,20 kg → 1,61 kg"
+ALT-TWT-016,değişti,"0,55 L → 0,74 L"
+ALT-TWT-029,değişti,"≥ 46,5 dBm → ≥ 49,1 dBm"
+ALT-EPC-001,değişti,"(−6,0 kV) → (−7,6 kV)"
+ALT-EPC-004,değişti,"≤ 69,5 W → ≤ 125,2 W"
+ALT-EPC-005,değişti,"≥ 9 kV → ≥ 11,4 kV"
+ALT-EPC-014,değişti,"0,95 kg → 1,27 kg"
+ALT-EPC-014,değişti,"0,65 L → 0,87 L"
+ALT-EPC-015,değişti,"≤ 70,6 W → ≤ 126,3 W"
+ALT-OUT-001,değişti,≥ 200 W CW → ≥ 340 W CW
+ALT-OUT-002,değişti,≥ 200 W CW → ≥ 340 W CW
+ALT-OUT-004,değişti,200 W → 340 W
+ALT-OUT-005,değişti,"≤ 18,3 W → ≤ 32,9 W"
+ALT-OUT-011,değişti,≥ 250 W → ≥ 430 W
+ALT-OUT-011,değişti,(168 W kullanım) → (303 W kullanım)
+ALT-OUT-016,değişti,≥ 250 W → ≥ 430 W
+ALT-LV-002,değişti,45 A → 78 A
+ALT-LV-002,değişti,620 W → 1085 W
+ALT-LV-021,değişti,≤ 45 A → ≤ 78 A
+ALT-LV-008,değişti,"0,45 kg → 0,60 kg"
+ALT-LV-008,değişti,"0,30 L → 0,40 L"
+MPM-LA-082,değişti,≤ 45 A → ≤ 78 A
+MPM-PA-082,değişti,≤ 45 A → ≤ 78 A
+ALT-LV-005,değişti,"620 W yayın akımında (≈ 22,1 A) → 1085 W yayın akımında (≈ 38,8 A)"
+ALT-LV-005,değişti,≤ 10 mΩ → ≤ 3 mΩ
+ALT-CHS-001,değişti,≈ 466 W → ≈ 809 W
+ALT-CHS-009,değişti,"1,00 kg → 1,34 kg"
+ALT-CHS-009,değişti,"0,80 L → 1,07 L"
+MPM-PA-002,not,AÇIK KARAR K-JP1-08 (Varyant JP1): ≈ 303 W: mini-TWT sınıfının (≈ ≤ 250 W) üstünde; konvansiyonel TWT ve ayrı EPC gerekir.
+MPM-PA-007,not,"Varyant JP1: TWT doyum sürüşü ≈ 14,8 dBm: SSPA çıkışı yeniden boyutlandırılmalı."
+MPM-PA-045,değişti,"≤ 0,07 °C/W → ≤ 0,04 °C/W"
+ALT-TWT-014,değişti,"≤ 0,07 °C/W → ≤ 0,04 °C/W"
+ALT-CHS-001,değişti,"≤ 0,07 °C/W → ≤ 0,04 °C/W"
+MPM_Aktorler,toplu metin,≤620 W TX → ≤1085 W TX (1 hücre)
+MPM_Aktorler!ACT-02,model E,≥150 W CW (TBR); yansıyan güç MPM'e döner → ≥270 W CW (TBR); yansıyan güç MPM'e döner
+MPM_LA_Arayuzler!MLI-04,model D,RF ≥ 160 W → RF ≥ 303 W
+MPM_LA_Arayuzler!MLI-05,model D,RF ≥ 150 W (flanş); yansıyan güç geri döner → RF ≥ 270 W (flanş); yansıyan güç geri döner
+MPM_Aktorler!ACT-04,model E,~300 W ısı atımı TX'te (bkz. Guc_Butcesi) → ≈ 809 W ısı atımı TX'te (bkz. Guc_Butcesi)
+MPM_LA_Arayuzler,toplu metin,≈ 466 W (yayın) → ≈ 809 W (yayın) (1 hücre)
+MPM_PA_Butceler!B5,hücre,1.2 → 1.61
+MPM_PA_Butceler!C5,hücre,0.55 → 0.74
+MPM_PA_Butceler!B7,hücre,0.45 → 0.6
+MPM_PA_Butceler!C7,hücre,0.3 → 0.4
+MPM_PA_Butceler!B8,hücre,0.95 → 1.27
+MPM_PA_Butceler!C8,hücre,0.65 → 0.87
+MPM_PA_Butceler!B10,hücre,1 → 1.34
+MPM_PA_Butceler!C10,hücre,0.8 → 1.07
+MPM_PA_Butceler!B12,hücre,4.5 → 6.0
+MPM_PA_Butceler!C12,hücre,3 → 4.1
+MPM_PA_Butceler!G5,hücre,"PPM odaklı mini-TWT tipik 0,9–1,4 kg → Varyant JP1: TWT 303 W sınıfına ölçeklendi (TBR)"
+ALT_TWT_EPC_ICD!B4,hücre,-6 → -7.59
+ALT_TWT_EPC_ICD!B5,hücre,250 → 356
 ALT_TWT_EPC_ICD!G4,hücre,"Mini-TWT 6–18 GHz, 150–200 W sınıfı tipik −5…−7 kV → Varyant JP1: sabit perveans ölçeklemesi (V ∝ P^0,4, I ∝ P^0,6), TBR"
 EHS-SA-075,eklendi,Polarizasyon uyumsuzluğu
 EHS-LA-079,eklendi,Doğrusal polarizasyon (±45° eğik montaj) ve ERP zinciri
 EHS-PA-132,eklendi,TX anten tek port beslemesi ve montaj açısı
 EHS-SA-004,not,AÇIK KARAR K-JP1-01 (Varyant JP1): Pod: eş zamanlı tehditler ön ve arka koniler arasında SPDT ile µs düzeyinde zaman paylaşımıyla karıştırılır; koni dışındaki t
 EHS-PA-036,metin yeniden yazıldı,"Ön ve arka TX antenleri pod burun ve kuyruk radomlarına, boresight azimutta 0° ve 180°, elevasyonda −5° (TBR; görev geometrisine göre montajda ayarlanabilir) ol"
-EHS-PA-036,deger yeniden yazıldı,"≥ 11,5 dBi; 0°/180°, −5° (TBR); tek port 200 W"
+EHS-PA-036,deger yeniden yazıldı,"≥ 11,5 dBi; 0°/180°, −5° (TBR); tek port ≥ 285 W"
 EHS-PA-036,not,Varyant JP1: Teorik 9 dBi / 90° × 45° anten yerine AS-48461-07; frekans taraması Anten_Trade.xlsx.
 EHS-PA-037,metin yeniden yazıldı,"Her TX anten (2 adet), besleme elemanları dahil ≤ 2,02 kg olmalı ve MTBF ≥ 50.000 saat olmalıdır."
 EHS-PA-037,deger yeniden yazıldı,"2 × 2,02 kg; 50.000 h"
 EHS-PA-098,not,Varyant JP1: AS-48461-07 tabandaki antenden büyük ve ağır; yerleşim ve kuplaj yeniden değerlendirilmeli.
-EHS-SA-002,not,"Varyant JP1: Ana hüzmede ERP 28,00 dBW (bant içi en düşük kazanç 11,5 dBi, 135 W, polarizasyon + ek kayıp 3,00 dB dahil)."
-EHS-PA-002,metin yeniden yazıldı,"MPM, tüm bant ve sıcaklık aralığında çıkış flanşında ≥ 135 W doymuş güç sağlamalı; bant içi değişim ≤ 3 dB p-p olmalıdır."
-EHS-PA-002,deger yeniden yazıldı,≥ 135 W
-EHS-PA-002,not,"Varyant JP1: PA_Butceler §1: en düşük kazanç 11,5 dBi, toplam kayıp 4,80 dB → gereken 134,9 W, seçilen 135 W (5 W'a yuvarlandı)."
-EHS-PA-013,değişti,≤ 620 W → ≤ 560 W
-EHS-PA-013,deger yeniden yazıldı,≤ 560 / ≤ 120 W
-EHS-PA-018,değişti,"≤ 4,5 kg → ≤ 4,3 kg"
-EHS-PA-021,değişti,≈ 466 W → ≈ 423 W
-EHS-PA-033,değişti,≥ 200 W → ≥ 170 W
-EHS-PA-106,değişti,"≥ 56 dB → ≥ 55,5 dB"
+EHS-SA-002,not,"Varyant JP1: Ana hüzmede ERP 31,01 dBW (bant içi en düşük kazanç 11,5 dBi, 270 W, polarizasyon + ek kayıp 3,00 dB dahil)."
+EHS-PA-002,metin yeniden yazıldı,"MPM, tüm bant ve sıcaklık aralığında çıkış flanşında ≥ 270 W doymuş güç sağlamalı; bant içi değişim ≤ 3 dB p-p olmalıdır."
+EHS-PA-002,deger yeniden yazıldı,≥ 270 W
+EHS-PA-002,not,"Varyant JP1: PA_Butceler §1: en düşük kazanç 11,5 dBi, toplam kayıp 4,80 dB → gereken 269,2 W, seçilen 270 W (5 W'a yuvarlandı)."
+EHS-PA-013,değişti,≤ 620 W → ≤ 1085 W
+EHS-PA-013,deger yeniden yazıldı,≤ 1085 / ≤ 120 W
+EHS-PA-018,değişti,"≤ 4,5 kg → ≤ 6,0 kg"
+EHS-PA-021,değişti,≈ 466 W → ≈ 809 W
+EHS-PA-033,değişti,≥ 200 W → ≥ 340 W
+EHS-PA-106,değişti,"≥ 56 dB → ≥ 58,6 dB"
 EHS-PA-106,not,Varyant JP1: Lineer üst sınır çıkış gücüyle ölçeklendi: 56 dB + 10·log(P/150).
-EHS-SA-022,not,Varyant JP1: Yayın toplamı ≈ 870 W (MPM 560 W).
-EHS-SA-023,not,"AÇIK KARAR K-JP1-02 (Varyant JP1): Sistem kütlesi ≈ 34,9 kg > 30 kg (TX antenleri 2 × 2,02 kg, MPM 4,3 kg)."
-PA_Butceler!B4,hücre,150 → 135
+EHS-SA-022,not,AÇIK KARAR K-JP1-02 (Varyant JP1): Yayın toplamı ≈ 1440 W > 1050 W (MPM 1085 W).
+EHS-SA-023,not,"AÇIK KARAR K-JP1-02 (Varyant JP1): Sistem kütlesi ≈ 36,5 kg > 30 kg (TX antenleri 2 × 2,02 kg, MPM 6,0 kg)."
+PA_Butceler!B4,hücre,150 → 270
 PA_Butceler!B6,hücre,9 → 11.5
 PA_Butceler!G6,hücre,EHS-PA-036 — K-05 kapandı: ERP her antenin ana huzmesinde → Varyant JP1: AS-48461-07 bant içi en düşük kazanç (6 GHz); frekans taraması Anten_Trade.xlsx
 PA_Butceler!A13,hücre,None → Polarizasyon kaybı + ek kayıp (hibrit / adaptör)
@@ -151,28 +154,30 @@ PA_Butceler!G16,hücre,Kadran genişliği; geçiş noktası −3 dB'de → Varya
 PA_Butceler!G17,hücre,9 dBi için gerekli; AÇIK KARAR K-06 → Varyant JP1: en düşük kazançlı frekansta; 18 GHz'te ≈ 10°
 PA_Butceler!B21,hücre,"=B5+B18-12*(30/B17)^2-B7-B8 → =B5+B6-MIN(12*(30/B17)^2,30)-B7-B8-B13"
 PA_Butceler!G20,hücre,Kayıp ≈ 12·(θ/HPBW)² dB; θ = 45° → Varyant JP1: gerçek kazanç (B6) ile; yan lob bölgesi 30 dB ile sınırlı
-PA_Butceler!B26,hücre,620 → 560
-PA_Butceler!G26,hücre,"EHS-PA-013; kalibrasyon 2026-11-29: 515 → 620 W → Varyant JP1: EHS-PA-013 (560 W, kalibre model)"
-PA_Butceler!C37,hücre,4.5 → 4.3
+PA_Butceler!B26,hücre,620 → 1085
+PA_Butceler!G26,hücre,"EHS-PA-013; kalibrasyon 2026-11-29: 515 → 620 W → Varyant JP1: EHS-PA-013 (1085 W, kalibre model)"
+PA_Butceler!C37,hücre,4.5 → 6.0
 PA_Butceler!C39,hücre,1 → 2.025
 PA_Butceler!G39,hücre,"EHS-PA-037 → Varyant JP1: anten 2,0 kg + besleme/adaptör payı 0,025 kg"
 Guc_Butcesi!B4,hücre,9 → 11.5
 Guc_Butcesi!D4,hücre,Geniş bant spiral/horn tipik; anten tedarikçisinden doğrulanmalı → Varyant JP1: AS-48461-07 bant içi en düşük kazanç
-Guc_Butcesi!B7,hücre,150 → 135
-Guc_Butcesi!B12,hücre,620 → 560
-Guc_Butcesi!D12,hücre,"Kalibrasyon 2026-11-29: 515 → 620 W → Varyant JP1: MPM-SA-028 (560 W, kalibre model)"
+Guc_Butcesi!B7,hücre,150 → 270
+Guc_Butcesi!B12,hücre,620 → 1085
+Guc_Butcesi!D12,hücre,"Kalibrasyon 2026-11-29: 515 → 620 W → Varyant JP1: MPM-SA-028 (1085 W, kalibre model)"
 Guc_Butcesi!A26,hücre,None → Polarizasyon + ek kayıp — girdi
 Guc_Butcesi!B26,hücre,None → 3.0
 Guc_Butcesi!C26,hücre,None → dB
 Guc_Butcesi!D26,hücre,"None → Varyant JP1: polarizasyon 3,00 dB + ek 0,0 dB"
 Guc_Butcesi!B15,hücre,=B3-B4+B5+B6 → =B3-B4+B5+B6+B26
-MPM_LA_Butceler!B4,hücre,150 → 135
+MPM_LA_Butceler!B4,hücre,150 → 270
 K-JP1-01,açık karar,Jet pod kapsaması: yalnız ön ve arka koni
 K-JP1-02,açık karar,Jet pod kütlesi ve askı
 K-JP1-03,açık karar,Jet pod soğutması (ram hava + fan)
 K-JP1-04,açık karar,Pylon güç arayüzü (4. nesil jet uçağı uyumlu)
 K-JP1-05,açık karar,Radom ve anten yerleşimi
 K-JP1-06,açık karar,Eğik polarizasyon jet yatışında
+K-JP1-08,açık karar,"Konvansiyonel tek TWT (jet, 31 dBW)"
+K-JP1-07,açık karar,"Anten portu güç sınırı (AS-48461-07, 200 W CW/port)"
 "EHS-SA,EHS-LA,EHS-PA",toplu metin,İHA'nın → uçağın (1 satır)
 "EHS-SA,EHS-LA,EHS-PA",toplu metin,İHA  → uçak  (5 satır)
 EHS-SA-006,değişti,MALE operasyon zarfında → jet operasyon zarfında
@@ -265,20 +270,20 @@ K-J-03,açık karar,Jet pod soğutması ve sıcak ortam
 K-J-04,açık karar,Kurban alıcılar ve pod–platform izolasyonu (jet)
 EHS-SA-003,deger yeniden yazıldı,Ön/arka koni ±9° (TBR); yanlar yok
 EHS-SA-003,metin yeniden yazıldı,"EH podu, burun (0°) ve kuyruk (180°) radomlarındaki iki TX anten ile ön ve arka konilerde, boresight etrafında azimut ve elevasyonda en az ±9° (TBR; 6 GHz'te ≈ "
-EHS-SA-003,not,"Varyant JP1: Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka sektör); JP1 = J1 anteni, JP4 "
+EHS-SA-003,not,"Varyant JP1: Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka sektör); JP1 = J1 anteni; pylo"
 EHS-LA-003,deger yeniden yazıldı,Ön/arka koni ±9°
 EHS-LA-003,metin yeniden yazıldı,"RF Dağıtım ve Işıma (LC-04), RF'yi iki TX antenden (ön 0°, arka 180°) seçilen birine yönlendirmeli; ön ve arka konilerde kapsama sağlamalıdır."
-EHS-SA-031,deger yeniden yazıldı,≥ 23 dBW (±9° koni)
-EHS-SA-031,metin yeniden yazıldı,"EH sistemi, çalışma bandının tamamında, ön ve arka konilerin içinde (boresight ±9°, azimut ve elevasyon, TBR) en az 23 dBW ERP sağlamalıdır."
+EHS-SA-031,deger yeniden yazıldı,≥ 26 dBW (±9° koni)
+EHS-SA-031,metin yeniden yazıldı,"EH sistemi, çalışma bandının tamamında, ön ve arka konilerin içinde (boresight ±9°, azimut ve elevasyon, TBR) en az 26 dBW ERP sağlamalıdır."
 EHS-LA-030,değişti,asal düzlem kenarlarında → ön/arka koni kenarlarında (±9°)
 EHS-PA-045,metin yeniden yazıldı,"Her TX anten, 6–18 GHz bant minimumunda, boresight ±9° (azimut ve elevasyon) noktalarında ≥ 6,5 dBi kazanç sağlamalıdır."
 EHS-PA-045,deger yeniden yazıldı,"≥ 6,5 dBi (±9°)"
-EHS-PA-045,not,"Varyant JP1: Gerekli: 23 − (21,30 dBW − 4,80 dB) ≈ 6,50 dBi. AS-48461-07 18 GHz'te ±9°'de ≈ 8,3 dBi (en kötü frekans)."
-EHS-SA-003,not,AÇIK KARAR K-JP1-01 (Varyant JP1): Azimutun ≈ %11–18'i ≥ 23 dBW (ön + arka koni); yan tehditler karıştırılamaz.
-EHS-SA-031,not,AÇIK KARAR K-JP1-01 (Varyant JP1): Azimutun ≈ %11–18'i ≥ 23 dBW (ön + arka koni); yan tehditler karıştırılamaz.
+EHS-PA-045,not,"Varyant JP1: Gerekli: 26 − (24,31 dBW − 4,80 dB) ≈ 6,49 dBi. AS-48461-07 18 GHz'te ±9°'de ≈ 8,3 dBi (en kötü frekans)."
+EHS-SA-003,not,AÇIK KARAR K-JP1-01 (Varyant JP1): Azimutun ≈ %11–18'i ≥ 26 dBW (ön + arka koni); yan tehditler karıştırılamaz.
+EHS-SA-031,not,AÇIK KARAR K-JP1-01 (Varyant JP1): Azimutun ≈ %11–18'i ≥ 26 dBW (ön + arka koni); yan tehditler karıştırılamaz.
 EHS-SA-072,deger yeniden yazıldı,Ön/arka ±60° (TBR); yön sektör düzeyinde
 EHS-SA-072,metin yeniden yazıldı,"EH sistemi, 6–18 GHz'te (TBR: 2–18 GHz) tehdit radarlarını ön ve arka sektörlerde (boresight ±60°, TBR) algılamalı, görev verisindeki tehdit kütüphanesine göre "
-EHS-SA-072,not,"Varyant JP1: Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka sektör); JP1 = J1 anteni, JP4 "
+EHS-SA-072,not,"Varyant JP1: Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka sektör); JP1 = J1 anteni; pylo"
 EHS-SA-072,not,AÇIK KARAR K-JP1-01 (Varyant JP1): Pod varyantında RWR ikincil görev: amacı karıştırmanın ön/arka anten seçimini beslemek.
 EHS-LA-072,deger yeniden yazıldı,Ön/arka ±60°; sektör
 EHS-LA-072,metin yeniden yazıldı,"LC-11 tehditleri ön ve arka sektörlerde (±60°, TBR) algılamalı, kimliklendirmeli, sektörünü (ön/arka) belirlemeli ve tehdit dosyasını LC-01'e vermelidir."
@@ -299,19 +304,19 @@ EHS-SA-060,değişti,"gövde, kanat, kuyruk ve dış yük gölgelemesi → pod r
 EHS-SA-060,not,"AÇIK KARAR K-JP1-05 (Varyant JP1): Pod: TX, RX ve RWR antenleri aynı pod içinde; ön/arka izolasyon pod içinde sağlanmalı."
 EHS-SA-021,deger yeniden yazıldı,"115/200 VAC 3 faz 400 Hz, MIL-STD-704F"
 EHS-SA-021,metin yeniden yazıldı,"EH podu, pylon üzerinden (MIL-STD-1760 sınıfı umbilikal, TBR) MIL-STD-704F uyumlu 115/200 VAC 3 faz 400 Hz bara ile beslenebilmelidir; arayüz 4. nesil jet uçağı"
-EHS-SA-021,not,"Varyant JP1: Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka sektör); JP1 = J1 anteni, JP4 "
-EHS-SA-021,not,"AÇIK KARAR K-JP1-04 (Varyant JP1): Işımada ≈ 870 W → ≈ 2,6 A/faz (MIL-STD-1760 sınıf I primer AC ≈ 10 A/faz, TBR)."
+EHS-SA-021,not,"Varyant JP1: Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka sektör); JP1 = J1 anteni; pylo"
+EHS-SA-021,not,"AÇIK KARAR K-JP1-04 (Varyant JP1): Işımada ≈ 1440 W → ≈ 4,4 A/faz (MIL-STD-1760 sınıf I primer AC ≈ 10 A/faz, TBR)."
 EHS-SA-022,değişti,28 VDC baradan → pylon güç barasından (115/200 VAC 3 faz 400 Hz)
 EHS-LA-022,deger yeniden yazıldı,115 VAC 3 faz → 28 VDC; ≥ %92
 EHS-LA-022,metin yeniden yazıldı,"Güç Yönetimi (LC-07), 115/200 VAC 3 faz 400 Hz pylon gücünü 28 VDC iç baraya ≥ %92 verimle dönüştürmeli ve korumalı olarak tüm LC'lere dağıtmalıdır."
-EHS-PA-038,deger yeniden yazıldı,≥ %92; ≤ 70 / ≤ 20 W
-EHS-PA-038,metin yeniden yazıldı,"Pod güç modülü (PC-07), 115/200 VAC 3 faz 400 Hz pylon gücünü 28 VDC iç baraya ≥ %92 verimle dönüştürmeli ve korumalı dağıtmalı; iç kaybı Işıma'da ≤ 70 W, Hazır"
+EHS-PA-038,deger yeniden yazıldı,≥ %92; ≤ 116 / ≤ 20 W
+EHS-PA-038,metin yeniden yazıldı,"Pod güç modülü (PC-07), 115/200 VAC 3 faz 400 Hz pylon gücünü 28 VDC iç baraya ≥ %92 verimle dönüştürmeli ve korumalı dağıtmalı; iç kaybı Işıma'da ≤ 116 W, Hazı"
 EHS-PA-039,deger yeniden yazıldı,"3,5 kg; 20.000 h"
 EHS-PA-039,metin yeniden yazıldı,"Pod güç modülü ≤ 3,5 kg olmalı ve MTBF ≥ 20.000 saat olmalıdır."
 EHS-SA-026,deger yeniden yazıldı,Ram hava + fan; ECS yok
 EHS-SA-026,metin yeniden yazıldı,"EH podu, ram hava girişi ve dahili fanlarla (yerde ve düşük hızda fanla) EHS-SA-006 ve EHS-SA-024 koşullarında, platform ECS'ine ihtiyaç duymadan çalışabilmelid"
-EHS-SA-026,not,"Varyant JP1: Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka sektör); JP1 = J1 anteni, JP4 "
-EHS-SA-026,not,AÇIK KARAR K-JP1-03 (Varyant JP1): Işımada pod ısısı ≈ 730 W.
+EHS-SA-026,not,"Varyant JP1: Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka sektör); JP1 = J1 anteni; pylo"
+EHS-SA-026,not,AÇIK KARAR K-JP1-03 (Varyant JP1): Işımada pod ısısı ≈ 1160 W.
 EHS-LA-026,metin yeniden yazıldı,"Termal Yönetim (LC-08), tüm LC'lerin ısısını pod soğutma havasına (ram hava + fan) aktarmalıdır."
 EHS-PA-021,değişti,ECS havasına → pod soğutma havasına (ram hava + fan)
 EHS-PA-040,deger yeniden yazıldı,Ram hava + fan; ≤ 40/10 W; ≤ 11 kg
@@ -332,7 +337,7 @@ PA_Butceler!B15,hücre,4 → 2
 PA_Butceler!G15,hücre,"K-05: boresight ±45°, ±135°; her kadran 360/4 = 90° → Varyant JP1: burun 0°, kuyruk 180°; yan sektörler kapsanmaz (kullanıcı kararı)"
 PA_Butceler!A20,hücre,"Kadran sınırında (geçiş noktası) ERP → Koni sınırında (boresight ±9°, azimut) ERP"
 PA_Butceler!B20,hücre,"=B5+B18-12*((180/B15)/B16)^2-B7-B8 → =B5+B6-MIN(12*(9/B16)^2,30)-B7-B8-B13"
-PA_Butceler!G20,hücre,"Varyant JP1: gerçek kazanç (B6) ile; yan lob bölgesi 30 dB ile sınırlı → Varyant JP1: en düşük kazançlı frekansta; en kötü 18 GHz'te ≈ 24,8 dBW"
+PA_Butceler!G20,hücre,"Varyant JP1: gerçek kazanç (B6) ile; yan lob bölgesi 30 dB ile sınırlı → Varyant JP1: en düşük kazançlı frekansta; en kötü 18 GHz'te ≈ 27,8 dBW"
 PA_Butceler!A21,hücre,"El ±30° kenarında ERP → Koni sınırında (boresight ±9°, elevasyon) ERP"
 PA_Butceler!B21,hücre,"=B5+B6-MIN(12*(30/B17)^2,30)-B7-B8-B13 → =B5+B6-MIN(12*(9/B17)^2,30)-B7-B8-B13"
 PA_Butceler!G21,hücre,EHS-SA-031 / EHS-PA-045. Köşe (Az ±45° + El ±30°) ≈ 20 dBW: asal düzlem gereksiniminin dışında → EHS-SA-031 / EHS-PA-045 (pod koni)
@@ -405,3 +410,33 @@ MPM_Aktorler!ACT-03,model D,MIL-STD-704F 28 VDC (4. nesil jet uçağı: 28 VDC v
 MPM_Aktorler!ACT-04,model B,Soğutma Ortamı (platform soğuk plaka veya pod hava akışı) → Soğutma Ortamı (pod ram hava + fan)
 MPM_Aktorler!ACT-04,model F,Yüksek irtifada hava yoğunluğu düşük → hava soğutması zayıf → Pod ram hava + fan; yerde ve düşük hızda fan (K-JP1-03)
 MPM_Aktorler!ACT-08,model F,Jet titreşim spektrumu (514.8 Kat. 12) ve 9 g ivme → Pod yapısı; harici yük taşıma titreşimi (K-JP1-02)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu tahsis,Mini-TWT → Konvansiyonel TWT (56 satır)
+ALT,toplu metin,MPC-02 Mini-TWT: → MPC-02 Konvansiyonel TWT: (12 satır)
+MPM-SA-040,değişti,Mini-TWT katot ömrü → TWT katot ömrü
+MPM_PA_Bilesenler!MPC-02,model B,"Mini-TWT → Konvansiyonel TWT (≈ 303 W, tek tüp, TBR)"
+MPM_PA_Bilesenler!MPC-02,model D,"Satın alınan bileşen (kritik) → Satın alınan bileşen (kritik, uzun tedarik)"
+MPM_PA_Bilesenler!MPC-02,model E,"Gridli, PPM odaklı, harmonik bastırmalı helix, 4 kademeli kolektör → Gridli, PPM odaklı helix, çok kademeli kolektör; 6–18 GHz CW tek tüp (K-JP1-08)"
+PA_Bilesenler!PC-03,model B,MPM (SSPA + TWT + EPC) → MPM (SSPA + konvansiyonel TWT + EPC)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu kaynak,Mini-TWT → TWT (2 satır)
+MPM_Fonksiyonlar,toplu metin,Mini-TWT → Konvansiyonel TWT (2 hücre)
+MPM_PA_Butceler,toplu metin,MPC-02 Mini-TWT → MPC-02 Konvansiyonel TWT (3 hücre)
+MPM_PA_Butceler,toplu metin,Mini-TWT tipik → TWT tipik (1 hücre)
+MPM_LA_Butceler,toplu metin,Mini-TWT tipik → TWT tipik (2 hücre)
+Rehber,toplu metin,Mini-TWT → Konvansiyonel TWT (2 hücre)
+EHS-SA,toplu metin,28 dBW → 31 dBW (1 satır)
+EHS-SA,toplu deger,28 dBW → 31 dBW (1 satır)
+EHS-SA,toplu not,28 dBW → 31 dBW (1 satır)
+EHS-LA,toplu metin,28 dBW → 31 dBW (2 satır)
+EHS-LA,toplu metin,23 dBW → 26 dBW (1 satır)
+EHS-LA,toplu deger,28 dBW → 31 dBW (2 satır)
+EHS-LA,toplu deger,23 dBW → 26 dBW (1 satır)
+EHS-SA-051,değişti,hücredeki toplam yankı ≤ 2 m² (TBR) → hücredeki toplam yankı ≤ 4 m² (TBR; jet 2 + 2 m²)
+EHS-SA-002,not,"Varyant JP1: RCS kabulü (kullanıcı kararı 2026-11-30): MALE İHA σ = 1 m², jet σ = 2 m² (+3 dB); jet ERP ≥ 31 dBW (61 dBm), kapsama içi ≥ 26 dBW. Yalnız tek konv"
+EHS-SA-031,not,Varyant JP1: Jet: σ 2 m² → kapsama içi minimum 23 + 3 = 26 dBW.
+EHS-SA-051,not,"Varyant JP1: Jet: hücre 2 + 2 = 4 m²; 31 dBW ile burn-through oranı ≈ 1,4× (İHA eskortuyla aynı)."
+PA_Butceler!B10,hücre,28 → 31
+PA_Butceler!G10,hücre,"None → Varyant JP1: jet ERP ≥ 31 dBW (σ 2 m², kullanıcı kararı 2026-11-30)"
+PA_Butceler!D20,hücre,23 → 26
+PA_Butceler!D21,hücre,23 → 26
+Guc_Butcesi!B3,hücre,28 → 31
+Guc_Butcesi!D3,hücre,"EHS-SA-002 ile eşlendi (28 dBW, K-01 kararı). → EHS-SA-002 ile eşlendi: jet ≥ 31 dBW (σ 2 m² kabulü, 2026-11-30)."
