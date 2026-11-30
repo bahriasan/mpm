@@ -157,7 +157,7 @@ def oa_faaliyet(wb):
 
 def oa_mod(wb):
     md = satirlar(wb, "OA_Modlar")
-    L = ["stateDiagram-v2", "  direction LR"]
+    L = ["stateDiagram-v2"]
     L += [f'  state "{temiz(k)} {temiz(v[1], 40)}" as {nid(k)}' for k, v in md.items()]
     L.append(f"  [*] --> {nid('MD-01')}")
     for k, v in md.items():
@@ -206,7 +206,7 @@ ANAHTAR_PC = [("RWR-GY", "PC-01"), ("RWR LRU", "PC-01"), ("RWR LRM", "PC-01"), (
 
 def pa_mimari(wb, sadece=None):
     pc = satirlar(wb, "PA_Bilesenler")
-    L = ["flowchart LR"]
+    L = ["flowchart TB"]
     for k, v in pc.items():
         if sadece and k not in sadece:
             continue
@@ -273,7 +273,7 @@ def _durum(tok):
 
 def mpm_mod(wb):
     ws = wb["MPM_Modlar"]
-    L = ["stateDiagram-v2", "  direction LR"]
+    L = ["stateDiagram-v2"]
     L += [f'  state "{temiz(ad)}" as s_{re.sub(r"[^A-Z0-9]", "", k)}' for k, ad in MPM_DURUM]
     L.append("  [*] --> s_KAPALI")
     for r in range(2, ws.max_row + 1):
@@ -318,7 +318,7 @@ def mpm_la(wb):
 
 def mpm_la_arayuz(wb):
     mlc, act, mli = satirlar(wb, "MPM_LA_Bilesenler"), satirlar(wb, "MPM_Aktorler"), satirlar(wb, "MPM_LA_Arayuzler")
-    L = ["flowchart LR"]
+    L = ["flowchart TB"]
     L += [f"  {nid(k)}{etiket(k, v[1])}" for k, v in mlc.items()]
     kul = set()
     for k, v in mli.items():
@@ -351,7 +351,7 @@ def mpm_pa(wb):
 
 def mpm_pa_arayuz(wb):
     mpc = satirlar(wb, "MPM_PA_Bilesenler")
-    L = ["flowchart LR"]
+    L = ["flowchart TB"]
     L += [f"  {nid(k)}{etiket(k, v[1], w=26)}" for k, v in mpc.items()]
     dis, kenar = {}, {}
     for k, v in mpc.items():
@@ -403,7 +403,7 @@ def konfig_agaci(wb, ust_filtre=None, kok="MPM (PC-03)"):
 def anten_konfig(wb, kod):
     pc, sc = satirlar(wb, "PA_Bilesenler"), satirlar(wb, "ALT_Bilesenler")
     parca = [(k, v) for k, v in sc.items() if str(v[1]).startswith("PC-05")]
-    L = ["flowchart LR", f"  {nid('PC-04')}{etiket('PC-04', pc['PC-04'][1])}"]
+    L = ["flowchart TB", f"  {nid('PC-04')}{etiket('PC-04', pc['PC-04'][1])}"]
     for p in ("PC-05", "PC-06"):
         L.append(f"  {nid(p)}{etiket(p, pc[p][1], w=34, n=120)}")
         L.append(f"  {nid('PC-04')} -->|RF| {nid(p)}")

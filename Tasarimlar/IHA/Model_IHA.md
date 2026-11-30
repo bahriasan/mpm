@@ -98,7 +98,6 @@ flowchart TB
 
 ```mermaid
 stateDiagram-v2
-  direction LR
   state "MD-01 Kapalı" as n_MD_01
   state "MD-02 Isınma" as n_MD_02
   state "MD-03 Hazır bekleme (sıcak)" as n_MD_03
@@ -236,7 +235,7 @@ flowchart LR
 Yuvarlak kutular anten, kesik çerçeveler platform tarafı (dış) arayüzlerdir.
 
 ```mermaid
-flowchart LR
+flowchart TB
   n_PC_01["<b>PC-01</b><br/>RWR LRU (RWR/ESM + sistem<br/>görev yöneticisi)<br/><i>LRU</i>"]
   n_PC_02["<b>PC-02</b><br/>Jammer LRU (Teknik<br/>Üreteci/DRFM + alıcı ön katı)<br/><i>LRU</i>"]
   n_PC_03["<b>PC-03</b><br/>MPM (SSPA + TWT + EPC)<br/><i>LRU — Model 2'de CI</i>"]
@@ -308,7 +307,6 @@ flowchart LR
 
 ```mermaid
 stateDiagram-v2
-  direction LR
   state "Kapalı" as s_KAPALI
   state "Isınma" as s_ISINMA
   state "Bekleme-1 (Hazır-soğuk)" as s_BEKLEME1
@@ -386,7 +384,7 @@ flowchart LR
 #### 4.4 MPM mantıksal arayüzleri
 
 ```mermaid
-flowchart LR
+flowchart TB
   n_MLC_01["<b>MLC-01</b><br/>RF Giriş ve Sürücü Zinciri"]
   n_MLC_02["<b>MLC-02</b><br/>Yüksek Güç Yükseltici"]
   n_MLC_03["<b>MLC-03</b><br/>Çıkış Koşullandırma"]
@@ -481,7 +479,7 @@ flowchart LR
 #### 4.6 MPM fiziksel bileşen arayüzleri
 
 ```mermaid
-flowchart LR
+flowchart TB
   n_MPC_01["<b>MPC-01</b><br/>SSPA Sürücü Modülü"]
   n_MPC_02["<b>MPC-02</b><br/>Mini-TWT"]
   n_MPC_03["<b>MPC-03</b><br/>Çıkış Montajı"]
@@ -638,7 +636,7 @@ flowchart LR
 Yalnız TX anten bileşeni ve konfigürasyon parçaları tabandan farklı; geri kalan PA §3'teki gibi.
 
 ```mermaid
-flowchart LR
+flowchart TB
   n_PC_04["<b>PC-04</b><br/>RF Anahtar (SP4T) ve<br/>Kablolama"]
   n_PC_05["<b>PC-05</b><br/>TX Anten — Ön, 2 adet: FR (30°),<br/>FL (330°), AS-48461-07 quad-ridge<br/>horn, tek port (diğer port 50 Ω<br/>yükte), ±45° eğik"]
   n_PC_04 -->|RF| n_PC_05
@@ -680,7 +678,7 @@ flowchart LR
 Yalnız TX anten bileşeni ve konfigürasyon parçaları tabandan farklı; geri kalan PA §3'teki gibi.
 
 ```mermaid
-flowchart LR
+flowchart TB
   n_PC_04["<b>PC-04</b><br/>RF Anahtar (SP4T) ve<br/>Kablolama"]
   n_PC_05["<b>PC-05</b><br/>TX Anten — Ön, 2 adet: FR (30°),<br/>FL (330°), AS-48461-07 quad-ridge<br/>horn, iki port + 90° hibrit"]
   n_PC_04 -->|RF| n_PC_05
@@ -722,7 +720,7 @@ flowchart LR
 Yalnız TX anten bileşeni ve konfigürasyon parçaları tabandan farklı; geri kalan PA §3'teki gibi.
 
 ```mermaid
-flowchart LR
+flowchart TB
   n_PC_04["<b>PC-04</b><br/>RF Anahtar (SP4T) ve<br/>Kablolama"]
   n_PC_05["<b>PC-05</b><br/>TX Anten — Ön, 2 adet: FR (30°),<br/>FL (330°), AS-48461-07 quad-ridge<br/>horn, iki port + SPDT polarizasyon<br/>anahtarı"]
   n_PC_04 -->|RF| n_PC_05
@@ -771,7 +769,7 @@ flowchart LR
 Mimari tabandan farklı; bütün fiziksel bileşenler yeniden çizildi.
 
 ```mermaid
-flowchart LR
+flowchart TB
   n_PC_01["<b>PC-01</b><br/>RWR LRM (RWR/ESM + sistem<br/>görev yöneticisi, 2 kanal<br/>ön/arka)<br/><i>LRM (pod içinde)</i>"]
   n_PC_02["<b>PC-02</b><br/>Jammer LRU (Teknik<br/>Üreteci/DRFM + alıcı ön katı)<br/><i>LRM (pod içinde)</i>"]
   n_PC_03["<b>PC-03</b><br/>MPM (SSPA + TWT + EPC)<br/><i>LRM (pod içinde) — Model 2'de<br/>CI</i>"]
@@ -868,7 +866,7 @@ flowchart LR
 #### 6.5.3 TX anten konfigürasyonu (P)
 
 ```mermaid
-flowchart LR
+flowchart TB
   n_PC_04["<b>PC-04</b><br/>RF Anahtar (SPDT) ve kısa<br/>kablolama"]
   n_PC_05["<b>PC-05</b><br/>TX Anten — Ön, 1 adet (burun<br/>radomu, 0°, −5° depresyon TBR),<br/>AS-48461-07 quad-ridge horn, tek<br/>port (diğer port 50 Ω yük…"]
   n_PC_04 -->|RF| n_PC_05
