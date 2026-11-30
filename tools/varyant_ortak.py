@@ -1,4 +1,4 @@
-"""Varyant çalışma kitaplarını tabandan (MPM_Gereksinim_Agaci.xlsx) üretmek için ortak kitaplık.
+"""Varyant çalışma kitaplarını tabandan (Tasarimlar/IHA/V0_Taban_IHA.xlsx) üretmek için ortak kitaplık.
 
 Kural: taban dosyası hiçbir zaman değiştirilmez. Her varyant betiği tabanı yükler, farkları uygular ve
 Tasarimlar/ altına ayrı bir dosya olarak kaydeder. Her değişiklik 'Varyant' sayfasındaki günlüğe yazılır.
@@ -14,7 +14,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
-BASE = ROOT / "MPM_Gereksinim_Agaci.xlsx"
+BASE = ROOT / "Tasarimlar" / "IHA" / "V0_Taban_IHA.xlsx"
 OUTDIR = ROOT / "Tasarimlar"
 NC = 14
 ORDER = ["EHS-SA", "EHS-LA", "EHS-PA", "MPM-SA", "MPM-LA", "MPM-PA", "ALT"]
@@ -281,7 +281,7 @@ class Varyant:
         W = Alignment(wrap_text=True, vertical="top")
         ws["A1"] = f"{self.kod} — {self.baslik}"
         ws["A1"].font = T
-        ws["A2"] = ("Bu dosya tabandan (MPM_Gereksinim_Agaci.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle "
+        ws["A2"] = ("Bu dosya tabandan (Tasarimlar/IHA/V0_Taban_IHA.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle "
                     "üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır.")
         ws["A3"] = self.ozet
         for c in ("A2", "A3"):

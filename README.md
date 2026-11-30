@@ -1,20 +1,25 @@
 # MPM gereksinim ağacı
 
 6–18 GHz Microwave Power Module (SSPA + mini-TWT + EPC) için Arcadia yöntemiyle hazırlanan gereksinim ağacı.
-Bağlam: MALE İHA öz-koruma EH sistemi (self-protection ve eskort rolleri), yalnız TX yönü.
+Bağlam: öz-koruma EH sistemi (self-protection ve eskort rolleri), yalnız TX yönü; MALE İHA ve jet platformları.
 
 ## İçerik
 
-- `MPM_Gereksinim_Agaci.xlsx` — ana çalışma kitabı (OA → EHS-SA/LA/PA → MPM-SA/LA/PA → ALT, bütçeler, trade ve açık kararlar).
-- `csv/` — metin tabanlı sayfaların CSV kopyası; `git diff` ile hangi gereksinimin değiştiği görülür.
-- `tools/export_csv.py` — CSV'leri çalışma kitabından yeniden üretir.
-- `Tasarimlar/` — varyantlar platforma göre iki klasörde: `IHA/` (MALE İHA: V1–V3, pod P) ve `Ucak/` (jet: J0–J4); karşılaştırma `Anten_Trade.xlsx`; ayrıntı `Tasarimlar/README.md`.
-  Varyantlar tabandan `py tools/varyantlar.py` ile üretilir, karşılaştırma `py tools/anten_trade.py` ile.
+- `Tasarimlar/` — bütün tasarımlar platforma göre iki klasörde; ayrıntı `Tasarimlar/README.md`.
+  - `IHA/` — MALE İHA: **V0 taban** (`V0_Taban_IHA.xlsx`, ana çalışma kitabı: OA → EHS-SA/LA/PA → MPM-SA/LA/PA → ALT,
+    bütçeler, trade ve açık kararlar), V1–V3 anten varyantları, pod (P).
+  - `Ucak/` — jet: J0 (tabanın jet uyarlaması) ve J1–J4.
+  - `Anten_Trade.xlsx` — iki platformun karşılaştırması.
+  - Her tasarımın yanında `csv_<kod>/` klasörü: metin tabanlı sayfaların CSV kopyası; GitHub'da okumak ve `git diff`
+    ile hangi gereksinimin değiştiğini görmek için. Elle düzenlenmez, betikle üretilir.
+- `tools/` — varyant üretimi (`varyantlar.py`, `varyant_ortak.py`, `anten_model.py`), karşılaştırma (`anten_trade.py`) ve
+  CSV dışa aktarımı (`export_csv.py`).
 
 ## Çalışma düzeni
 
-1. `MPM_Gereksinim_Agaci.xlsx` dosyasını güncelle.
-2. `python tools/export_csv.py` çalıştır.
-3. Çalışma kitabını ve `csv/` klasörünü birlikte commit'le.
+1. Ortak değişiklikleri yalnız taban `Tasarimlar/IHA/V0_Taban_IHA.xlsx` üzerinde yap.
+2. `py tools/export_csv.py` (taban CSV'si), `py tools/varyantlar.py` (V1–V3, P, J0–J4) ve `py tools/anten_trade.py` çalıştır.
+3. Varyant CSV'leri: `py tools/export_csv.py <xlsx> <klasör>` (ör. `Tasarimlar/IHA/V1_QuadRidge_EgikTekPort.xlsx Tasarimlar/IHA/csv_V1`).
+4. Çalışma kitaplarını ve CSV klasörlerini birlikte commit'le.
 
 Değerlerin çoğu TBR durumundadır; tehdit verisi bu depoda tutulmaz.

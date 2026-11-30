@@ -1,5 +1,5 @@
 ﻿"J2 — Jet (gövde içi): AS-48461-07 iki port + özel geliştirilecek yüksek güçlü 90° hibrit, dairesel polarizasyon"
-"Bu dosya tabandan (MPM_Gereksinim_Agaci.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır."
+"Bu dosya tabandan (Tasarimlar/IHA/V0_Taban_IHA.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır."
 "Jet (gövde içi): AS-48461-07 iki port + özel geliştirilecek yüksek güçlü 90° hibrit, dairesel polarizasyon. Kapsama konsepti: 4 sabit sektör (FR/FL/AR/AL). Gereken MPM çıkışı 185 W (taban 150 W). Mini-TWT + SSPA sürücü. Kapsama açığı K-J2-01, sistem bütçeleri K-J2-02."
 Varyant parametreleri
 Parametre,Değer,Not

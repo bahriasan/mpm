@@ -1,5 +1,5 @@
 ﻿"J4 — Jet (gövde içi): CAES/Frontgrade 127RH1 geniş hüzmeli doğrusal EW hornu, ±45° eğik, 4 anten 30/150/210/330°"
-"Bu dosya tabandan (MPM_Gereksinim_Agaci.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır."
+"Bu dosya tabandan (Tasarimlar/IHA/V0_Taban_IHA.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır."
 "Jet (gövde içi): CAES/Frontgrade 127RH1 geniş hüzmeli doğrusal EW hornu, ±45° eğik, 4 anten 30/150/210/330°. Kapsama konsepti: 4 sabit sektör (FR/FL/AR/AL). Gereken MPM çıkışı 745 W (taban 150 W). Mini-TWT + SSPA sürücü. Kapsama açığı K-J4-01, sistem bütçeleri K-J4-02."
 Varyant parametreleri
 Parametre,Değer,Not

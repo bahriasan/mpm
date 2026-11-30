@@ -67,7 +67,7 @@ wsS = wb.create_sheet("Kaynaklar")
 
 # ---------------------------------------------------------------- Girdiler
 cell(wsG, "A1", "Ortak girdiler — mavi = girdi, siyah = formül", F_T)
-cell(wsG, "A2", "Taban çalışma kitabındaki (MPM_Gereksinim_Agaci.xlsx) değerlerden alınmıştır; TBR.", F_NOTE)
+cell(wsG, "A2", "Taban çalışma kitabındaki (Tasarimlar/IHA/V0_Taban_IHA.xlsx) değerlerden alınmıştır; TBR.", F_NOTE)
 GA = {}
 r = 4
 for key, lab, val, unit, note in G_IN:

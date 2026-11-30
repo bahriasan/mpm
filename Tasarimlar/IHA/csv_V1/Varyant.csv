@@ -1,5 +1,5 @@
 ﻿"V1 — AS-48461-07 tek port (diğer port sonlandırılmış), ±45° eğik montaj; hazır parçalar"
-"Bu dosya tabandan (MPM_Gereksinim_Agaci.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır."
+"Bu dosya tabandan (Tasarimlar/IHA/V0_Taban_IHA.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır."
 "AS-48461-07 tek port (diğer port sonlandırılmış), ±45° eğik montaj; hazır parçalar. Kapsama konsepti: 4 sabit sektör (FR/FL/AR/AL). Gereken MPM çıkışı 160 W (taban 150 W). Mini-TWT + SSPA sürücü. Kapsama açığı K-V1-01, sistem bütçeleri K-V1-02."
 Varyant parametreleri
 Parametre,Değer,Not

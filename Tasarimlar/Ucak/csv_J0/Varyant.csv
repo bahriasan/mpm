@@ -1,5 +1,5 @@
 ﻿"J0 — Jet (gövde içi): taban teorik 9 dBi anten, 4 sabit anten ±45°/±135°"
-"Bu dosya tabandan (MPM_Gereksinim_Agaci.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır."
+"Bu dosya tabandan (Tasarimlar/IHA/V0_Taban_IHA.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır."
 "Taban tasarımın jet ortamına uyarlanması; anten, MPM (150 W) ve bütçeler tabanla aynı, yalnız ortam gereksinimleri değişir (K-J-01…04)."
 Varyant parametreleri
 Parametre,Değer,Not

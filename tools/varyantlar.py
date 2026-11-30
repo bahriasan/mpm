@@ -3,7 +3,7 @@ V3 hazır anahtarla H/V. 127RH1 yalnız Anten_Trade.xlsx'te bilgi sütunu (jet a
 
 Kullanım (depo kökünde):  py tools/varyantlar.py            # hepsi
                           py tools/varyantlar.py V2         # seçilen
-Taban (MPM_Gereksinim_Agaci.xlsx, teorik 9 dBi anten) değiştirilmez; çıktılar Tasarimlar/IHA (MALE İHA) ve Tasarimlar/Ucak (jet) altına yazılır.
+Taban (Tasarimlar/IHA/V0_Taban_IHA.xlsx, teorik 9 dBi anten) değiştirilmez; çıktılar Tasarimlar/IHA (MALE İHA) ve Tasarimlar/Ucak (jet) altına yazılır.
 Kapsama konsepti: 4 sabit sektör (kullanıcı kararı 2026-11-29); kapsama açığı her varyantta açık karar.
 """
 import math

@@ -6,7 +6,7 @@ Platforma göre iki klasör (kullanıcı kararı 2026-11-30):
 - `IHA/` — MALE İHA varyantları (taban platformu).
 - `Ucak/` — jet uçak varyantları (gövde içi dağıtık; ortam, yatış zarfı ve platform arayüzleri jete göre).
 
-Taban dosyası depo kökünde kalır: `../MPM_Gereksinim_Agaci.xlsx` (MALE İHA, teorik anten, 150 W). Karşılaştırma dosyası
+Taban (V0) `IHA/V0_Taban_IHA.xlsx`: MALE İHA, teorik anten, 150 W. Tüm varyantlar bundan türetilir; elle düzenlenen tek tasarım dosyası budur. Karşılaştırma dosyası
 `Anten_Trade.xlsx` iki platformu birlikte içerir (Ozet: MALE; Jet sayfası: J0–J4).
 
 Gerçek antenli varyantlarda anten yönleri 30° / 150° / 210° / 330° (burun ve kuyrukta aralık 60°, yanlarda 120°); taban
@@ -16,7 +16,7 @@ K-05'teki ±45° / ±135°'de kalır. Faz dizisi şimdilik kapsam dışı.
 
 | Dosya | Anten ve polarizasyon | MPM çıkışı | Ek parça |
 |---|---|---|---|
-| `../MPM_Gereksinim_Agaci.xlsx` | **Taban**: teorik 9 dBi, 90° × 45°, polarizasyon kaybı yok | 150 W | — |
+| `IHA/V0_Taban_IHA.xlsx` | **Taban (V0)**: teorik 9 dBi, 90° × 45°, polarizasyon kaybı yok | 150 W | — |
 | `IHA/V1_QuadRidge_EgikTekPort.xlsx` | AS-48461-07 tek port (diğer port 50 Ω yükte), ±45° eğik montaj | 160 W | Yok — hazır parçalar |
 | `IHA/V2_QuadRidge_Dairesel_Hibrit.xlsx` | Dairesel: iki port + 90° hibrit | 185 W | ≥ 250 W hibrit, **özel geliştirme** |
 | `IHA/V3_QuadRidge_HV_Anahtar.xlsx` | H veya V, tehdide göre SPDT anahtarla seçilir | 120 W | Yüksek güçlü SPDT, **hazır ama sınırda** |

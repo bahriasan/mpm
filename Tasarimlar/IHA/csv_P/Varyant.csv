@@ -1,5 +1,5 @@
 ﻿"P — Pod: burun ve kuyrukta 1'er AS-48461-07 (tek port, ±45° eğik), SPDT, 270 VDC pylon beslemesi, ram hava + fan soğutma"
-"Bu dosya tabandan (MPM_Gereksinim_Agaci.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır."
+"Bu dosya tabandan (Tasarimlar/IHA/V0_Taban_IHA.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır."
 "Pod: burun ve kuyrukta 1'er AS-48461-07 (tek port, ±45° eğik), SPDT, 270 VDC pylon beslemesi, ram hava + fan soğutma. Kapsama konsepti: ön/arka koni (±9°, TBR), yan sektörlerde karıştırma yok. Gereken MPM çıkışı 135 W (taban 150 W). Mini-TWT + SSPA sürücü. Pod tek LRU (iç LRM'ler). Kapsama K-P-01, kütle/sürüklenme K-P-02, soğutma K-P-03, pylon gücü K-P-04, radom/yerleşim K-P-05."
 Varyant parametreleri
 Parametre,Değer,Not

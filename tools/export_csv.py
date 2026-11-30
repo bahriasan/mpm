@@ -1,8 +1,8 @@
-"""MPM_Gereksinim_Agaci.xlsx içindeki metin tabanlı sayfaları CSV'ye aktarır (git diff için).
+"""Taban (Tasarimlar/IHA/V0_Taban_IHA.xlsx) içindeki metin tabanlı sayfaları CSV'ye aktarır (git diff için).
 
 Kullanım (depo kökünde):  python tools/export_csv.py
                           python tools/export_csv.py Tasarimlar/IHA/V1_QuadRidge_EgikTekPort.xlsx Tasarimlar/IHA/csv_V1
-Her commit'ten önce çalıştırılır; csv/ klasörü çalışma kitabıyla birlikte commit'lenir.
+Her commit'ten önce çalıştırılır; csv_V0/ klasörü çalışma kitabıyla birlikte commit'lenir.
 Formül hücreleri dışa aktarılmaz; formül metni yazılır (değerler Excel'de hesaplanır).
 """
 import csv
@@ -12,8 +12,8 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parent.parent
-XLSX = ROOT / "MPM_Gereksinim_Agaci.xlsx"
-OUT = ROOT / "csv"
+XLSX = ROOT / "Tasarimlar" / "IHA" / "V0_Taban_IHA.xlsx"
+OUT = ROOT / "Tasarimlar" / "IHA" / "csv_V0"
 SHEETS = ["Gereksinimler", "Acik_Kararlar", "OA_Varliklar", "OA_Kabiliyetler", "OA_Faaliyetler",
           "OA_Senaryolar", "OA_Modlar", "LA_Fonksiyonlar", "LA_Bilesenler", "PA_Bilesenler",
           "MPM_Aktorler", "MPM_Fonksiyonlar", "MPM_Modlar", "MPM_LA_Fonksiyonlar", "MPM_LA_Bilesenler",
