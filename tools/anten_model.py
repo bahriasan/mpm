@@ -61,7 +61,7 @@ VAR_HDR = {
     "V1": "V1 — Tek port, ±45° eğik montaj\nAS-48461-07",
     "V2": "V2 — Dairesel, özel 90° hibrit\nAS-48461-07",
     "V3": "V3 — H/V, hazır SPDT anahtar\nAS-48461-07",
-    "R": "Bilgi — CAES/Frontgrade 127RH1\n(±45° eğik; jet için geniş hüzme adayı)",
+    "R": "Bilgi — CAES/Frontgrade 127RH1\n(±45° eğik; MALE bilgi, jette J4 varyantı)",
     "P": "P — Pod: ön/arka 1'er anten\nAS-48461-07, tek port ±45° eğik",
 }
 PV = {  # varyanta özgü girdiler
@@ -79,12 +79,35 @@ PV = {  # varyanta özgü girdiler
 }
 
 
+# Jet varyantları (kullanıcı kararı 2026-11-30): gövde içi dağıtık; anten konfigürasyonu taban/V1/V2/V3 ile aynı.
+# Fark: jet ortamı ve ±60° yatış zarfı (TBR). Polarizasyon: V2 dairesel 3 dB (değişmez); V3 H/V seçimi ±60° yatışta
+# en kötü 45° uyumsuzluk → 3 dB; V1 ±45° eğik: düz uçuşta 3 dB, ±45° yatışta bir polarizasyona sıfır (açık karar).
+JET = {"J0": "Taban", "J1": "V1", "J2": "V2", "J3": "V3", "J4": "R"}  # J4: 127RH1 geniş hüzme (kullanıcı kararı 2026-11-30)
+JET_HDR = {"J0": "J0 — Jet, taban (teorik 9 dBi)", "J1": "J1 — Jet, V1 anteni (±45° eğik)",
+           "J2": "J2 — Jet, V2 anteni (dairesel)", "J3": "J3 — Jet, V3 anteni (H/V anahtar)",
+           "J4": "J4 — Jet, 127RH1 geniş hüzme (±45° eğik)"}
+for _j, _b in JET.items():
+    BORE[_j] = BORE[_b]
+    for _d in PV.values():
+        if _b in _d:
+            _d[_j] = _d[_b]
+PV["pol"]["J3"] = 3.0
+PV["xpol"]["J3"] = 3.0
+PV["acfe"] = {"J4": 0.96}  # J4: MPM 115/200 VAC 3 faz girişli, PFC doğrultucu verimi (TBR; kullanıcı kararı 2026-11-30, F-16 uyumlu)
+PV["mmpm"]["J3"] = 4.7  # 180 W TWT sınıfı (V1 160 W 4,4 kg ile V2 185 W 4,8 kg arası) — varyant MPM tahsisi 5,0 kg
+
+
+def taban_anten(v):
+    return JET.get(v, v)
+
+
 def pv(key, v):
-    return PV.get(key, {}).get(v, GV[key] if key in GV else (1.0 if key == "conv" else None))
+    return PV.get(key, {}).get(v, GV[key] if key in GV else (1.0 if key in ("conv", "acfe") else None))
 
 
 def gain_bw(v, f):
     """(kazanç, Az HPBW, El HPBW) — bant dışıysa None."""
+    v = taban_anten(v)
     if v == "Taban":
         return 9.0, 90.0, 45.0
     if v == "R":
@@ -100,7 +123,7 @@ def gain_bw(v, f):
 
 def model():
     res = {}
-    for v in VAR:
+    for v in VAR + list(JET):
         pts = {f: gain_bw(v, f) for f in FREQS}
         gs = [p[0] for p in pts.values() if p]
         az = [p[1] for p in pts.values() if p]
@@ -109,10 +132,10 @@ def model():
         L = pv("lline", v) + GV["marj"] + PV["pol"][v] + PV["extra"][v]
         preq_dbw = GV["erp"] + L - min(gs)
         preq = 10 ** (preq_dbw / 10)
-        psel = 150 if v == "Taban" else math.ceil(preq / 5 - 1e-9) * 5
+        psel = 150 if taban_anten(v) == "Taban" else math.ceil(preq / 5 - 1e-9) * 5
         pamp = psel * 10 ** (GV["lout"] / 10)
         tech = "Mini-TWT + SSPA sürücü"
-        dc = pamp / GV["etwt"] / GV["eepc"] + GV["heat"] / GV["eepc"] + GV["sspa"] + GV["ctrl"]
+        dc = (pamp / GV["etwt"] / GV["eepc"] + GV["heat"] / GV["eepc"] + GV["sspa"] + GV["ctrl"]) / pv("acfe", v)
         gaps = araliklar(v)
         rows = {}
         for f, p in pts.items():

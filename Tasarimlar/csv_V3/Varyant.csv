@@ -18,7 +18,7 @@ MPM kütle limiti,"4,2 kg"
 "Az kapsama (≥ 23 dBW, 4 sabit sektör)",%22–35,bant içi
 Sistem kütlesi / yayın DC,"≈ 33,0 kg / ≈ 755 W",limit 30 kg / 1050 W
 Kaynak,Anten_Trade.xlsx (tools/anten_trade.py),aynı model: tools/anten_model.py
-Tabana göre değişiklik günlüğü (164 kayıt)
+Tabana göre değişiklik günlüğü (166 kayıt)
 Yer / ID,İşlem,Ayrıntı
 MPM-SA-002,değişti,en az 150 W CW → en az 120 W CW
 MPM-SA-002,deger yeniden yazıldı,≥120 W
@@ -44,6 +44,8 @@ MPM-LA-039,değişti,"≤ 3,0 L → ≤ 2,8 L"
 MPM-LA-043,değişti,≈ 466 W → ≈ 380 W
 MPM-LA-043,değişti,≈ 373 W → ≈ 304 W
 MPM-LA-044,değişti,≥ 200 W CW → ≥ 160 W CW
+EHS-PA-107,değişti,≈ ≤ 19 dB → ≈ ≤ 20 dB
+EHS-PA-107,not,"Varyant V3: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 55,0 ≈ 20,0 dB (Kosit_Butcesi B24)."
 MPM-LA-066,not,"Varyant V3: Lineer kazanç 55,0 dB ile −47 dBm/MHz bant içi gürültü için zincir NF ≤ 12,5 dB gerekir."
 MPM-LA-072,değişti,"≥ 56 dB → ≥ 55,0 dB"
 MPM-LA-072,değişti,"≥ 46 dBm → ≥ 45,0 dBm"

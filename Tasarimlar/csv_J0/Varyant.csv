@@ -1,0 +1,77 @@
+﻿"J0 — Jet (gövde içi): taban teorik 9 dBi anten, 4 sabit anten ±45°/±135°"
+"Bu dosya tabandan (MPM_Gereksinim_Agaci.xlsx, teorik 9 dBi anten) tools/varyant_*.py betiğiyle üretilir; elle düzenlenmez. Ortak değişiklikler tabanda yapılır ve betik yeniden çalıştırılır."
+"Taban tasarımın jet ortamına uyarlanması; anten, MPM (150 W) ve bütçeler tabanla aynı, yalnız ortam gereksinimleri değişir (K-J-01…04)."
+Varyant parametreleri
+Parametre,Değer,Not
+Platform,"Jet, gövde içi dağıtık (TBR: savaş uçağı sınıfı)",Taban anten konfigürasyonu
+Anten,"Teorik 9 dBi, 90° × 45°, 4 adet ±45°/±135°",Polarizasyon kaybı yok (taban varsayımı)
+MPM çıkışı,150 W,taban ile aynı
+Ortam,"0–50.000 ft; −54…+71 °C; 514.8 Kat. 12; 513.8 9 g / 13,5 g",TBR (K-J-01)
+Görev süresi,≥ 8 saat (TBR),MALE: 24 saat
+Tabana göre değişiklik günlüğü (65 kayıt)
+Yer / ID,İşlem,Ayrıntı
+"EHS-SA,EHS-LA,EHS-PA",toplu metin,İHA'nın → uçağın (1 satır)
+"EHS-SA,EHS-LA,EHS-PA",toplu metin,İHA  → uçak  (5 satır)
+EHS-SA-006,değişti,MALE operasyon zarfında → jet operasyon zarfında
+EHS-SA-060,değişti,"gövde, kanat ve pervane gölgelemesi → gövde, kanat, kuyruk ve dış yük gölgelemesi"
+EHS-SA-024,değişti,[30.000 ft TBR] → [50.000 ft TBR]
+EHS-SA-024,deger yeniden yazıldı,0–50.000 ft (TBR)
+EHS-SA-024,not,"Varyant J0: Kullanıcı kararı (2026-11-30): jet varyantı, gövde içi dağıtık; anten konfigürasyonu taban/V1/V2/V3 ile aynı"
+EHS-SA-025,değişti,"[−54 °C ile +55 °C, TBR] ortam → [−54 °C ile +71 °C, TBR] ortam"
+EHS-SA-025,not,AÇIK KARAR K-J-03 (Varyant J0): Jet: yüksek hızda kinetik ısınma ve sıcak gün yer bekleme koşulu nedeniyle +71 °C (TBR).
+EHS-LA-025,değişti,0–30.000 ft → 0–50.000 ft
+EHS-PA-016,değişti,0–30.000 ft → 0–50.000 ft
+EHS-PA-041,değişti,0–30.000 ft → 0–50.000 ft
+EHS-LA-025,değişti,−54…+55 °C → −54…+71 °C
+EHS-PA-041,değişti,−54…+55 °C → −54…+71 °C
+EHS-SA-007,değişti,en az 24 saatlik → en az 8 saatlik (TBR)
+EHS-SA-007,deger yeniden yazıldı,≥ 8 saat (TBR)
+EHS-SA-007,not,Varyant J0: Jet görevi (havada ikmal dahil) MALE'den kısa; 24 → 8 saat (TBR).
+EHS-LA-008,değişti,en az 24 saatlik → en az 8 saatlik
+EHS-LA-008,deger yeniden yazıldı,≥ 8 saat
+EHS-PA-016,değişti,24 saatlik görev → 8 saatlik görev
+EHS-PA-041,değişti,24 saatlik görev → 8 saatlik görev
+EHS-SA-026,değişti,"uçak ortam kontrol sisteminden (ECS) → uçak ortam kontrol sisteminden (ECS, avionik soğutma havası)"
+EHS-SA-026,not,AÇIK KARAR K-J-03 (Varyant J0): Jet ECS hava giriş sıcaklığı ve debisi platforma bağlı; sıvı (PAO) soğutma seçeneği.
+EHS-SA-027,değişti,"(pervaneli uçak titreşim kategorisi) → (jet uçak titreşim kategorisi, Kategori 12, TBR)"
+EHS-SA-027,not,AÇIK KARAR K-J-02 (Varyant J0): Top yerleşimine göre MIL-STD-810H 519.8 (top atışı titreşimi) eklenebilir.
+EHS-PA-056,değişti,"(her eksen 3 g, TBR) → (her eksen 9 g, TBR)"
+EHS-PA-056,değişti,"(her eksen 4,5 g, TBR) → (her eksen 13,5 g, TBR)"
+MPM-SA-050,değişti,"(3 g, TBR) → (9 g, TBR)"
+MPM-SA-050,değişti,"(4,5 g, TBR) → (13,5 g, TBR)"
+MPM-SA-050,not,AÇIK KARAR K-J-02 (Varyant J0): 9 g'de TWT ışın odaklaması ve helix akımı ALT-TWT-020 ile doğrulanmalı.
+ALT-TWT-020,değişti,3 g operasyonel ivmede → 9 g operasyonel ivmede
+ALT-TWT-020,değişti,3 g; → 9 g;
+ALT-CHS-015,değişti,"4,5 g → 13,5 g"
+ALT-EPC-019,değişti,"4,5 g → 13,5 g"
+MPM-SA-032,baslik yeniden yazıldı,Jet irtifa
+MPM-SA-033,baslik yeniden yazıldı,Jet ortam
+MPM-SA-034,baslik yeniden yazıldı,Jet ortam
+MPM-SA-035,baslik yeniden yazıldı,Jet ortam
+MPM-SA-034,değişti,"MALE pervaneli platform titreşim profilinde (MIL-STD-810H Yöntem 514.8, Kategori 13 — pervaneli uçak, uyarlanmış) → jet platform titreşim profilinde (MIL-STD-810H Yöntem 514.8, Kategori 12 — jet uçak, uyarlanmış)"
+MPM-LA-035,değişti,Kat. 13 → Kat. 12
+MPM-PA-037,değişti,Kat. 13 → Kat. 12
+ALT-TWT-015,değişti,Kat. 13 → Kat. 12
+ALT-CHS-004,değişti,ve pervane geçiş frekansı harmoniklerinden uzak tutulmalıdır → ve jet titreşim profilinin (Kat. 12) tepe bölgelerinden uzak tutulmalıdır
+MPM-SA-032,not,Varyant J0: Jet tavanı ≈ 50.000 ft (TBR); 55.000 ft sınırı korunur.
+EHS-SA-013,not,AÇIK KARAR K-J-01 (Varyant J0): İnsanlı jette YKİ veri bağı yerine kokpit kontrol arayüzü; insansız jette (UCAV) aynen kalır.
+EHS-SA-021,not,Varyant J0: Jette 28 VDC ve 115 VAC 400 Hz baraları var; 28 VDC korunur.
+EHS-SA-028,not,"AÇIK KARAR K-J-01 (Varyant J0): Jet çevre profilinde (titreşim, sıcaklık) MTBF tahmini yeniden yapılmalı."
+EHS-SA-057,not,"AÇIK KARAR K-J-04 (Varyant J0): Jet kurban alıcı listesi (ateş kontrol radarı, IFF, TACAN, veri bağı) platformla güncellenmeli."
+EHS-SA-060,not,AÇIK KARAR K-J-04 (Varyant J0): Jette antenler arası mesafe MALE'den kısa; Kosit_Butcesi izolasyonları yeniden hesaplanmalı.
+MPM_Aktorler,toplu metin,MALE İHA güç bütçesi kısıtlı → Jet güç bütçesi (28 VDC; 115 VAC mevcut) (1 hücre)
+MPM_Aktorler,toplu metin,Pervaneli MALE titreşim spektrumu → Jet titreşim spektrumu (514.8 Kat. 12) ve 9 g ivme (1 hücre)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu kapsam,MALE'ye özgü → Jet'e özgü (213 satır)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu kgerekce,MALE'ye özgü → jet'e özgü (184 satır)
+EHS-SA-006,kgerekce yeniden yazıldı,OS-06 jet operasyon zarfı
+EHS-SA-007,kgerekce yeniden yazıldı,"Jet görev süresi (8 h, TBR)"
+EHS-SA-024,kgerekce yeniden yazıldı,Jet operasyon irtifası
+EHS-SA-025,kgerekce yeniden yazıldı,Jet sıcaklık zarfı
+EHS-SA-026,kgerekce yeniden yazıldı,Jet ECS soğutması
+EHS-SA-027,kgerekce yeniden yazıldı,"Jet uçak titreşimi (Kat. 12), jet ivmeleri (9 g)"
+EHS-SA-013,kgerekce yeniden yazıldı,İnsansız platform: YKİ veri bağı kaybı (insanlı jette kokpit)
+"EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu kgerekce,MALE → jet (14 satır)
+K-J-01,açık karar,Jet platformu ve ortam değerleri
+K-J-02,açık karar,Yüksek ivme ve titreşimde TWT
+K-J-03,açık karar,Jet soğutması ve sıcak ortam
+K-J-04,açık karar,Anten entegrasyonu (jet gövdesi)

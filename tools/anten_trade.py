@@ -30,6 +30,9 @@ WRAP = Alignment(wrap_text=True, vertical="top")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from anten_model import BORE, ENDP, FREQS, G_IN, GV, PV, RH1, RH1_ROT, VAR, VAR_HDR, araliklar, gain_bw, model, pv  # noqa: E402
+from anten_model import JET, JET_HDR  # noqa: E402
+
+YATIS_J = 60  # tools/varyantlar.py YATIS ile aynı
 
 R = model()
 
@@ -502,6 +505,96 @@ for i, rowv in enumerate(SRC):
         cell(wsS, f"{get_column_letter(j + 1)}{4 + i}", s, wrap=True)
     wsS.row_dimensions[4 + i].height = 48
 widths(wsS, [10, 40, 50, 90])
+
+# ---------------------------------------------------------------- Jet (gövde içi dağıtık; anten konfigürasyonu taban/V1–V3)
+wsJ = wb.create_sheet("Jet", 1)
+JC = {"J0": "B", "J1": "C", "J2": "D", "J3": "E", "J4": "F"}
+cell(wsJ, "A1", "Jet varyantları (gövde içi dağıtık, kullanıcı kararı 2026-11-30): anten konfigürasyonu taban / V1 / V2 / V3 "
+     "ile aynı; fark jet ortamı ve yatış zarfı", F_T)
+cell(wsJ, "A2", "Mavi = girdi, siyah = formül, yeşil = Ozet/Girdiler bağlantısı. Değerler TBR (K-J-01…04). "
+     "Varyant dosyaları: Tasarimlar/J0…J3_*.xlsx", F_NOTE)
+for c, t in zip("ABCDEFGH", ["Parametre"] + [JET_HDR[j] for j in JC] + ["Birim", "Not"]):
+    cell(wsJ, f"{c}4", t, F_B, fill=FILL_H, wrap=True)
+wsJ.row_dimensions[4].height = 45
+JR = {}
+
+
+def jrow(key, lab, vals, unit="", note="", fmt=None):
+    r = 5 + len(JR)
+    JR[key] = r
+    cell(wsJ, f"A{r}", lab, wrap=True)
+    for j, c in JC.items():
+        val = vals[j] if isinstance(vals, dict) else vals(j)
+        if isinstance(val, str):
+            for k, rr in JR.items():
+                val = val.replace(f"[{k}]", f"{c}{rr}")
+        if isinstance(val, str) and val.startswith("="):
+            font = F_LINK if (val.startswith("=Ozet!") or val.startswith("=Girdiler!")) and not any(
+                o in val[1:] for o in "+-*/^(") else F_FX
+        else:
+            font = F_IN
+        cell(wsJ, f"{c}{r}", val, font, fmt, wrap=isinstance(val, str) and not val.startswith("="))
+    cell(wsJ, f"G{r}", unit)
+    cell(wsJ, f"H{r}", note, F_NOTE, wrap=True)
+
+
+def oz(key, j):
+    return f"=Ozet!{OC[JET[j]]}{O[key]}"
+
+
+jrow("esl", "MALE eşleniği (anten konfigürasyonu)", {j: JET[j] for j in JC})
+jrow("yatis", "Yatış zarfı (polarizasyon kaybı için)", {j: YATIS_J for j in JC}, "°", "Jet manevra zarfı, TBR (MALE: ±30°)", "0")
+jrow("pol", "Polarizasyon kaybı, tasarım değeri",
+     {"J0": oz("pol", "J0"), "J1": oz("pol", "J1"), "J2": oz("pol", "J2"),
+      "J3": "=-20*LOG10(COS(RADIANS(MIN([yatis],45))))", "J4": oz("pol", "J4")}, "dB",
+     "J1: düz uçuşta 3 dB, ±45° yatışta dik polarizasyona sıfır (K-J1-04); J2: dairesel, yatıştan bağımsız; "
+     "J3: H/V'den uygun olanı seçilir, en kötü uyumsuzluk min(yatış, 45°); J4: J1 gibi ±45° eğik", "0.00")
+jrow("extra", "Ek kayıp (hibrit / anahtar)", lambda j: oz("extra", j), "dB", "", "0.0")
+jrow("lline", "RF anahtar + kablo kaybı, 18 GHz", lambda j: oz("lline", j), "dB", "", "0.0")
+jrow("gmin", "Bant içi en düşük kazanç", lambda j: oz("gmin", j), "dBi", "", "0.0")
+jrow("L", "Toplam kayıp", lambda j: f"=[lline]+{GA['marj']}+[pol]+[extra]", "dB", "", "0.00")
+jrow("preq", "Gereken MPM çıkış gücü", lambda j: f"=10^(({GA['erp']}+[L]-[gmin])/10)", "W", "", "0.0")
+jrow("psel", "Seçilen MPM çıkış gücü", {"J0": 150, **{j: "=CEILING([preq],5)" for j in ("J1", "J2", "J3", "J4")}}, "W",
+     "J0: taban 150 W (girdi)", "0")
+jrow("besl", "MPM primer beslemesi", {"J0": "28 VDC", "J1": "28 VDC", "J2": "28 VDC", "J3": "28 VDC",
+                                      "J4": "115/200 VAC 3 faz 400 Hz (F-16 uyumlu)"}, "", "MIL-STD-704F; F-16'da 270 VDC yok")
+jrow("acfe", "AC giriş katı (PFC) verimi", {j: pv("acfe", j) for j in JC}, "", "Yalnız AC girişli MPM (J4), TBR", "0%")
+jrow("dc", "MPM giriş gücü, yayın",
+     lambda j: f"=([psel]*10^({GA['lout']}/10)/{GA['etwt']}/{GA['eepc']}+{GA['heat']}/{GA['eepc']}+{GA['sspa']}+{GA['ctrl']})/[acfe]",
+     "W", "Kalibre model (TWT %33); J4: PFC kaybı dahil", "0.0")
+jrow("ifaz", "MPM besleme akımı, yayın", {**{j: "=[dc]/28" for j in ("J0", "J1", "J2", "J3")},
+                                           "J4": "=[dc]/(SQRT(3)*200*0.95)"}, "A",
+     "28 VDC: bara akımı; J4: faz akımı rms (PF 0,95, TBR)", "0.0")
+jrow("isi", "MPM ısı atımı, yayın", lambda j: "=[dc]-[psel]", "W", "", "0.0")
+jrow("dcoth", "Diğer yüklerin yayın DC'si", lambda j: oz("dcoth", j), "W", "", "0")
+jrow("sysdc", "Sistem yayın DC", lambda j: f"=([dcoth]+[dc])/{oz('conv', j)[1:]}", "W", "", "0")
+jrow("sysdcok", "Kontrol (EHS-SA-022)", lambda j: f'=IF([sysdc]<={GA["dclim"]},"UYGUN","AŞIM")')
+jrow("mtah", "MPM kütle tahsisi", {"J0": oz("mtah", "J0"), "J1": oz("mtah", "J1"), "J2": oz("mtah", "J2"),
+                                   "J3": f"={PV['mmpm']['J3']}+{GA['mres']}", "J4": oz("mtah", "J4")}, "kg",
+     "J3: 180 W TWT sınıfı, 4,7 kg tahmin + rezerv (varyant dosyası EHS-PA-018)", "0.0")
+jrow("sysm", "Sistem kütlesi",
+     lambda j: f"={oz('moth', j)[1:]}+[mtah]+{oz('amt', j)[1:]}+{oz('mext', j)[1:]}", "kg", "", "0.0")
+jrow("sysmok", "Kontrol (EHS-SA-023)", lambda j: f'=IF([sysm]<={GA["mlim"]},"UYGUN","AŞIM")')
+ort = [("irt", "Operasyon irtifası", "0–50.000 ft (MALE 0–30.000 ft)"),
+       ("sic", "Ortam sıcaklığı", "−54…+71 °C (MALE +55 °C)"),
+       ("tit", "Titreşim (MIL-STD-810H 514.8)", "Kat. 12 jet (MALE Kat. 13 pervaneli); 519.8 top atışı TBR"),
+       ("ivme", "İvme (513.8) operasyonel / yapısal", "9 g / 13,5 g (MALE 3 / 4,5 g)"),
+       ("gorev", "Görev süresi", "≥ 8 saat (MALE 24 saat)")]
+for k, lab, t in ort:
+    jrow(k, lab, {j: t for j in JC}, "", "Tüm jet varyantlarında ortak, TBR (K-J-01)")
+jrow("risk", "Varyanta özgü sonuç", {
+    "J0": "MALE tabanla aynı güç ve bütçe; yalnız ortam gereksinimleri değişir.",
+    "J1": "Güç MALE V1 ile aynı (160 W), ama sabit ±45° eğik polarizasyon manevrada sıfıra düşebilir (K-J1-04): "
+          "manevra yapan jet için zayıf seçenek.",
+    "J2": "Dairesel polarizasyon yatıştan bağımsız; güç MALE V2 ile aynı (185 W); özel hibrit riski sürer.",
+    "J3": "±60° yatışta en kötü polarizasyon kaybı 3 dB → MPM 120 → 180 W; hazır SPDT'ler (125/150 W) yetmez, "
+          "≥ 230 W özel anahtar gerekir (K-J3-03).",
+    "J4": "Geniş hüzme kapsamayı %22–35'ten %55–68'e, El ±30° kenar ERP'sini ≈ 0'dan ≈ 20,5 dBW'a çıkarır; ama 5 dBi "
+          "kazanç için MPM 745 W (konvansiyonel TWT, giriş ≈ 3,0 kW, ısı ≈ 2,3 kW); MPM 115/200 VAC 3 fazdan (≈ 9,2 A/faz, "
+          "F-16 uyumlu); 6–7 GHz yok, güç taşıma yayımlanmamış (K-J4-04…07)."}, "", "")
+wsJ.row_dimensions[JR["risk"]].height = 105
+widths(wsJ, [44, 28, 28, 28, 28, 28, 8, 60])
+wsJ.freeze_panes = "B5"
 
 OUT.parent.mkdir(exist_ok=True)
 wb.save(OUT)
