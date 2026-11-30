@@ -1,0 +1,269 @@
+"""MPM özet sunumu: Sonuc/MPM_Ozet_Sunumu.pptx ve PDF'i.
+
+İçerik: kapak; bütün tasarımların genel tablosu (platform → kurulum → anten alt modu); her MPM için bir sayfalık datasheet
+(MPM seviyesi, MPM-SA gereksinimleri). Veri: tools/sunum_veri.py (çalışma kitaplarından). PDF: Microsoft PowerPoint (COM).
+Kullanım (depo kökünde):  py tools/sunum_uret.py [--png <klasör>]   # --png: görsel kontrol için slayt resimleri
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.util import Emu, Inches, Pt
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.stdout.reconfigure(encoding="utf-8")
+from sunum_veri import veri  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "Sonuc" / "MPM_Ozet_Sunumu.pptx"
+BASLIK, GOVDE = "Cambria", "Calibri"
+C = dict(dk1="1A1F2B", lt1="FFFFFF", dk2="14213D", lt2="EEF2F7", amber="E09F3E", teal="2A9D8F", kirmizi="C8553D",
+         gri="5C6B89", acik="9DB4C0", cizgi="C9D1DC")
+PLAT = {"MALE İHA": C["teal"], "Jet uçağı": C["amber"]}
+W, H, M = 13.333, 7.5, 0.5
+
+
+def rgb(h):
+    return RGBColor.from_string(h)
+
+
+def bin_(x):
+    return f"{round(x):,}".replace(",", ".")
+
+
+def tr(x, nd=1):
+    return f"{x:.{nd}f}".replace(".", ",")
+
+
+def metin(sl, x, y, w, h, parcalar, boyut=14, renk="dk1", font=GOVDE, kalin=False, italik=False, hiza=PP_ALIGN.LEFT,
+          dikey=MSO_ANCHOR.TOP, dolgu=None, ic=0.0, ad=None):
+    """parcalar: str | [(metin, {kalin, renk, boyut, yeni_satir})]."""
+    tb = sl.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    if ad:
+        tb.name = ad
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = dikey
+    for k in ("margin_left", "margin_right", "margin_top", "margin_bottom"):
+        setattr(tf, k, Inches(ic))
+    if dolgu:
+        tb.fill.solid()
+        tb.fill.fore_color.rgb = rgb(C[dolgu])
+    if isinstance(parcalar, str):
+        parcalar = [(parcalar, {})]
+    p = tf.paragraphs[0]
+    p.alignment = hiza
+    for t, o in parcalar:
+        if o.get("yeni_satir"):
+            p = tf.add_paragraph()
+            p.alignment = hiza
+        r = p.add_run()
+        r.text = t
+        f = r.font
+        f.name, f.size = o.get("font", font), Pt(o.get("boyut", boyut))
+        f.bold, f.italic = o.get("kalin", kalin), italik
+        f.color.rgb = rgb(C.get(o.get("renk", renk), o.get("renk", renk)))
+    return tb
+
+
+def kutu(sl, x, y, w, h, renk, sekil=MSO_SHAPE.ROUNDED_RECTANGLE, cizgi=None, ad=None):
+    s = sl.shapes.add_shape(sekil, Inches(x), Inches(y), Inches(w), Inches(h))
+    if ad:
+        s.name = ad
+    s.fill.solid()
+    s.fill.fore_color.rgb = rgb(C[renk])
+    if cizgi:
+        s.line.color.rgb = rgb(C[cizgi])
+        s.line.width = Pt(2)
+    else:
+        s.line.fill.background()
+    if sekil == MSO_SHAPE.ROUNDED_RECTANGLE:
+        s.adjustments[0] = 0.15
+    s.shadow.inherit = False
+    return s
+
+
+def hucre(c, t, boyut=10, kalin=False, renk="dk1", dolgu=None, hiza=PP_ALIGN.LEFT):
+    c.text = ""
+    tf = c.text_frame
+    tf.word_wrap = True
+    c.margin_left = c.margin_right = Inches(0.05)
+    c.margin_top = c.margin_bottom = Inches(0.02)
+    c.vertical_anchor = MSO_ANCHOR.MIDDLE
+    parcalar = t if isinstance(t, list) else [(t, {})]
+    p = tf.paragraphs[0]
+    p.alignment = hiza
+    for tt, o in parcalar:
+        r = p.add_run()
+        r.text = tt
+        r.font.name, r.font.size = GOVDE, Pt(boyut)
+        r.font.bold = o.get("kalin", kalin)
+        r.font.color.rgb = rgb(C[o.get("renk", renk)])
+    if dolgu:
+        c.fill.solid()
+        c.fill.fore_color.rgb = rgb(C[dolgu])
+    else:
+        c.fill.background()
+
+
+def tablo(sl, satir, x, y, colW, rowH, ad):
+    gs = sl.shapes.add_table(len(satir), len(colW), Inches(x), Inches(y), Inches(sum(colW)), Inches(rowH * len(satir)))
+    gs.name = ad
+    tb = gs.table
+    tb.first_row = tb.horz_banding = False
+    for i, w in enumerate(colW):
+        tb.columns[i].width = Inches(w)
+    for r in tb.rows:
+        r.height = Inches(rowH)
+    return tb
+
+
+def altlik(sl, n):
+    metin(sl, M, H - 0.42, 6, 0.3, "MPM 6–18 GHz · tasarım varyantları özeti", boyut=10, renk="gri", ad="Altlık")
+    metin(sl, W - M - 0.6, H - 0.42, 0.6, 0.3, str(n), boyut=10, renk="gri", hiza=PP_ALIGN.RIGHT, ad="Sayfa no")
+
+
+def baslik(sl, parcalar, w=W - 2 * M):
+    metin(sl, M, 0.3, w, 0.75, parcalar, boyut=28, renk="dk2", font=BASLIK, kalin=True, dikey=MSO_ANCHOR.MIDDLE, ad="Başlık")
+
+
+def uret(D):
+    pr = Presentation()
+    pr.slide_width, pr.slide_height = Inches(W), Inches(H)
+    bos = pr.slide_layouts[6]
+    pr.core_properties.title = "MPM (6–18 GHz) tasarım varyantları — özet"
+    # ---- kapak
+    sl = pr.slides.add_slide(bos)
+    sl.background.fill.solid()
+    sl.background.fill.fore_color.rgb = rgb(C["dk2"])
+    metin(sl, M, 2.3, W - 2 * M - 3, 1.3, "MPM (6–18 GHz) tasarım varyantları", boyut=40, renk="lt1", font=BASLIK, kalin=True,
+          dikey=MSO_ANCHOR.BOTTOM, ad="Başlık")
+    metin(sl, M, 3.8, W - 2 * M - 3, 1.6, [
+        ("Özet sunumu: 2 platform, 12 tasarım, her biri için MPM datasheet'i", {"boyut": 18}),
+        ("MALE İHA (V0–V3, P) · Jet uçağı (J0–J4, JP1, JP4) · Değerlerin çoğu TBR · 2026-11-30",
+         {"boyut": 14, "yeni_satir": True})], renk="acik", ad="Alt başlık")
+    for i, (d, ad) in enumerate(((2.4, "Radar halkası dış"), (1.3, "Radar halkası iç"))):
+        o = (2.4 - d) / 2
+        kutu(sl, W - 3.3 + o, 0.9 + o, d, d, "dk2", MSO_SHAPE.OVAL, cizgi="amber", ad=ad)
+    kutu(sl, W - 2.2, 2.0, 0.2, 0.2, "amber", MSO_SHAPE.OVAL, ad="Radar merkezi")
+    # ---- genel tablo
+    sl = pr.slides.add_slide(bos)
+    baslik(sl, "Bütün tasarımlar: platform, kurulum ve anten alt modları")
+    hd = ["Platform", "Kurulum", "Kod", "Anten", "Polarizasyon", "TX anten (yön)", "Kapsama ≥ 23 dBW", "MPM çıkışı",
+          "Yükselteç", "MPM beslemesi", "MPM girişi", "Sistem kütle / güç"]
+    colW = [0.9, 0.8, 0.5, 1.45, 1.15, 1.25, 1.3, 0.8, 1.1, 1.15, 0.8, 1.13]  # toplam 12,33" = W − 2M
+    tb = tablo(sl, [hd] + D, M, 1.2, colW, 0.38, "Genel tablo")
+    for j, t in enumerate(hd):
+        hucre(tb.cell(0, j), t, kalin=True, renk="lt1", dolgu="dk2")
+    for i, x in enumerate(D, 1):
+        kar = lambda ok, t: (t, {"kalin": not ok, "renk": "dk1" if ok else "kirmizi"})  # noqa: E731
+        vals = [x["platform"], x["kurulum"], x["kod"], x["anten"], x["pol"], x["ntx"], x["kapsama"], f"{bin_(x['P'])} W",
+                x["yukseltec"], x["besleme"], f"{bin_(x['dclim'])} W",
+                [kar(x["sysm_ok"], f"{tr(x['sysm'])} kg"), (" / ", {}), kar(x["sysdc_ok"], f"{bin_(x['sysdc'])} W")]]
+        for j, v in enumerate(vals):
+            hucre(tb.cell(i, j), v, kalin=(j == 2), dolgu="lt1")
+    # birleştirmeler: platform ve kurulum
+    def birlestir(col, anahtar):
+        i = 1
+        while i <= len(D):
+            j = i
+            while j < len(D) and anahtar(D[j]) == anahtar(D[i - 1]):
+                j += 1
+            ust = tb.cell(i, col)
+            if j > i:
+                ust.merge(tb.cell(j, col))
+            if col == 0:
+                hucre(ust, D[i - 1]["platform"], kalin=True, renk="lt1", dolgu=None, hiza=PP_ALIGN.CENTER)
+                ust.fill.solid()
+                ust.fill.fore_color.rgb = rgb(PLAT[D[i - 1]["platform"]])
+            else:
+                hucre(ust, D[i - 1]["kurulum"], kalin=True, dolgu="lt2", hiza=PP_ALIGN.CENTER)
+            i = j + 1
+    birlestir(0, lambda x: x["platform"])
+    birlestir(1, lambda x: (x["platform"], x["kurulum"]))
+    metin(sl, M, H - 1.15, W - 2 * M, 0.6, [
+        ("Alt modlar: ", {"kalin": True}),
+        ("her platformda kurulum (gövde içi dağıtık / harici pod) ve anten–polarizasyon seçeneği. V0/J0 teorik anten tabanı; "
+         "J1–J3 V1–V3'ün jet karşılığı; J4 ve JP4 geniş hüzmeli anten. Kırmızı: sistem limiti aşımı (30 kg / 1050 W, TBR). "
+         "Bütün MPM'ler Lineer · Sabit güç · Satürasyon · Kalibrasyon modlarında çalışır.", {})], boyut=11, renk="gri",
+          ad="Açıklama")
+    altlik(sl, 2)
+    # ---- datasheet'ler
+    gw = W - 2 * M - 2 * 0.3
+    w1, w2 = gw * 0.37, gw * 0.315
+    for n, x in enumerate(D, 3):
+        sl = pr.slides.add_slide(bos)
+        renk = PLAT[x["platform"]]
+        C["_p"] = renk
+        baslik(sl, [(f"MPM-{x['kod']}", {"renk": "_p"}), (f"  ·  {bin_(x['P'])} W, 6–18 GHz TWT yükselteç modülü", {})],
+               w=W - 2 * M - 2.3)
+        et = kutu(sl, W - M - 2.05, 0.42, 2.05, 0.5, "_p", ad="Platform etiketi")
+        tf = et.text_frame
+        tf.text = f"{x['platform']} · {x['kurulum']}"
+        r = tf.paragraphs[0].runs[0]
+        r.font.size, r.font.bold, r.font.name = Pt(12), True, GOVDE
+        r.font.color.rgb = rgb(C["lt1"])
+        tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+        metin(sl, M, 1.05, W - 2 * M, 0.3, f"Uygulama: {x['uygulama']}. Yükselteç: {x['yukseltec']}.", boyut=12, renk="gri",
+              italik=True, ad="Uygulama")
+        kart = [(f"{bin_(x['P'])} W", f"doymuş çıkış · {tr(x['Pdbm'])} dBm"),
+                (f"{tr(x['lin'])} dB", "lineer kazanç (en az)"),
+                (f"{bin_(x['dclim'])} W", "giriş gücü, yayında · " + ("115 VAC 3 faz" if x["besleme"].startswith("115") else "28 VDC")),
+                (f"{tr(x['kutle'])} kg", f"kütle · {tr(x['hacim'])} L hacim")]
+        kw = (W - 2 * M - 3 * 0.3) / 4
+        for i, (v, a) in enumerate(kart):
+            kx = M + i * (kw + 0.3)
+            kutu(sl, kx, 1.5, kw, 1.0, "lt2", ad=f"Kart {i + 1}")
+            metin(sl, kx + 0.2, 1.55, kw - 0.4, 0.55, v, boyut=28, renk="dk2", font=BASLIK, kalin=True,
+                  dikey=MSO_ANCHOR.MIDDLE, ad=f"Kart {i + 1} değer")
+            metin(sl, kx + 0.2, 2.1, kw - 0.4, 0.32, a, boyut=11, renk="gri", ad=f"Kart {i + 1} açıklama")
+        for (bas, veri_, tx, tw, ad) in (("RF performansı", x["rf"], M, w1, "RF tablosu"),
+                                         ("Güç ve zamanlama", x["guc"], M + w1 + 0.3, w2, "Güç tablosu"),
+                                         ("Çevre ve mekanik", x["cevre"], M + w1 + w2 + 0.6, w2, "Çevre tablosu")):
+            metin(sl, tx, 2.7, tw, 0.32, bas, boyut=13, renk="dk2", kalin=True, ad=ad + " başlık")
+            t = tablo(sl, veri_, tx, 3.06, [tw * 0.5, tw * 0.5], 0.25, ad)
+            for i, (a, b) in enumerate(veri_):
+                d = "lt1" if i % 2 else "lt2"
+                hucre(t.cell(i, 0), a, renk="gri", dolgu=d)
+                hucre(t.cell(i, 1), b, kalin=True, dolgu=d)
+        my = 3.06 + 9 * 0.25 + 0.2
+        metin(sl, M + w1 + 0.3, my, 2 * w2 + 0.3, 0.75, [
+            ("Güç modları: ", {"kalin": True, "renk": "dk2"}),
+            ("Lineer (sabit kazanç) · Sabit güç (P1dB − 3 dB) · Satürasyon · Kalibrasyon", {}),
+            ("Durumlar: ", {"kalin": True, "renk": "dk2", "yeni_satir": True}),
+            ("Kapalı → Isınma → Bekleme-1 → Bekleme-2 → Yayın (TX ↔ susturma); Bozulmuş, Bakım/IBIT, EMCON inhibit", {})],
+            boyut=11, dolgu="lt2", ic=0.08, dikey=MSO_ANCHOR.MIDDLE, ad="Modlar")
+        metin(sl, M, H - 0.75, W - 2 * M, 0.28, f"Kaynak: {x['dosya']} (MPM-SA gereksinimleri; ısı EHS-PA-021). Değerler "
+              f"gereksinim sınırlarıdır, TBR.", boyut=10, renk="gri", ad="Kaynak")
+        altlik(sl, n)
+    OUT.parent.mkdir(exist_ok=True)
+    pr.save(OUT)
+    return OUT
+
+
+PS = r"""
+$ErrorActionPreference = 'Stop'
+$pp = New-Object -ComObject PowerPoint.Application
+try {
+  $p = $pp.Presentations.Open('{pptx}', $true, $false, $false)
+  $p.SaveAs('{pdf}', 32)
+  if ('{png}' -ne '') {
+    New-Item -ItemType Directory -Force '{png}' | Out-Null
+    foreach ($s in $p.Slides) { $s.Export(('{png}\slayt-{0:D2}.png' -f $s.SlideIndex), 'PNG', 1600, 900) }
+  }
+  $p.Close()
+} finally { $pp.Quit() }
+"""
+
+
+if __name__ == "__main__":
+    png = sys.argv[sys.argv.index("--png") + 1] if "--png" in sys.argv else ""
+    out = uret(veri())
+    print("pptx:", out.relative_to(ROOT))
+    ps = PS.replace("{pptx}", str(out)).replace("{pdf}", str(out.with_suffix(".pdf"))).replace("{png}", png)
+    subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], check=True)
+    print("pdf:", out.with_suffix(".pdf").relative_to(ROOT))

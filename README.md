@@ -16,9 +16,11 @@ Bağlam: öz-koruma EH sistemi (self-protection ve eskort rolleri), yalnız TX y
     `Model_IHA_Varyantlar.pdf`; diyagramlar çizilmiş).
   - Her tasarımın yanında `csv_<kod>/` klasörü: metin tabanlı sayfaların CSV kopyası; GitHub'da okumak ve `git diff`
     ile hangi gereksinimin değiştiğini görmek için. Elle düzenlenmez, betikle üretilir.
+- `Sonuc/` — özet sunumu `MPM_Ozet_Sunumu.pptx` ve PDF'i: bütün tasarımların genel tablosu (platform → kurulum →
+  anten alt modu) ve her MPM için bir sayfalık datasheet (MPM seviyesi). `py tools/sunum_uret.py` ile üretilir.
 - `tools/` — varyant üretimi (`varyantlar.py`, `varyant_ortak.py`, `anten_model.py`), karşılaştırma (`anten_trade.py`), model
   diyagramları (`model_cizim.py`) ve
-  CSV dışa aktarımı (`export_csv.py`), PDF üretimi (`pdf_uret.py`).
+  CSV dışa aktarımı (`export_csv.py`), PDF üretimi (`pdf_uret.py`), özet sunumu (`sunum_veri.py`, `sunum_uret.py`).
 
 ## Çalışma düzeni
 
@@ -28,6 +30,7 @@ Bağlam: öz-koruma EH sistemi (self-protection ve eskort rolleri), yalnız TX y
 4. Diyagramlar ve PDF'ler: `py tools/model_cizim.py`, ardından `py tools/pdf_uret.py` (yerel Microsoft Edge ile;
    diyagramlar için bir kez Mermaid kütüphanesi indirilir, repoya konmaz:
    `curl -L -o tools/vendor/mermaid.min.js https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js`).
-5. Çalışma kitaplarını, CSV klasörlerini ve PDF'leri birlikte commit'le.
+5. Özet sunumu: `py tools/sunum_uret.py` (python-pptx; PDF için Microsoft PowerPoint).
+6. Çalışma kitaplarını, CSV klasörlerini, PDF'leri ve sunumu birlikte commit'le.
 
 Değerlerin çoğu TBR durumundadır; tehdit verisi bu depoda tutulmaz.
