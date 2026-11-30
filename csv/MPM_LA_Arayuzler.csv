@@ -12,4 +12,4 @@ MLI-10,ACT-05 RWR-GY,MLC-06,RS-422 mod komutları / telemetri ≥ 10 Hz,"MPM-SA-
 MLI-11,ACT-06 Platform ayrıkları,MLC-08,"EMCON hard-inhibit, WoW, Master Arm","MPM-SA-017, -018"
 MLI-12,MLC-08,"MLC-01, MLC-05",Donanım inhibit (sürücü bias kapama + ışın kapama),MPM-SA-017
 MLI-13,MLC-07,"MLC-05, MLC-01, MLC-06",Hızlı kesme komutu; olay bildirimi,"MPM-SA-021, -022"
-MLI-14,"MLC-02, MLC-05, MLC-04",MLC-10 → ACT-04,Isı akışı ≈ 364 W (yayın),MPM-SA-042
+MLI-14,"MLC-02, MLC-05, MLC-04",MLC-10 → ACT-04,Isı akışı ≈ 466 W (yayın),MPM-SA-042

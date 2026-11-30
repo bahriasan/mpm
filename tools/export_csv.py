@@ -1,6 +1,7 @@
 """MPM_Gereksinim_Agaci.xlsx içindeki metin tabanlı sayfaları CSV'ye aktarır (git diff için).
 
 Kullanım (depo kökünde):  python tools/export_csv.py
+                          python tools/export_csv.py Tasarimlar/V1_QuadRidge_CiftPol.xlsx Tasarimlar/csv_V1
 Her commit'ten önce çalıştırılır; csv/ klasörü çalışma kitabıyla birlikte commit'lenir.
 Formül hücreleri dışa aktarılmaz; formül metni yazılır (değerler Excel'de hesaplanır).
 """
@@ -16,12 +17,14 @@ OUT = ROOT / "csv"
 SHEETS = ["Gereksinimler", "Acik_Kararlar", "OA_Varliklar", "OA_Kabiliyetler", "OA_Faaliyetler",
           "OA_Senaryolar", "OA_Modlar", "LA_Fonksiyonlar", "LA_Bilesenler", "PA_Bilesenler",
           "MPM_Aktorler", "MPM_Fonksiyonlar", "MPM_Modlar", "MPM_LA_Fonksiyonlar", "MPM_LA_Bilesenler",
-          "MPM_LA_Arayuzler", "MPM_PA_Bilesenler", "ALT_Bilesenler"]
+          "MPM_LA_Arayuzler", "MPM_PA_Bilesenler", "ALT_Bilesenler", "Varyant"]
 
 
 def main():
-    wb = load_workbook(XLSX)
-    OUT.mkdir(exist_ok=True)
+    xlsx = Path(sys.argv[1]) if len(sys.argv) > 1 else XLSX
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else OUT
+    wb = load_workbook(xlsx)
+    out.mkdir(parents=True, exist_ok=True)
     for name in SHEETS:
         if name not in wb.sheetnames:
             print(f"atlandı (yok): {name}")
@@ -34,7 +37,7 @@ def main():
                 vals.pop()
             if any(vals):
                 rows.append(vals)
-        with open(OUT / f"{name}.csv", "w", encoding="utf-8-sig", newline="") as f:
+        with open(out / f"{name}.csv", "w", encoding="utf-8-sig", newline="") as f:
             csv.writer(f, lineterminator="\n").writerows(rows)
         print(f"{name}: {len(rows)} satır")
 

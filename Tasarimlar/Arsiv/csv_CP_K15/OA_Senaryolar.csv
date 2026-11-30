@@ -1,0 +1,11 @@
+﻿ID,Senaryo,Faaliyetler,MPM'e yansıyacak muhtemel ihtiyaç
+OS-01,"Tehditsiz transit, emisyon yasak",OA-01,"Düşük güç tüketimi, hazır bekleme"
+OS-02,"Ani tehdit (pop-up), angajman",OA-01..OA-05,Hazır beklemeden TX'e geçiş süresi
+OS-03,Bandın farklı bölgelerinde eş zamanlı çoklu tehdit,OA-04,"Anlık bant genişliği, çok sinyalli çalışmada lineerlik"
+OS-04,Operatörden EMCON / emisyon kes komutu,OA-06,"Işımayı kesme süresi, inhibit güvenilirliği"
+OS-05,YKİ ile veri bağı kaybı,"OA-03, OA-06","Otonom davranış, güvenli duruma geçiş"
+OS-06,Yüksek irtifada uzun süreli karıştırma,OA-04,"Corona/ark riski, termal sınırlar; CW ≤ 10 dk, ardından görev oranı sınırlaması (K-11)"
+OS-07,"Bozulmuş durum: aşırı ısınma, bara gerilim düşmesi","OA-04, OA-06","Graceful degradation, koruma, raporlama"
+OS-08,Yerde uçuş öncesi BIT ve bakım,OA-07,"RADHAZ güvenliği, yükte BIT, LRU değişim süresi"
+OS-09,Eskort: İHA paketiyle tehdit bölgesine giriş ve angajman,"OA-08, OA-09, OA-01..OA-05","Donanım değişmez (K-08). Hücrede iki yankı → +3 dB; mevcut ERP ile burn-through ≈ 1,37×. 10 dk'yı aşan sürekli karıştırma görev oranı sınırlamasıyla yapılır (EHS-SA-006, K-11)."
+OS-10,Repeater/DRFM aldatma: karıştırma gücü radar sinyaliyle orantılı,"OA-01..OA-04, OA-10",Lineer mod; kazanç antenler arası izolasyonla sınırlı; giriş −60…−10 dBm (K-11)

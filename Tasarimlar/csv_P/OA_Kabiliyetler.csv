@@ -1,0 +1,6 @@
+﻿ID,Operasyonel Kabiliyet,İlgili Varlıklar
+OC-01,Radar güdümlü tehdit ortamında hayatta kalmak,"OE-01, OE-03"
+OC-02,"Kendi sensörlerini, veri bağını ve GNSS'i bozmadan karıştırma yapmak","OE-01, OE-06"
+OC-03,Operatör kontrolünde ve yetkili emisyon yapmak (EMCON),"OE-01, OE-02, OE-04"
+OC-04,"Görev hazırlığını ve sürekliliğini sağlamak (BIT, bakım, görev verisi güncelleme)","OE-02, OE-05"
+OC-05,Eşlik edilen İHA paketini radar takibinden korumak (eskort),"OE-01, OE-03, OE-07"
