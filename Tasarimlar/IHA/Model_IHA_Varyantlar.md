@@ -23,7 +23,7 @@ Ortak model (OA, LA, PA, MPM, konfigürasyon ağacı) ve ortaklık matrisi: [Mod
 
 #### 6.2.1 TX anten konfigürasyonu (V1)
 
-Yalnız TX anten bileşeni ve konfigürasyon parçaları tabandan farklı; geri kalan PA §3'teki gibi.
+Yalnız TX anten bileşeni ve konfigürasyon parçaları tabandan farklı; geri kalan PA ortak modeldeki gibi.
 
 ```mermaid
 flowchart TB
@@ -65,7 +65,7 @@ flowchart TB
 
 #### 6.3.1 TX anten konfigürasyonu (V2)
 
-Yalnız TX anten bileşeni ve konfigürasyon parçaları tabandan farklı; geri kalan PA §3'teki gibi.
+Yalnız TX anten bileşeni ve konfigürasyon parçaları tabandan farklı; geri kalan PA ortak modeldeki gibi.
 
 ```mermaid
 flowchart TB
@@ -107,7 +107,7 @@ flowchart TB
 
 #### 6.4.1 TX anten konfigürasyonu (V3)
 
-Yalnız TX anten bileşeni ve konfigürasyon parçaları tabandan farklı; geri kalan PA §3'teki gibi.
+Yalnız TX anten bileşeni ve konfigürasyon parçaları tabandan farklı; geri kalan PA ortak modeldeki gibi.
 
 ```mermaid
 flowchart TB

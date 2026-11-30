@@ -8,7 +8,8 @@ Bağlam: öz-koruma EH sistemi (self-protection ve eskort rolleri), yalnız TX y
 - `Tasarimlar/` — bütün tasarımlar platforma göre iki klasörde; ayrıntı `Tasarimlar/README.md`.
   - `IHA/` — MALE İHA: **V0 taban** (`V0_Taban_IHA.xlsx`, ana çalışma kitabı: OA → EHS-SA/LA/PA → MPM-SA/LA/PA → ALT,
     bütçeler, trade ve açık kararlar), V1–V3 anten varyantları, pod (P); Arcadia diyagramları `Model_IHA.md` (ortak) ve `Model_IHA_Varyantlar.md` (farklar).
-  - `Ucak/` — jet: J0 (tabanın jet uyarlaması), J1–J4 (gövde içi) ve JP1/JP4 (jete takılan pod).
+  - `Ucak/` — jet: J0 (tabanın jet uyarlaması), J1–J4 (gövde içi) ve JP1/JP4 (jete takılan pod); Arcadia diyagramları
+    `Model_Ucak.md` (ortak), `Model_Ucak_Varyantlar.md`, `Model_Ucak_Podlar.md`.
   - `Anten_Trade.xlsx` — iki platformun karşılaştırması.
   - Her tasarım xlsx'inin yanında aynı adlı **PDF**: indirildiğinde okunabilen gereksinim dokümanı (tasarım
     parametreleri, seviye seviye gereksinimler, açık kararlar). Model dokümanlarının da PDF'i var (`Model_IHA.pdf`,
@@ -24,7 +25,7 @@ Bağlam: öz-koruma EH sistemi (self-protection ve eskort rolleri), yalnız TX y
 1. Ortak değişiklikleri yalnız taban `Tasarimlar/IHA/V0_Taban_IHA.xlsx` üzerinde yap.
 2. `py tools/export_csv.py` (taban CSV'si), `py tools/varyantlar.py` (V1–V3, P, J0–J4, JP1, JP4) ve `py tools/anten_trade.py` çalıştır.
 3. Varyant CSV'leri: `py tools/export_csv.py <xlsx> <klasör>` (ör. `Tasarimlar/IHA/V1_QuadRidge_EgikTekPort.xlsx Tasarimlar/IHA/csv_V1`).
-4. Diyagramlar ve PDF'ler: `py tools/model_cizim.py IHA`, ardından `py tools/pdf_uret.py` (yerel Microsoft Edge ile;
+4. Diyagramlar ve PDF'ler: `py tools/model_cizim.py`, ardından `py tools/pdf_uret.py` (yerel Microsoft Edge ile;
    diyagramlar için bir kez Mermaid kütüphanesi indirilir, repoya konmaz:
    `curl -L -o tools/vendor/mermaid.min.js https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js`).
 5. Çalışma kitaplarını, CSV klasörlerini ve PDF'leri birlikte commit'le.

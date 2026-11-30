@@ -3,7 +3,8 @@
 Ortak kısımlar (OA, LA, PA, MPM LA/PA, konfigürasyon parçaları) tabandan bir kez çizilir; her varyant için yalnız tabana
 göre değişen model elemanları (fark tablosu + fark diyagramları) çizilir. Kaynak: çalışma kitaplarının model sayfaları.
 
-Kullanım (depo kökünde):  py tools/model_cizim.py IHA      # Tasarimlar/IHA/Model_IHA.md
+Kullanım (depo kökünde):  py tools/model_cizim.py           # IHA ve Ucak
+                          py tools/model_cizim.py IHA      # Tasarimlar/IHA/Model_IHA*.md
 """
 import re
 import sys
@@ -18,7 +19,14 @@ PLATFORM = {
     "IHA": dict(ad="MALE İHA", klasor="Tasarimlar/IHA", taban=("V0", "V0_Taban_IHA.xlsx"),
                 varyantlar=[("V1", "V1_QuadRidge_EgikTekPort.xlsx"), ("V2", "V2_QuadRidge_Dairesel_Hibrit.xlsx"),
                             ("V3", "V3_QuadRidge_HV_Anahtar.xlsx"), ("P", "P_Pod_OnArka.xlsx")],
-                cikti="Model_IHA.md", cikti_var="Model_IHA_Varyantlar.md"),
+                cikti="Model_IHA.md", gruplar=[("Model_IHA_Varyantlar.md", "varyant farkları", ["V1", "V2", "V3", "P"])]),
+    "Ucak": dict(ad="Jet uçağı", klasor="Tasarimlar/Ucak", taban=("J0", "J0_Taban_Jet.xlsx"),
+                 varyantlar=[("J1", "J1_QuadRidge_EgikTekPort_Jet.xlsx"), ("J2", "J2_QuadRidge_Dairesel_Hibrit_Jet.xlsx"),
+                             ("J3", "J3_QuadRidge_HV_Anahtar_Jet.xlsx"), ("J4", "J4_127RH1_GenisHuzme_Jet.xlsx"),
+                             ("JP1", "JP1_Pod_QuadRidge_Jet.xlsx"), ("JP4", "JP4_Pod_127RH1_Jet.xlsx")],
+                 cikti="Model_Ucak.md",
+                 gruplar=[("Model_Ucak_Varyantlar.md", "gövde içi varyant farkları (J1–J4)", ["J1", "J2", "J3", "J4"]),
+                          ("Model_Ucak_Podlar.md", "jet pod farkları (JP1, JP4)", ["JP1", "JP4"])]),
 }
 MODEL = ["OA_Varliklar", "OA_Kabiliyetler", "OA_Faaliyetler", "OA_Senaryolar", "OA_Modlar", "LA_Fonksiyonlar", "LA_Bilesenler",
          "PA_Bilesenler", "MPM_Aktorler", "MPM_Fonksiyonlar", "MPM_Modlar", "MPM_LA_Fonksiyonlar", "MPM_LA_Bilesenler",
@@ -489,38 +497,50 @@ def uret(plat):
     md += ["## 5. Konfigürasyon ağacı — MPM (ortak)", ""]
     md += blok("5.1 MPM fiziksel bileşenleri → alt bileşenler (konfigürasyon parçaları)",
                konfig_agaci(wb0, lambda u: u.startswith("MPC")))
-    # varyantlar
-    md += ["## 6. Varyant farkları", ""]
-    md += ["### 6.1 Değerler (yapı aynı, değerler varyanta göre)", "",
-           "| Gereksinim | " + " | ".join([k0] + [k for k, _ in P["varyantlar"]]) + " |", "|---|" + "---|" * (len(vw) + 1)]
-    for ad, rid in ESIK:
-        md.append(f"| {ad} ({rid}) | " + " | ".join(tab(gereksinim(w, rid)) for w in [wb0] + [x[2] for x in vw]) + " |")
-    md.append("")
-    for i, (k, f, wb) in enumerate(vw, 2):
-        fk = farklar[k]
-        ozet = wb["Varyant"]["A1"].value
-        md += [f"### 6.{i} {k} — `{f}`", "", f"*{tab(ozet)}*", ""]
-        pa_deg = sorted({x[1] for x in fk if x[0] == "PA_Bilesenler"})
-        if set(pa_deg) <= {"PC-05", "PC-06"}:
-            md += blok(f"6.{i}.1 TX anten konfigürasyonu ({k})", anten_konfig(wb, k),
-                       "Yalnız TX anten bileşeni ve konfigürasyon parçaları tabandan farklı; geri kalan PA §3'teki gibi.")
-        else:
-            md += blok(f"6.{i}.1 Fiziksel mimari ({k})", pa_mimari(wb),
-                       "Mimari tabandan farklı; bütün fiziksel bileşenler yeniden çizildi.")
-            md += blok(f"6.{i}.2 LA → PA tahsisi ({k})", la_pa(wb))
-            md += blok(f"6.{i}.3 TX anten konfigürasyonu ({k})", anten_konfig(wb, k))
-        md += [f"#### 6.{i}.x Model fark tablosu ({k} − {k0})", "", "| Sayfa | Eleman | Alan | Taban | Varyant |",
-               "|---|---|---|---|---|"]
-        for sh, eid, alan, a, b in fk:
-            md.append(f"| {sh} | {eid} | {tab(alan)} | {tab(a, 110)} | {tab(b, 110)} |")
-        md.append("")
-    # GitHub tek sayfada sınırlı sayıda/boyutta Mermaid çiziyor: ortak model ve varyant farkları iki dosyada
-    i = md.index("## 6. Varyant farkları")
-    ortak = md[:i] + ["---", "", f"Varyant farkları: [{P['cikti_var']}]({P['cikti_var']})", ""]
-    var = [f"# Arcadia modeli — {P['ad']}: varyant farkları", "",
-           f"Ortak model (OA, LA, PA, MPM, konfigürasyon ağacı) ve ortaklık matrisi: [{P['cikti']}]({P['cikti']}). Bu dosya "
-           f"yalnız tabana (`{f0}`) göre değişenleri gösterir; `tools/model_cizim.py {plat}` ile üretilir.", ""] + md[i:]
-    for ad, icerik in ((P["cikti"], ortak), (P["cikti_var"], var)):
+    # varyantlar: her grup ayrı dosya (GitHub tek sayfada sınırlı sayıda/boyutta Mermaid çiziyor)
+    linkler = ", ".join(f"[{ad}]({ad})" for ad, _, _ in P["gruplar"])
+    ortak = md + ["---", "", f"Varyant farkları: {linkler}", ""]
+    dosyalar = [(P["cikti"], ortak)]
+    vd = {k: (f, wb) for k, f, wb in vw}
+    for ad, baslik, kodlar in P["gruplar"]:
+        g = [f"# Arcadia modeli — {P['ad']}: {baslik}", "",
+             f"Ortak model (OA, LA, PA, MPM, konfigürasyon ağacı) ve ortaklık matrisi: [{P['cikti']}]({P['cikti']}). Bu dosya "
+             f"yalnız tabana (`{f0}`) göre değişenleri gösterir; `tools/model_cizim.py {plat}` ile üretilir.", "",
+             "## 6. Varyant farkları", "", "### 6.1 Değerler (yapı aynı, değerler varyanta göre)", "",
+             "| Gereksinim | " + " | ".join([k0] + kodlar) + " |", "|---|" + "---|" * (len(kodlar) + 1)]
+        for e, rid in ESIK:
+            g.append(f"| {e} ({rid}) | " + " | ".join(tab(gereksinim(w, rid)) for w in [wb0] + [vd[k][1] for k in kodlar]) + " |")
+        g.append("")
+        for i, k in enumerate(kodlar, 2):
+            f, wb = vd[k]
+            fk = farklar[k]
+            g += [f"### 6.{i} {k} — `{f}`", "", f"*{tab(wb['Varyant']['A1'].value)}*", ""]
+            pa_deg = sorted({x[1] for x in fk if x[0] == "PA_Bilesenler"})
+            j = 1
+            if set(pa_deg) <= {"PC-05", "PC-06"}:
+                g += blok(f"6.{i}.{j} TX anten konfigürasyonu ({k})", anten_konfig(wb, k),
+                          "Yalnız TX anten bileşeni ve konfigürasyon parçaları tabandan farklı; geri kalan PA ortak modeldeki gibi.")
+            else:
+                g += blok(f"6.{i}.{j} Fiziksel mimari ({k})", pa_mimari(wb),
+                          "Mimari tabandan farklı; bütün fiziksel bileşenler yeniden çizildi.")
+                j += 1
+                if any(x[0] == "LA_Bilesenler" for x in fk):
+                    g += blok(f"6.{i}.{j} LA → PA tahsisi ({k})", la_pa(wb))
+                    j += 1
+                g += blok(f"6.{i}.{j} TX anten konfigürasyonu ({k})", anten_konfig(wb, k))
+            j += 1
+            if any(x[0] == "MPM_PA_Bilesenler" or (x[0] == "ALT_Bilesenler" and not x[1].startswith("SC-ANT")) for x in fk):
+                g += blok(f"6.{i}.{j} MPM fiziksel bileşen arayüzleri ({k})", mpm_pa_arayuz(wb),
+                          "MPM fiziksel yapısı tabandan farklı (yükselteç sınıfı / güç girişi).")
+                j += 1
+                g += blok(f"6.{i}.{j} MPM konfigürasyon ağacı ({k})", konfig_agaci(wb, lambda u: u.startswith("MPC")))
+            g += [f"#### 6.{i}.x Model fark tablosu ({k} − {k0})", "", "| Sayfa | Eleman | Alan | Taban | Varyant |",
+                  "|---|---|---|---|---|"]
+            for sh, eid, alan, x0, x1 in fk:
+                g.append(f"| {sh} | {eid} | {tab(alan)} | {tab(x0, 110)} | {tab(x1, 110)} |")
+            g.append("")
+        dosyalar.append((ad, g))
+    for ad, icerik in dosyalar:
         out = kl / ad
         out.write_text("\n".join(icerik), encoding="utf-8")
         n = sum(1 for x in icerik if x == "```mermaid")
@@ -530,5 +550,5 @@ def uret(plat):
 
 
 if __name__ == "__main__":
-    for p in (sys.argv[1:] or ["IHA"]):
+    for p in (sys.argv[1:] or ["IHA", "Ucak"]):
         uret(p)

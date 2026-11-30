@@ -33,6 +33,10 @@ MPM 135 W / DC 560 W, sistem ≈ 870 W ve ≈ 34,9 kg (limit 30 kg, ≈ 4,9 kg a
 
 ## Ucak/ — jet
 
+**Arcadia model diyagramları:** [`Ucak/Model_Ucak.md`](Ucak/Model_Ucak.md) (ortak, J0'dan),
+[`Ucak/Model_Ucak_Varyantlar.md`](Ucak/Model_Ucak_Varyantlar.md) (J1–J4 farkları) ve
+[`Ucak/Model_Ucak_Podlar.md`](Ucak/Model_Ucak_Podlar.md) (JP1, JP4 farkları); her birinin PDF'i yanında.
+
 | Dosya | Anten ve polarizasyon | MPM çıkışı | Ek parça |
 |---|---|---|---|
 | `Ucak/J0_Taban_Jet.xlsx` | Taban anten konfigürasyonu | 150 W | — |
@@ -71,7 +75,7 @@ Lineer alanın üst noktası ve sabit güç seviyesi P1dB − 3 dB (kullanıcı 
 ```
 py tools/varyantlar.py            # V1, V2, V3, P (IHA/) ve J0–J4, JP1, JP4 (Ucak/); seçmek için: py tools/varyantlar.py V2 JP4
 py tools/anten_trade.py           # Anten_Trade.xlsx
-py tools/model_cizim.py IHA       # IHA/Model_IHA.md + Model_IHA_Varyantlar.md (Arcadia diyagramları)
+py tools/model_cizim.py           # IHA/Model_IHA*.md ve Ucak/Model_Ucak*.md (Arcadia diyagramları)
 py tools/pdf_uret.py              # tüm PDF'ler: model dokümanları + her tasarımın gereksinim dokümanı
 py tools/export_csv.py Tasarimlar/IHA/V1_QuadRidge_EgikTekPort.xlsx Tasarimlar/IHA/csv_V1   # diff için CSV
 ```
