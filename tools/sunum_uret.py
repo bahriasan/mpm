@@ -196,10 +196,11 @@ def uret(D):
           ad="Açıklama")
     altlik(sl, 2)
     rcs_sayfasi(pr, bos, D)
+    anten_sayfasi(pr, bos, D)
     # ---- datasheet'ler
     gw = W - 2 * M - 2 * 0.3
     w1, w2 = gw * 0.37, gw * 0.315
-    for n, x in enumerate(D, 4):
+    for n, x in enumerate(D, 5):
         sl = pr.slides.add_slide(bos)
         renk = PLAT[x["platform"]]
         C["_p"] = renk
@@ -316,6 +317,80 @@ def rcs_sayfasi(pr, bos, D):
         ("• Eskort hücresi her iki platformda aynı burn-through oranını verir (≈ 1,4×).", {"yeni_satir": True})],
           boyut=13, ad="Sonuçlar")
     altlik(sl, 3)
+
+
+def anten_sayfasi(pr, bos, D):
+    """Örnek anten (AS-48461-07) kazancı ve polarizasyon seçeneklerine göre MPM / TWT gereksinimi (her iki platform)."""
+    from anten_model import gain_bw  # noqa: E402
+    sl = pr.slides.add_slide(bos)
+    baslik(sl, "Örnek anten ve polarizasyon seçeneklerine göre TWT gereksinimi")
+    metin(sl, M, 1.1, W - 2 * M, 0.75, [
+        ("Yöntem: ", {"kalin": True, "renk": "dk2"}),
+        ("TWT gereksinimleri piyasada bulunan örnek bir antene, L3Harris AS-48461-07 çift polarizasyonlu quad-ridge horna göre "
+         "hesaplandı. Aynı anten üç farklı polarizasyon bağlantısıyla (tek port eğik, hibritle dairesel, anahtarla H/V) "
+         "kullanıldı; her seçeneğin polarizasyon ve ek parça kaybı ERP zincirine eklendi. Boyutlandırmada bant içi en düşük "
+         "kazanç (6 GHz) esas alındı.", {})], boyut=12, ad="Yöntem")
+    # sol: anten kartı + kazanç tablosu
+    lw = 3.55
+    kutu(sl, M, 1.95, lw, 4.95, "lt2", ad="Anten kartı")
+    metin(sl, M + 0.15, 2.0, lw - 0.3, 0.9, [
+        ("L3Harris AS-48461-07", {"kalin": True, "renk": "dk2", "boyut": 14}),
+        ("Çift polarizasyonlu quad-ridge horn, 2–18 GHz, iki port; 200 W CW / port; 2,0 kg", {"yeni_satir": True})],
+          boyut=10.5, ad="Anten tanımı")
+    satir = [["Frekans", "Kazanç", "HPBW (Az = El)"]]
+    for f in (6, 8, 10, 12, 14, 16, 18):
+        g, hb, _ = gain_bw("V1", f)
+        satir.append([f"{f} GHz", f"{tr(g)} dBi", f"{hb:.0f}°"])
+    cw = [(lw - 0.3) * k for k in (0.3, 0.33, 0.37)]
+    t = tablo(sl, satir, M + 0.15, 2.95, cw, 0.29, "Kazanç tablosu")
+    for i, r in enumerate(satir):
+        for j, v in enumerate(r):
+            if i == 0:
+                hucre(t.cell(i, j), v, kalin=True, renk="lt1", dolgu="dk2", boyut=10)
+            else:
+                hucre(t.cell(i, j), v, kalin=(j == 1), dolgu=("lt1" if i % 2 else "lt2"), boyut=10,
+                      renk=("kirmizi" if (j == 1 and i == 1) else "dk1"))
+    metin(sl, M + 0.15, 5.35, lw - 0.3, 1.5,
+          "Kazanç ve hüzme katalog uç değerlerinden (2 GHz: 5 dBi / 60°, 18 GHz: 18 dBi / 10°) log-frekans interpolasyonu; "
+          "TBR, ölçümle doğrulanmalı. Kırmızı: boyutlandırmada kullanılan en düşük kazanç. Teorik taban anten: 9 dBi, "
+          "90° × 45°, polarizasyon kaybı yok.", boyut=9.5, renk="gri", ad="Kazanç notu")
+    # sağ: polarizasyon seçenekleri tablosu
+    X = {x["kod"]: x for x in D}
+    sec = [("V0", "J0", "Taban: teorik anten (9 dBi)", "Yok sayıldı (teorik)"),
+           ("V1", "J1", "Tek port, ±45° eğik montaj (diğer port yükte)",
+            "3 dB (H veya V radara karşı); jette ±45° yatışta sıfıra düşebilir"),
+           ("V2", "J2", "İki port + 90° hibrit → dairesel", "3 dB (doğrusal radara karşı), yatıştan bağımsız"),
+           ("V3", "J3", "İki port + SPDT anahtar → H / V seçilebilir",
+            "İHA 1,25 dB (±30° yatış) · jet 3 dB (±60° yatış)"),
+           ("P", "JP1", "Pod: ön/arka 1'er anten, tek port ±45° eğik", "3 dB (V1 gibi)")]
+    hd = ["Anten bağlantısı (seçenek)", "Polarizasyon kaybı", "RF yolu + ek parça", "İHA, ERP ≥ 28 dBW: MPM / TWT doyumu",
+          "Jet, ERP ≥ 31 dBW: MPM / TWT doyumu"]
+    rows = [hd]
+    for a, b, ad, pol in sec:
+        ea = X[a]["erp"]
+        ek = f" + {tr(ea['ek'])} dB" if ea["ek"] else ""
+        parca = {"V2": " (hibrit)", "V3": " (SPDT)"}.get(a, "")
+        rows.append([f"{a} / {b} — {ad}", pol, f"{tr(ea['yol'])} dB{ek}{parca}",
+                     f"{bin_(X[a]['P'])} W / ≈ {bin_(X[a]['pt'])} W", f"{bin_(X[b]['P'])} W / ≈ {bin_(X[b]['pt'])} W"])
+    rx, rw = M + lw + 0.3, W - 2 * M - lw - 0.3
+    cw = [rw * k for k in (0.29, 0.25, 0.14, 0.16, 0.16)]
+    t = tablo(sl, rows, rx, 1.95, cw, 0.55, "Polarizasyon seçenekleri")
+    for i, r in enumerate(rows):
+        for j, v in enumerate(r):
+            if i == 0:
+                hucre(t.cell(i, j), v, kalin=True, renk="lt1", dolgu="dk2", boyut=10)
+            else:
+                hucre(t.cell(i, j), v, kalin=(j >= 3), dolgu=("lt2" if i % 2 else "lt1"), boyut=10)
+    metin(sl, rx, 5.4, rw, 1.5, [
+        ("Hesap: ", {"kalin": True, "renk": "dk2"}),
+        ("MPM çıkışı = 10^((ERP + RF yolu + 1 dB marj + polarizasyon + ek kayıp − G_min) / 10), 5 W'a yuvarlanır; "
+         "TWT doyumu = MPM × 10^0,05 (MPM içi 0,5 dB çıkış kaybı). ", {}),
+        ("Tüp: ", {"kalin": True, "renk": "dk2"}),
+        ("İHA'da 120–185 W tek mini-TWT; jette 270–365 W tek konvansiyonel TWT. ", {}),
+        ("Polarizasyon kaybı: ", {"kalin": True, "renk": "dk2"}),
+        ("tehdit radarının polarizasyonu bilinmediği için en kötü uyumsuzluk alındı; H/V seçilebilen V3 en düşük kaybı "
+         "verir, ancak yüksek güçlü anahtar gerektirir.", {})], boyut=10.5, ad="Hesap notu")
+    altlik(sl, 4)
 
 
 PS = r"""
