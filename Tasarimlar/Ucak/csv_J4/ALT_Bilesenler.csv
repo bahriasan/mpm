@@ -55,4 +55,7 @@ SC-SW-02,MPC-08,BIT yöneticisi,PBIT/CBIT/IBIT,"Süre, kapsama"
 SC-SW-03,MPC-08,Koruma yöneticisi,"Yeniden deneme, foldback, kilitleme",Eşikler
 SC-SW-04,MPC-08,Telemetri ve haberleşme,RWR-GY protokolü,"Gecikme, hız"
 SC-SW-05,MPC-08,Arıza kaydı,Olay günlüğü,Güç kaybına dayanıklı yazma
+SC-ANT-01,PC-05/06,CAES/Frontgrade 127RH1 EW hornu (±45° eğik montaj),"Geniş hüzmeli ışıma, doğrusal polarizasyon",5–8 dBi; E 30° / H 60°; güç TBR
+SC-ANT-02,PC-05/06,WRD650 dalga kılavuzu – koaks adaptörü,MPM koaks hattından anten dalga kılavuzuna geçiş,"≥ 950 W CW; 0,2 dB"
+SC-ANT-03,PC-05/06,Döner montaj flanşı (45° adımlı),Eğik montaj açısı,±45°
 SC-LV-07,MPC-04,3 faz aktif PFC doğrultucu,"115/200 VAC → ≈ 650 V DC bara, güç faktörü düzeltme","Verim ≥ %96, PF ≥ 0,95, akım harmonikleri, faz dengesizliği"

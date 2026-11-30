@@ -55,3 +55,6 @@ SC-SW-02,MPC-08,BIT yöneticisi,PBIT/CBIT/IBIT,"Süre, kapsama"
 SC-SW-03,MPC-08,Koruma yöneticisi,"Yeniden deneme, foldback, kilitleme",Eşikler
 SC-SW-04,MPC-08,Telemetri ve haberleşme,RWR-GY protokolü,"Gecikme, hız"
 SC-SW-05,MPC-08,Arıza kaydı,Olay günlüğü,Güç kaybına dayanıklı yazma
+SC-ANT-01,PC-05/06,"AS-48461-07 quad-ridge horn, port A (±45° eğik montaj)","Işıma, eğik doğrusal polarizasyon","≥ 11,5 dBi; 200 W CW/port"
+SC-ANT-02,PC-05/06,50 Ω sonlandırma yükü (port B),Kullanılmayan portun sonlandırılması,≥ 5 W CW
+SC-ANT-03,PC-05/06,Döner montaj flanşı (45° adımlı),Eğik montaj açısı,±45°

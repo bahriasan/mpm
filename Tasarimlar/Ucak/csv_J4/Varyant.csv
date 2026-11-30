@@ -19,7 +19,7 @@ MPM kütle limiti,"13,1 kg"
 "Az kapsama (≥ 23 dBW, 4 sabit sektör)",%55–68,bant içi
 Sistem kütlesi / yayın DC,"≈ 35,2 kg / ≈ 3291 W",limit 30 kg / 1050 W
 Kaynak,Anten_Trade.xlsx (tools/anten_trade.py),aynı model: tools/anten_model.py
-Tabana göre değişiklik günlüğü (335 kayıt)
+Tabana göre değişiklik günlüğü (340 kayıt)
 Yer / ID,İşlem,Ayrıntı
 MPM-SA-002,değişti,en az 150 W CW → en az 745 W CW
 MPM-SA-002,deger yeniden yazıldı,≥745 W
@@ -98,6 +98,8 @@ ALT-TWT-014,değişti,"≤ 0,07 °C/W → ≤ 0,015 °C/W"
 ALT-CHS-001,değişti,"≤ 0,07 °C/W → ≤ 0,015 °C/W"
 MPM_Aktorler,toplu metin,≤620 W TX → ≤3040 W TX (1 hücre)
 MPM_Aktorler!ACT-02,model E,≥150 W CW (TBR); yansıyan güç MPM'e döner → ≥745 W CW (TBR); yansıyan güç MPM'e döner
+MPM_LA_Arayuzler!MLI-04,model D,RF ≥ 160 W → RF ≥ 836 W
+MPM_LA_Arayuzler!MLI-05,model D,RF ≥ 150 W (flanş); yansıyan güç geri döner → RF ≥ 745 W (flanş); yansıyan güç geri döner
 MPM_Aktorler!ACT-04,model E,~300 W ısı atımı TX'te (bkz. Guc_Butcesi) → ≈ 2291 W ısı atımı TX'te (bkz. Guc_Butcesi)
 MPM_LA_Arayuzler,toplu metin,≈ 466 W (yayın) → ≈ 2291 W (yayın) (1 hücre)
 MPM_PA_Butceler!B5,hücre,1.2 → 4.6
@@ -134,6 +136,9 @@ PA_Butceler!A20,hücre,Kadran sınırında (geçiş noktası) ERP → Yan sektö
 PA_Butceler!B20,hücre,"=B5+B18-12*((180/B15)/B16)^2-B7-B8 → =B5+B6-MIN(12*(60/B16)^2,30)-B7-B8-B13"
 PA_Bilesenler!PC-05,model B,"TX Anten — Ön, 2 adet: FR (+45°), FL (−45°) → TX Anten — Ön, 2 adet: FR (30°), FL (330°); CAES/Frontgrade 127RH1 EW hornu, WRD650–koaks adaptörlü (≥ 950 W), ±45"
 PA_Bilesenler!PC-06,model B,"TX Anten — Arka, 2 adet: AR (+135°), AL (−135°) → TX Anten — Arka, 2 adet: AR (150°), AL (210°); CAES/Frontgrade 127RH1 EW hornu, WRD650–koaks adaptörlü (≥ 950 "
+ALT_Bilesenler!SC-ANT-01,model satırı eklendi,PC-05/06
+ALT_Bilesenler!SC-ANT-02,model satırı eklendi,PC-05/06
+ALT_Bilesenler!SC-ANT-03,model satırı eklendi,PC-05/06
 LA_Fonksiyonlar,toplu metin,birine yönlendirilmesi ve ışınması → birine yönlendirilmesi ve ±45° eğik doğrusal polarizasyon ile ışınması (1 hücre)
 EHS-SA-002,not,"Varyant J4: Ana hüzmede ERP 28,02 dBW (bant içi en düşük kazanç 5,0 dBi, 745 W, polarizasyon + ek kayıp 3,20 dB dahil)."
 EHS-SA-003,not,AÇIK KARAR K-J4-01 (Varyant J4): Gerçek antenin hüzmesi dar (Az HPBW 38–38°): 4 sabit sektörle azimutun yalnız ≈ %55–68'i 23 dBW alıyor; El ±30° sağlanmıyor.

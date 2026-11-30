@@ -130,11 +130,32 @@ for _k, _ad, _pol in (
         ("V3", "AS-48461-07 quad-ridge horn, iki port + SPDT polarizasyon anahtarı", "H/V seçilebilir doğrusal polarizasyon")):
     ANT[_k].update(pa_ad=_ad, pol_kisa=_pol)
 
+# TX anten konfigürasyon parçaları (ALT_Bilesenler'e PC-05/06 alt bileşeni olarak eklenir): (ad, işlev, kritik parametre)
+_AS = "AS-48461-07 quad-ridge horn"
+ANT["V1"]["cfg"] = [(f"{_AS}, port A (±45° eğik montaj)", "Işıma, eğik doğrusal polarizasyon", "≥ 11,5 dBi; 200 W CW/port"),
+                    ("50 Ω sonlandırma yükü (port B)", "Kullanılmayan portun sonlandırılması", "≥ 5 W CW"),
+                    ("Döner montaj flanşı (45° adımlı)", "Eğik montaj açısı", "±45°")]
+ANT["V2"]["cfg"] = [(f"{_AS}, H ve V portları", "Işıma (iki ortogonal port)", "200 W CW/port; port izleme ±1,5 dB / ±17°"),
+                    ("Yüksek güçlü 90° hibrit (özel geliştirme)", "İki portu 90° fazla besleyerek dairesel polarizasyon",
+                     "≥ 250 W CW; ≤ 0,6 dB; ±0,5 dB / ±5°"),
+                    ("50 Ω yük (hibritin izole portu)", "Ters el yansımasının sönümlenmesi", "Yansıyan güç (TBR)")]
+ANT["V3"]["cfg"] = [(f"{_AS}, H ve V portları", "Işıma (seçilen port)", "200 W CW/port; portlar arası ≥ 25 dB"),
+                    ("Yüksek güçlü SPDT polarizasyon anahtarı", "H veya V portunu seçme", "≥ 160 W CW; ≤ 0,5 dB; ≤ 20 ms"),
+                    ("50 Ω yük (seçilmeyen port)", "Seçilmeyen portun sonlandırılması", "≥ 5 W CW"),
+                    ("Anahtar sürücüsü ve komut hattı", "RWR-GY polarizasyon komutunun uygulanması", "≤ 20 ms")]
+
+
+def cfg_ekle(v, A):
+    """TX anten konfigürasyon parçalarını ALT_Bilesenler'e ekler (PC-05/06 alt bileşenleri)."""
+    for i, (ad, islev, kritik) in enumerate(A.get("cfg", []), 1):
+        v.model_ekle("ALT_Bilesenler", [f"SC-ANT-{i:02d}", "PC-05/06", ad, islev, kritik])
+
 
 def model_anten(v, A, P, heat):
     """Gerçek antenli varyantlarda PA/LA model sayfaları (4 sabit anten, 30/150/210/330°)."""
     v.model("PA_Bilesenler", "PC-05", B=f"TX Anten — Ön, 2 adet: FR (30°), FL (330°); {A['pa_ad']}")
     v.model("PA_Bilesenler", "PC-06", B=f"TX Anten — Arka, 2 adet: AR (150°), AL (210°); {A['pa_ad']}")
+    cfg_ekle(v, A)
     v.model_rep("LA_Fonksiyonlar", "birine yönlendirilmesi ve ışınması", f"birine yönlendirilmesi ve {A['pol_kisa']} ile ışınması")
     if "anahtar" in A["pa_ad"]:  # V3/J3: RWR-GY polarizasyon seçer
         for pc in ("PC-05", "PC-06"):
@@ -173,6 +194,10 @@ ANT["P"] = dict(
             "radom/yerleşim K-P-05.",
     kisa="AS-48461-07", akg=2.0, ekkg=0.05, path=170, anma=210, mkg=4.3, hacim=2.9,
     pa_ad="AS-48461-07 quad-ridge horn, tek port (diğer port 50 Ω yükte), ±45° eğik", pol_kisa="±45° eğik doğrusal polarizasyon",
+    cfg=[("AS-48461-07 quad-ridge horn, port A (±45° eğik montaj)", "Işıma, eğik doğrusal polarizasyon", "≥ 11,5 dBi; 200 W CW/port"),
+         ("50 Ω sonlandırma yükü (port B)", "Kullanılmayan portun sonlandırılması", "≥ 5 W CW"),
+         ("Döner montaj flanşı (45° adımlı, −5° depresyon)", "Eğik montaj ve depresyon açısı", "±45°; −5° (TBR)"),
+         ("Radom (burun / kuyruk)", "Çevre koruması, aerodinamik", "≤ 0,5 dB @ 18 GHz (TBR)")],
     mpc=dict(twt=(1.10, 0.51), lv=(0.43, 0.30), epc=(0.87, 0.60), chs=(0.93, 0.77)),
     la_pol=ANT["V1"]["la_pol"], pa_pol=ANT["V1"]["pa_pol"], pa_ek=[],
     pa036=(f"Ön ve arka TX antenleri pod burun ve kuyruk radomlarına, boresight azimutta 0° ve 180°, elevasyonda −5° (TBR; "
@@ -499,6 +524,8 @@ def twt_olcekle(v, kod, A, P):
         v.rep(rid, f"≤ {B['rth']} °C/W", f"≤ {d['rth']} °C/W")
     v.sayfa_rep("MPM_Aktorler", f"≤{B['dclim']} W TX", f"≤{dclim} W TX")
     v.model("MPM_Aktorler", "ACT-02", E=f"≥{P} W CW (TBR); yansıyan güç MPM'e döner")
+    v.model("MPM_LA_Arayuzler", "MLI-04", D=f"RF ≥ {ptr} W")
+    v.model("MPM_LA_Arayuzler", "MLI-05", D=f"RF ≥ {P} W (flanş); yansıyan güç geri döner")
     v.model("MPM_Aktorler", "ACT-04", E=f"≈ {heat} W ısı atımı TX'te (bkz. Guc_Butcesi)")
     v.sayfa_rep("MPM_LA_Arayuzler", f"≈ {B['heat']} W (yayın)", f"≈ {heat} W (yayın)")
     pb = "MPM_PA_Butceler"
@@ -703,6 +730,7 @@ def pod_donusumu(v, kod, A, m, P, o):
     v.model(pa, "PC-04", B="RF Anahtar (SPDT) ve kısa kablolama", D=lrm, E="MPM, iki TX anten (ön/arka), RWR-GY (anahtar komutu)")
     v.model(pa, "PC-05", B=f"TX Anten — Ön, 1 adet (burun radomu, 0°, −5° depresyon TBR); {A['pa_ad']}", D=lrm)
     v.model(pa, "PC-06", B=f"TX Anten — Arka, 1 adet (kuyruk radomu, 180°, −5° depresyon TBR); {A['pa_ad']}", D=lrm)
+    cfg_ekle(v, A)
     v.model(pa, "PC-07", B=f"Pod güç modülü ({besl} → 28 VDC, %{round(conv * 100)}; SSPC kanallı, izlemeli)", D=lrm,
             E=f"Pylon {besl} (MIL-STD-1760 sınıfı umbilikal, TBR), tüm PC'ler (28 VDC)"
               + (", PC-03 MPM (115 VAC 3 faz kontaktör/SSPC)" if mpm_ac_ else "")
@@ -761,6 +789,7 @@ ANT["J1"]["kk"] = [k for k in ANT["J1"]["kk"] if k[0] != "K-J1-04"] + [
      "(a) Kabul: angajmanda yatış sınırla. (b) J3 (H/V anahtar). (c) J2 (dairesel, yatıştan bağımsız).",
      "Yeni EHS-SA/LA/PA polarizasyon zinciri, EHS-SA-002")]
 A3 = ANT["J3"]
+A3["cfg"] = [c if "SPDT" not in c[0] else (c[0], c[1], "≥ 230 W CW; ≤ 0,5 dB; ≤ 20 ms") for c in A3["cfg"]]
 A3.update(path=230, anma=290, mkg=5.0, hacim=3.3,
           mpc=dict(twt=(1.36, 0.63), lv=(0.49, 0.32), epc=(1.07, 0.73), chs=(1.12, 0.88)))
 A3["la_pol"] = ("Seçilebilir doğrusal polarizasyon (H/V) ve ERP zinciri",
@@ -792,6 +821,10 @@ ANT["J4"] = dict(
     baslik="Jet (gövde içi): CAES/Frontgrade 127RH1 geniş hüzmeli doğrusal EW hornu, ±45° eğik, 4 anten 30/150/210/330°",
     kisa="127RH1", akg=0.43, ekkg=0.4, path=950, anma=1200, mkg=13.1, hacim=9.0, k_bant="K-J4-05",
     pa_ad="CAES/Frontgrade 127RH1 EW hornu, WRD650–koaks adaptörlü (≥ 950 W), ±45° eğik",
+    cfg=[("CAES/Frontgrade 127RH1 EW hornu (±45° eğik montaj)", "Geniş hüzmeli ışıma, doğrusal polarizasyon",
+          "5–8 dBi; E 30° / H 60°; güç TBR"),
+         ("WRD650 dalga kılavuzu – koaks adaptörü", "MPM koaks hattından anten dalga kılavuzuna geçiş", "≥ 950 W CW; 0,2 dB"),
+         ("Döner montaj flanşı (45° adımlı)", "Eğik montaj açısı", "±45°")],
     pol_kisa="±45° eğik doğrusal polarizasyon",
     mpc=dict(twt=(4.6, 2.6), lv=(1.5, 0.9), epc=(3.4, 2.6), chs=(2.8, 2.2)),
     la_pol=("Doğrusal polarizasyon (±45° eğik montaj) ve ERP zinciri",
@@ -1190,6 +1223,11 @@ ANT["JP4"].update(
     pa_pol=(_j4["pa_pol"][0], _j4["pa_pol"][1].replace("≥ 950 W", "≥ 800 W"), _j4["pa_pol"][2].replace("≥ 950 W", "≥ 800 W")),
     pa_ad="CAES/Frontgrade 127RH1 EW hornu, WRD650–koaks adaptörlü (≥ 800 W), ±45° eğik", pol_kisa=_j4["pol_kisa"],
     k_twt="K-JP4-07", k_bant="K-JP4-08",
+    cfg=[("CAES/Frontgrade 127RH1 EW hornu (±45° eğik montaj)", "Geniş hüzmeli ışıma, doğrusal polarizasyon",
+          "5–8 dBi; E 30° / H 60°; güç TBR"),
+         ("WRD650 dalga kılavuzu – koaks adaptörü", "MPM koaks hattından anten dalga kılavuzuna geçiş", "≥ 800 W CW; 0,2 dB"),
+         ("Döner montaj flanşı (45° adımlı, −5° depresyon)", "Eğik montaj ve depresyon açısı", "±45°; −5° (TBR)"),
+         ("Radom (burun / kuyruk)", "Çevre koruması, aerodinamik", "≤ 0,5 dB @ 18 GHz (TBR)")],
     pa036=("Ön ve arka TX antenleri pod burun ve kuyruk radomlarına, boresight azimutta 0° ve 180°, elevasyonda −5° (TBR) "
            "olacak şekilde yerleşmeli; doğrusal polarizasyonlu geniş hüzmeli EW hornu (CAES/Frontgrade 127RH1 sınıfı) ±45° eğik "
            "kullanılmalı: 7–18 GHz'te kazanç ≥ 5 dBi (7 GHz) … 8 dBi (18 GHz), 3 dB hüzme E 30° / H 60°; VSWR ≤ 2,5:1; ≥ 800 W "

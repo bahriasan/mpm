@@ -7,12 +7,13 @@ Bağlam: öz-koruma EH sistemi (self-protection ve eskort rolleri), yalnız TX y
 
 - `Tasarimlar/` — bütün tasarımlar platforma göre iki klasörde; ayrıntı `Tasarimlar/README.md`.
   - `IHA/` — MALE İHA: **V0 taban** (`V0_Taban_IHA.xlsx`, ana çalışma kitabı: OA → EHS-SA/LA/PA → MPM-SA/LA/PA → ALT,
-    bütçeler, trade ve açık kararlar), V1–V3 anten varyantları, pod (P).
+    bütçeler, trade ve açık kararlar), V1–V3 anten varyantları, pod (P); Arcadia diyagramları `Model_IHA.md`.
   - `Ucak/` — jet: J0 (tabanın jet uyarlaması), J1–J4 (gövde içi) ve JP1/JP4 (jete takılan pod).
   - `Anten_Trade.xlsx` — iki platformun karşılaştırması.
   - Her tasarımın yanında `csv_<kod>/` klasörü: metin tabanlı sayfaların CSV kopyası; GitHub'da okumak ve `git diff`
     ile hangi gereksinimin değiştiğini görmek için. Elle düzenlenmez, betikle üretilir.
-- `tools/` — varyant üretimi (`varyantlar.py`, `varyant_ortak.py`, `anten_model.py`), karşılaştırma (`anten_trade.py`) ve
+- `tools/` — varyant üretimi (`varyantlar.py`, `varyant_ortak.py`, `anten_model.py`), karşılaştırma (`anten_trade.py`), model
+  diyagramları (`model_cizim.py`) ve
   CSV dışa aktarımı (`export_csv.py`).
 
 ## Çalışma düzeni

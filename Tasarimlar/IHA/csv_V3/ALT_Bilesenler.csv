@@ -55,3 +55,7 @@ SC-SW-02,MPC-08,BIT yöneticisi,PBIT/CBIT/IBIT,"Süre, kapsama"
 SC-SW-03,MPC-08,Koruma yöneticisi,"Yeniden deneme, foldback, kilitleme",Eşikler
 SC-SW-04,MPC-08,Telemetri ve haberleşme,RWR-GY protokolü,"Gecikme, hız"
 SC-SW-05,MPC-08,Arıza kaydı,Olay günlüğü,Güç kaybına dayanıklı yazma
+SC-ANT-01,PC-05/06,"AS-48461-07 quad-ridge horn, H ve V portları",Işıma (seçilen port),200 W CW/port; portlar arası ≥ 25 dB
+SC-ANT-02,PC-05/06,Yüksek güçlü SPDT polarizasyon anahtarı,H veya V portunu seçme,"≥ 160 W CW; ≤ 0,5 dB; ≤ 20 ms"
+SC-ANT-03,PC-05/06,50 Ω yük (seçilmeyen port),Seçilmeyen portun sonlandırılması,≥ 5 W CW
+SC-ANT-04,PC-05/06,Anahtar sürücüsü ve komut hattı,RWR-GY polarizasyon komutunun uygulanması,≤ 20 ms

@@ -19,7 +19,7 @@ MPM kütle limiti,"11,6 kg"
 Kapsama (≥ 23 dBW),ön/arka koni ±24° (7 GHz'te ≈ ±25°),yan sektörler kapsanmaz (kullanıcı kararı)
 Sistem kütlesi / yayın DC,"≈ 39,2 kg / ≈ 2854 W",limit 30 kg / 1050 W
 Kaynak,Anten_Trade.xlsx (tools/anten_trade.py),aynı model: tools/anten_model.py
-Tabana göre değişiklik günlüğü (439 kayıt)
+Tabana göre değişiklik günlüğü (445 kayıt)
 Yer / ID,İşlem,Ayrıntı
 MPM-SA-002,değişti,en az 150 W CW → en az 635 W CW
 MPM-SA-002,deger yeniden yazıldı,≥635 W
@@ -98,6 +98,8 @@ ALT-TWT-014,değişti,"≤ 0,07 °C/W → ≤ 0,015 °C/W"
 ALT-CHS-001,değişti,"≤ 0,07 °C/W → ≤ 0,015 °C/W"
 MPM_Aktorler,toplu metin,≤620 W TX → ≤2595 W TX (1 hücre)
 MPM_Aktorler!ACT-02,model E,≥150 W CW (TBR); yansıyan güç MPM'e döner → ≥635 W CW (TBR); yansıyan güç MPM'e döner
+MPM_LA_Arayuzler!MLI-04,model D,RF ≥ 160 W → RF ≥ 712 W
+MPM_LA_Arayuzler!MLI-05,model D,RF ≥ 150 W (flanş); yansıyan güç geri döner → RF ≥ 635 W (flanş); yansıyan güç geri döner
 MPM_Aktorler!ACT-04,model E,~300 W ısı atımı TX'te (bkz. Guc_Butcesi) → ≈ 1958 W ısı atımı TX'te (bkz. Guc_Butcesi)
 MPM_LA_Arayuzler,toplu metin,≈ 466 W (yayın) → ≈ 1958 W (yayın) (1 hücre)
 MPM_PA_Butceler!B5,hücre,1.2 → 4.0
@@ -381,6 +383,10 @@ PA_Bilesenler!PC-05,model B,"TX Anten — Ön, 2 adet: FR (+45°), FL (−45°) 
 PA_Bilesenler!PC-05,model D,LRU → LRM (pod içinde)
 PA_Bilesenler!PC-06,model B,"TX Anten — Arka, 2 adet: AR (+135°), AL (−135°) → TX Anten — Arka, 1 adet (kuyruk radomu, 180°, −5° depresyon TBR); CAES/Frontgrade 127RH1 EW hornu, WRD650–koak"
 PA_Bilesenler!PC-06,model D,LRU → LRM (pod içinde)
+ALT_Bilesenler!SC-ANT-01,model satırı eklendi,PC-05/06
+ALT_Bilesenler!SC-ANT-02,model satırı eklendi,PC-05/06
+ALT_Bilesenler!SC-ANT-03,model satırı eklendi,PC-05/06
+ALT_Bilesenler!SC-ANT-04,model satırı eklendi,PC-05/06
 PA_Bilesenler!PC-07,model B,"Güç Dağıtım Birimi (PDU, SSPC kanallı, izlemeli) → Pod güç modülü (115/200 VAC 3 faz 400 Hz → 28 VDC, %92; SSPC kanallı, izlemeli)"
 PA_Bilesenler!PC-07,model D,LRU → LRM (pod içinde)
 PA_Bilesenler!PC-07,model E,"Platform 28 VDC barası, tüm PC'ler (güç), PC-01 RWR-GY (veri: kanal durumu/komut), platform 'EH güç kes' ayrığı → Pylon 115/200 VAC 3 faz 400 Hz (MIL-STD-1760 s"
