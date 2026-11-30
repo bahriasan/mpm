@@ -75,7 +75,7 @@ MPM gücü gerektirdiği için tasarım dışıdır; yalnız `Anten_Trade.xlsx`'
 
 ## Ortak
 
-Her tasarım xlsx'inin yanında aynı adlı PDF (gereksinim dokümanı) ve `csv_<kod>/` klasörü bulunur; ikisi de betikle
+Her tasarım xlsx'inin yanında `<tasarım>_Gereksinimleri.pdf` (gereksinim dokümanı; ör. `V0_Taban_IHA_Gereksinimleri.pdf`) ve `csv_<kod>/` klasörü bulunur; ikisi de betikle
 üretilir. Her varyant dosyasının ilk sayfası (`Varyant`) parametreleri ve tabana göre tüm değişikliklerin günlüğünü içerir.
 Arcadia model sayfaları da varyanta göre güncellenir (kullanıcı kararı 2026-11-30): V1–V3 ve J1–J3'te yalnız PA (TX anten
 bileşeni, polarizasyon parçası; V3/J3'te RWR-GY polarizasyon seçimi LA'da); pod'da PA (SPDT, pod güç modülü, pod yapısı,

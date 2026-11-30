@@ -15,7 +15,7 @@ tek TWT (İHA mini-TWT, jet konvansiyonel TWT); ayrıntı `Tasarimlar/README.md`
   - `Ucak/` — jet: J0 (tabanın jet uyarlaması), J1–J3 (gövde içi) ve JP1 (jete takılan pod); Arcadia diyagramları
     `Model_Ucak.md` (ortak), `Model_Ucak_Varyantlar.md`, `Model_Ucak_Podlar.md`.
   - `Anten_Trade.xlsx` — iki platformun karşılaştırması.
-  - Her tasarım xlsx'inin yanında aynı adlı **PDF**: indirildiğinde okunabilen gereksinim dokümanı (tasarım
+  - Her tasarım xlsx'inin yanında **`<tasarım>_Gereksinimleri.pdf`**: indirildiğinde okunabilen gereksinim dokümanı (tasarım
     parametreleri, seviye seviye gereksinimler, açık kararlar). Model dokümanlarının da PDF'i var (`Model_IHA.pdf`,
     `Model_IHA_Varyantlar.pdf`, `Model_Ucak*.pdf`; diyagramlar çizilmiş).
   - Her tasarımın yanında `csv_<kod>/` klasörü: metin tabanlı sayfaların CSV kopyası; GitHub'da okumak ve `git diff`

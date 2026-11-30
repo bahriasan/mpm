@@ -191,7 +191,7 @@ def gereksinim_pdf(xlsx):
     for r in kk:
         out.append("<tr>" + "".join(f"<td>{h(x)}</td>" for x in r) + "</tr>")
     out.append("</tbody></table>")
-    pdf = xlsx.with_suffix(".pdf")
+    pdf = xlsx.with_name(f"{xlsx.stem}_Gereksinimleri.pdf")  # kullanıcı kararı 2026-11-30: <tasarım>_Gereksinimleri.pdf
     yaz_pdf("\n".join(out), pdf, baslik, yatay=True, font="7.5pt")
     print(f"gereksinim: {pdf.relative_to(ROOT)} ({pdf.stat().st_size // 1024} kB)")
     return pdf
