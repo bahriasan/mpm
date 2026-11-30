@@ -8,7 +8,7 @@ Bağlam: MALE İHA öz-koruma EH sistemi (self-protection ve eskort rolleri), ya
 - `MPM_Gereksinim_Agaci.xlsx` — ana çalışma kitabı (OA → EHS-SA/LA/PA → MPM-SA/LA/PA → ALT, bütçeler, trade ve açık kararlar).
 - `csv/` — metin tabanlı sayfaların CSV kopyası; `git diff` ile hangi gereksinimin değiştiği görülür.
 - `tools/export_csv.py` — CSV'leri çalışma kitabından yeniden üretir.
-- `Tasarimlar/` — gerçek anten varyantları (V1–V3), pod varyantı (P), jet varyantları (J0–J3) ve karşılaştırma (`Anten_Trade.xlsx`); ayrıntı `Tasarimlar/README.md`.
+- `Tasarimlar/` — varyantlar platforma göre iki klasörde: `IHA/` (MALE İHA: V1–V3, pod P) ve `Ucak/` (jet: J0–J4); karşılaştırma `Anten_Trade.xlsx`; ayrıntı `Tasarimlar/README.md`.
   Varyantlar tabandan `py tools/varyantlar.py` ile üretilir, karşılaştırma `py tools/anten_trade.py` ile.
 
 ## Çalışma düzeni

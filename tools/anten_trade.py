@@ -512,7 +512,7 @@ JC = {"J0": "B", "J1": "C", "J2": "D", "J3": "E", "J4": "F"}
 cell(wsJ, "A1", "Jet varyantları (gövde içi dağıtık, kullanıcı kararı 2026-11-30): anten konfigürasyonu taban / V1 / V2 / V3 "
      "ile aynı; fark jet ortamı ve yatış zarfı", F_T)
 cell(wsJ, "A2", "Mavi = girdi, siyah = formül, yeşil = Ozet/Girdiler bağlantısı. Değerler TBR (K-J-01…04). "
-     "Varyant dosyaları: Tasarimlar/J0…J3_*.xlsx", F_NOTE)
+     "Varyant dosyaları: Tasarimlar/Ucak/J0…J4_*.xlsx", F_NOTE)
 for c, t in zip("ABCDEFGH", ["Parametre"] + [JET_HDR[j] for j in JC] + ["Birim", "Not"]):
     cell(wsJ, f"{c}4", t, F_B, fill=FILL_H, wrap=True)
 wsJ.row_dimensions[4].height = 45

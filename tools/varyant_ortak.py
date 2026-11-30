@@ -169,6 +169,34 @@ class Varyant:
             self.log.append((sayfa, "toplu metin", f"{eski} → {yeni} ({n} hücre)"))
         return n
 
+    # ------------------------------------------------------------ Arcadia model sayfaları (OA/LA/PA bileşen ve fonksiyonları)
+    def model(self, sayfa, kimlik, **hucre):
+        """A sütunu = kimlik olan satırın verilen sütunlarını yazar, ör. model("PA_Bilesenler", "PC-04", B="...")."""
+        ws = self.wb[sayfa]
+        for r in range(1, ws.max_row + 1):
+            if ws.cell(r, 1).value == kimlik:
+                for col, val in hucre.items():
+                    eski = ws[f"{col}{r}"].value
+                    ws[f"{col}{r}"].value = val
+                    self.log.append((f"{sayfa}!{kimlik}", f"model {col}", f"{eski} → {val}"[:160]))
+                return r
+        raise KeyError(f"{self.kod}: {sayfa} sayfasında {kimlik} yok")
+
+    def model_ekle(self, sayfa, degerler):
+        ws = self.wb[sayfa]
+        r = ws.max_row + 1
+        for c, val in enumerate(degerler, 1):
+            ws.cell(r, c).value = val
+            ws.cell(r, c)._style = copy(ws.cell(r - 1, c)._style)
+        self.log.append((f"{sayfa}!{degerler[0]}", "model satırı eklendi", str(degerler[1])[:160]))
+        return r
+
+    def model_rep(self, sayfa, eski, yeni, sutunlar=None):
+        n = self.sayfa_rep(sayfa, eski, yeni, sutunlar)
+        if not n:
+            raise ValueError(f"{self.kod}: {sayfa} sayfasında '{eski}' bulunamadı")
+        return n
+
     def satir_kopyala_stil(self, sayfa, kaynak_satir, hedef_satir, ncol):
         ws = self.wb[sayfa]
         for c in range(1, ncol + 1):
@@ -319,8 +347,8 @@ class Varyant:
             raise SystemExit(f"{self.kod} zincir hatası: {k}")
         self._gereksinimler()
         self._varyant_sayfasi(parametreler)
-        OUTDIR.mkdir(exist_ok=True)
         yol = OUTDIR / dosya
+        yol.parent.mkdir(parents=True, exist_ok=True)
         self.wb.save(yol)
         print(f"{self.kod}: {yol.name} | {k['toplam']} gereksinim {k['sayilar']} | açık karar notlu: {len(k['acik'])} | "
               f"günlük {len(self.log)} kayıt")

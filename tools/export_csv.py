@@ -1,7 +1,7 @@
 """MPM_Gereksinim_Agaci.xlsx içindeki metin tabanlı sayfaları CSV'ye aktarır (git diff için).
 
 Kullanım (depo kökünde):  python tools/export_csv.py
-                          python tools/export_csv.py Tasarimlar/V1_QuadRidge_CiftPol.xlsx Tasarimlar/csv_V1
+                          python tools/export_csv.py Tasarimlar/IHA/V1_QuadRidge_EgikTekPort.xlsx Tasarimlar/IHA/csv_V1
 Her commit'ten önce çalıştırılır; csv/ klasörü çalışma kitabıyla birlikte commit'lenir.
 Formül hücreleri dışa aktarılmaz; formül metni yazılır (değerler Excel'de hesaplanır).
 """

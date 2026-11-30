@@ -1,0 +1,10 @@
+﻿ID,Aktör,Arayüz tipi,Fiziksel arayüz,Akan bilgi/enerji,Not
+ACT-01,EH Teknik Üreteci / Uyarıcı (Exciter),RF giriş,"SMA/TNC koaksiyel, 50 Ω","6–18 GHz karıştırma sinyali: lineer modda −60…−10 dBm, doyum modunda 0 ±3 dBm (K-11); RF susturma (blanking) TTL; mod talebi ve 1 ms durum mesajları",Karıştırma tekniği üretimi EH sisteminde; MPM yalnızca yükseltir
+ACT-02,TX Anten(ler)i + RF hattı,RF çıkış,Dalga kılavuzu veya yüksek güç koaksiyel (TBD tip),≥185 W CW (TBR); yansıyan güç MPM'e döner,Anten uyumsuzluğu/kırık kablo → tam yansıma senaryosu
+ACT-03,Platform DC Güç Barası,Primer güç,MIL-STD-704F 28 VDC (TBR; 270 VDC alternatif),"≤755 W TX, ≤80 W bekleme (TBR); anahtarlama geçişleri, kesintiler",MALE İHA güç bütçesi kısıtlı
+ACT-04,Soğutma Ortamı (platform soğuk plaka veya pod hava akışı),Termal,İletimle soğutma tabanı,≈ 566 W ısı atımı TX'te (bkz. Guc_Butcesi),Yüksek irtifada hava yoğunluğu düşük → hava soğutması zayıf
+ACT-05,RWR LRU (RWR + görev yöneticisi),Kontrol/telemetri,RS-422 (TBR) + ayrık hatlar,"Mod komutları, durum/telemetri 10 Hz, arıza raporu",EMCON donanım inhibit hattı ayrı
+ACT-06,Platform Ayrık Sinyalleri,Emniyet,Ayrık (open/ground),"Weight-on-Wheels, Master Arm, EMCON hard-inhibit",Yazılımdan bağımsız RF inhibit
+ACT-07,Bakım Personeli / Yer Destek Ekipmanı,Bakım,Bakım portu (RWR-GY üzerinden veya doğrudan),"IBIT, arıza kaydı okuma, yazılım yükleme","Yerde HV emniyeti, X-ışını"
+ACT-08,Platform Yapısı / Montaj,Mekanik,"Montaj ayakları, topraklama","Titreşim, şok, ivme girdisi; kütle/ağırlık merkezi",Pervaneli MALE titreşim spektrumu
+ACT-09,"Eş-konumlu Alıcılar (RWR/ESM, haberleşme, GNSS)",EM (istenmeyen),Işınım / iletim yoluyla,MPM gürültüsü ve sahte çıkışları kurban alıcıları etkiler,Kendi kendini karıştırmama yeteneği (OC-2)
