@@ -1,6 +1,6 @@
 # Arcadia modeli — MALE İHA: varyant farkları
 
-Ortak model: [Model_IHA.md](Model_IHA.md) (EH sistemi) ve [Model_IHA_MPM.md](Model_IHA_MPM.md) (MPM). Bu dosya yalnız tabana (`V0_Taban_IHA.xlsx`) göre değişenleri gösterir; `tools/model_cizim.py IHA` ile üretilir.
+Ortak model (EH sistemi ve MPM): [Model_IHA.md](Model_IHA.md). Bu dosya yalnız tabana (`V0_Taban_IHA.xlsx`) göre değişenleri gösterir; `tools/model_cizim.py IHA` ile üretilir.
 
 ## 7. Varyant farkları
 
@@ -297,27 +297,19 @@ flowchart LR
 
 #### 7.5.2 LA → PA tahsisi (P)
 
-```mermaid
-flowchart TB
-  n_PC_01["<b>PC-01</b> RWR LRM<br/>· LC-01 Görev Yönetimi<br/>· LC-05 Emisyon Emniyeti<br/>· LC-06 Sağlık İzleme<br/>· LC-09 Veri Yönetimi<br/>· LC-11 Tehdit Algılama"]
-  n_PC_02["<b>PC-02</b> Jammer LRU<br/>· LC-02 Teknik Üretimi<br/>· LC-10 Jammer RF Alma"]
-  n_PC_03["<b>PC-03</b> MPM<br/>· LC-03 RF Güç Yükseltme<br/>· LC-05 Emisyon Emniyeti"]
-  n_PC_04["<b>PC-04</b> RF Anahtar ve kısa kablolama<br/>· LC-04 RF Dağıtım ve Işıma"]
-  n_PC_05["<b>PC-05</b> TX Anten — Ön, 1 adet, AS-48461-07<br/>quad-ridge horn, tek port, ±45°<br/>eğik<br/>· LC-04 RF Dağıtım ve Işıma"]
-  n_PC_06["<b>PC-06</b> TX Anten — Arka, 1 adet,<br/>AS-48461-07 quad-ridge horn, tek<br/>port, ±45° eğik<br/>· LC-04 RF Dağıtım ve Işıma"]
-  n_PC_07["<b>PC-07</b> Pod güç modülü<br/>· LC-07 Güç Yönetimi"]
-  n_PC_08["<b>PC-08</b> Pod yapısı: gövde, burun/kuyruk<br/>radomları, askı kulakları, ram<br/>hava girişi ve fanlar<br/>· LC-08 Termal Yönetim"]
-  n_PC_09["<b>PC-09</b> Jammer RX antenleri<br/>· LC-10 Jammer RF Alma"]
-  n_PC_10["<b>PC-10</b> RWR antenleri<br/>· LC-11 Tehdit Algılama"]
-  n_PC_01 ~~~ n_PC_03
-  n_PC_03 ~~~ n_PC_05
-  n_PC_05 ~~~ n_PC_07
-  n_PC_07 ~~~ n_PC_09
-  n_PC_02 ~~~ n_PC_04
-  n_PC_04 ~~~ n_PC_06
-  n_PC_06 ~~~ n_PC_08
-  n_PC_08 ~~~ n_PC_10
-```
+| Mantıksal bileşen | Fiziksel bileşen(ler) |
+|---|---|
+| LC-01 Görev Yönetimi | PC-01 RWR LRU (görev yöneticisi) |
+| LC-02 Teknik Üretimi | PC-02 Jammer LRU |
+| LC-03 RF Güç Yükseltme | PC-03 MPM |
+| LC-04 RF Dağıtım ve Işıma | PC-04 RF Anahtar (SPDT)/kablolama; PC-05 Ön anten (burun); PC-06 Arka anten (kuyruk) |
+| LC-05 Emisyon Emniyeti | PC-01 RWR LRU (yazılım + ayrık hat); PC-03 MPM (donanım inhibit) |
+| LC-06 Sağlık İzleme | PC-01 RWR LRU (toplayıcı); her LRU'nun kendi BIT'i |
+| LC-07 Güç Yönetimi | PC-07 Pod güç modülü (270 VDC → 28 VDC) |
+| LC-08 Termal Yönetim | PC-08 Pod yapısı ve soğutma (ram hava + fan); her LRM'nin ısı yolu |
+| LC-09 Veri Yönetimi | PC-01 RWR LRU |
+| LC-10 Jammer RF Alma | PC-02 Jammer LRU (ön kat) + PC-09 Jammer RX antenleri |
+| LC-11 Tehdit Algılama (RWR/ESM) | PC-01 RWR LRU + PC-10 RWR antenleri |
 
 #### 7.5.3 TX anten konfigürasyonu (P)
 

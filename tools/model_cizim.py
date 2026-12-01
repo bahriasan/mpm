@@ -482,7 +482,7 @@ def mpm_pa(wb):
     return kutu_izgara(kutular)
 
 
-MPI_GRUP = [(("RF", "Güç"), "RF sinyal yolu ve besleme", "LR"), (("Kontrol / veri",), "Kontrol ve veri", "LR"),
+MPI_GRUP = [(("RF", "Güç"), "RF sinyal yolu ve besleme", "TB"), (("Kontrol / veri",), "Kontrol ve veri", "LR"),
             (("Termal / mekanik",), "Termal ve mekanik", "LR")]
 
 
@@ -506,22 +506,22 @@ def mpm_pa_arayuz(wb, turler, yon="LR"):
     return L
 
 
-def konfig_bolum(wb, baslik, kok="MPM (PC-03)"):
-    """Konfigürasyon ağacı: kök → fiziksel bileşenler (diyagram) ve fiziksel bileşen → alt bileşenler (tablo)."""
+def konfig_bolum(wb, baslik):
+    """Konfigürasyon ağacı: fiziksel bileşen → alt bileşenler (tablo; ok içermeyen kutu diyagramı yerine)."""
     mpc, sc = satirlar(wb, "MPM_PA_Bilesenler"), satirlar(wb, "ALT_Bilesenler")
     gruplar = {}
     for k, v in sc.items():
         u = str(v[1]).strip()
         if u.startswith("MPC"):
             gruplar.setdefault(u, []).append((k, v))
-    L = ["flowchart LR", f'  kok(["<b>{temiz(kok)}</b>"])']
-    for u, v in mpc.items():
-        n = len(gruplar.get(u, []))
-        L.append(f'  {nid(u)}["<b>{u}</b><br/>{sar(temiz(kisa(v[1])), 26)}<br/><i>{n} alt bileşen</i>"]')
-        L.append(f"  kok --> {nid(u)}")
-    md = blok(baslik, L, "Alt bileşenler (konfigürasyon parçaları) aşağıdaki tabloda, fiziksel bileşen sırasıyla.")
-    rows = [(u, k, v[2], v[3], v[4]) for u in mpc for k, v in gruplar.get(u, [])]
-    return md + tablo(["Fiziksel bileşen", "Alt bileşen", "Ad", "İşlev", "Kritik parametre"], rows)
+    rows = [(f"{u} {kisa(mpc[u][1])}", k, v[2], v[3], v[4]) for u in mpc for k, v in gruplar.get(u, [])]
+    return [f"#### {baslik}", ""] + tablo(["Fiziksel bileşen", "Alt bileşen", "Ad", "İşlev", "Kritik parametre"], rows)
+
+
+def mpm_pa_tablo(wb):
+    mpc = satirlar(wb, "MPM_PA_Bilesenler")
+    return tablo(["Fiziksel bileşen", "Ad", "Tip", "Gerçeklediği mantıksal bileşenler"],
+                 [(k, v[1], v[3], v[2]) for k, v in mpc.items()])
 
 
 def anten_konfig(wb, kod):
@@ -568,11 +568,11 @@ ESIK = [("MPM çıkışı", "EHS-PA-002"), ("MPM giriş gücü limiti", "EHS-PA-
 
 
 # ------------------------------------------------------------------ dokümanlar
-def sistem_dokumani(P, wb0, f0, farklar, vw, plat, mpm_ad):
-    md = [f"# Arcadia modeli — {P['ad']}: EH sistemi (OA → SA → LA → PA)", "",
+def sistem_dokumani(P, wb0, f0, farklar, vw, plat):
+    md = [f"# Arcadia modeli — {P['ad']}: EH sistemi ve MPM alt sistemi", "",
           f"Bu doküman `tools/model_cizim.py {plat}` ile çalışma kitaplarının model sayfalarından üretilir; elle "
           "düzenlenmez. Diyagramlar GitHub'da doğrudan görüntülenir (Mermaid).", "",
-          f"**Yapı:** ortak model tabandan (`{f0}`) bir kez çizilir. MPM alt sistemi: [{mpm_ad}]({mpm_ad}). Varyantlar ("
+          f"**Yapı:** ortak model tabandan (`{f0}`) bir kez çizilir: EH sistemi (§1–4) ve MPM alt sistemi (§5–6). Varyantlar ("
           + ", ".join(k for k, _ in P["varyantlar"]) + ") için yalnız tabana göre değişen model elemanları ayrı dokümanda "
           "gösterilir. Arcadia zinciri: OA → SA → LA → PA → (MPM = PC-03) → MPM SA → MPM LA → MPM PA → alt bileşenler.", ""]
     md += ["## 0. Ortak ve varyanta özgü kısımlar", "", "| Model sayfası | " + " | ".join(k for k, _ in P["varyantlar"]) + " |",
@@ -597,22 +597,18 @@ def sistem_dokumani(P, wb0, f0, farklar, vw, plat, mpm_ad):
     md += ["## 3. Mantıksal mimari (LA) — EH sistemi", ""]
     md += blok("3.1 Mantıksal fonksiyonların mantıksal bileşenlere tahsisi", la_tahsis(wb0),
                "Her mantıksal fonksiyonun altında gerçeklediği sistem fonksiyonu (⟵ SF) yazılıdır.")
-    md += blok("3.2 Mantıksal bileşenlerin fiziksel bileşenlere tahsisi (LA → PA)", la_pa(wb0),
-               "Her fiziksel bileşenin içinde ona tahsis edilen mantıksal bileşenler listelenir (ok yok).")
-    md += la_pa_tablo(wb0)
+    md += ["#### 3.2 Mantıksal bileşenlerin fiziksel bileşenlere tahsisi (LA → PA)", ""] + la_pa_tablo(wb0)
     md += ["## 4. Fiziksel mimari (PA) — EH sistemi, taban", "",
            "Fiziksel arayüzler türlerine göre ayrı diyagramlarda; tam liste bölüm sonundaki tabloda.", ""]
     md += pa_bolum(wb0, 4)
     return md
 
 
-def mpm_dokumani(P, wb0, f0, plat, sis_ad):
-    md = [f"# Arcadia modeli — {P['ad']}: MPM alt sistemi", "",
-          f"EH sistemi modeli: [{sis_ad}]({sis_ad}). Bu doküman `tools/model_cizim.py {plat}` ile üretilir; elle düzenlenmez. "
-          f"Taban: `{f0}`. MPM'in yapısı bütün varyantlarda aynıdır; değerler varyant dosyasında.", "",
-          "**İzlenebilirlik:** EH sistemi LF (PC-03'e tahsisli LC'ler) → MPM fonksiyonu (MF) → MPM mantıksal fonksiyonu (MLF) "
-          "→ MPM mantıksal bileşeni (MLC) → MPM fiziksel bileşeni (MPC) → alt bileşen (SC).", ""]
-    md += ["## 5. MPM alt sistemi", ""]
+def mpm_dokumani(wb0):
+    md = ["## 5. MPM alt sistemi", "",
+          "MPM'in yapısı bütün varyantlarda aynıdır; değerler varyant dosyasında. **İzlenebilirlik:** EH sistemi LF (PC-03'e "
+          "tahsisli LC'ler) → MPM fonksiyonu (MF) → MPM mantıksal fonksiyonu (MLF) → MPM mantıksal bileşeni (MLC) → MPM "
+          "fiziksel bileşeni (MPC) → alt bileşen (SC).", ""]
     md += blok("5.1 MPM bağlam diyagramı (aktörler)", mpm_baglam(wb0),
                "Her aktörün altında EH sistemi PA'sındaki karşılığı yazılıdır; okların yönü MPM_PA_Arayuzler'den gelir.")
     md += blok("5.2 MPM sistem analizi (SA): EH sistemi fonksiyonları → MPM fonksiyonları", mpm_sa(wb0))
@@ -628,8 +624,7 @@ def mpm_dokumani(P, wb0, f0, plat, sis_ad):
     md += [f"#### 5.5.{len(MLI_GRUP) + 1} MPM mantıksal arayüz tablosu (MPM_LA_Arayuzler)", ""]
     md += tablo(["Kimlik", "Kaynak", "Yön", "Hedef", "Akış", "İlgili gereksinim"],
                 [(k, v[1], v[7], v[2], v[3], v[4]) for k, v in mli.items()])
-    md += blok("5.6 MPM mantıksal → fiziksel bileşenler (MLC → MPC)", mpm_pa(wb0),
-               "Her fiziksel bileşenin içinde gerçeklediği mantıksal bileşenler listelenir.")
+    md += ["#### 5.6 MPM mantıksal → fiziksel bileşenler (MLC → MPC)", ""] + mpm_pa_tablo(wb0)
     for i, (tr_, bas, yon) in enumerate(MPI_GRUP, 1):
         md += blok(f"5.7.{i} MPM fiziksel arayüzleri — {bas}", mpm_pa_arayuz(wb0, tr_, yon))
     mpi = satirlar(wb0, "MPM_PA_Arayuzler")
@@ -644,18 +639,17 @@ def uret(plat):
     P = PLATFORM[plat]
     kl = ROOT / P["klasor"]
     k0, f0 = P["taban"]
-    sis_ad, mpm_ad = f"Model_{P['on']}.md", f"Model_{P['on']}_MPM.md"
+    sis_ad = f"Model_{P['on']}.md"
     wb0 = load_workbook(kl / f0)
     vw = [(k, f, load_workbook(kl / f)) for k, f in P["varyantlar"]]
     farklar = {k: fark(wb0, wb) for k, _, wb in vw}
     linkler = ", ".join(f"[{ad}]({ad})" for ad, _, _ in P["gruplar"])
-    sis = sistem_dokumani(P, wb0, f0, farklar, vw, plat, mpm_ad) + ["---", "", f"Varyant farkları: {linkler}", ""]
-    mpm = mpm_dokumani(P, wb0, f0, plat, sis_ad) + ["---", "", f"Varyant farkları: {linkler}", ""]
-    dosyalar = [(sis_ad, sis), (mpm_ad, mpm)]
+    sis = sistem_dokumani(P, wb0, f0, farklar, vw, plat) + mpm_dokumani(wb0) + ["---", "", f"Varyant farkları: {linkler}", ""]
+    dosyalar = [(sis_ad, sis)]
     vd = {k: (f, wb) for k, f, wb in vw}
     for ad, baslik, kodlar in P["gruplar"]:
         g = [f"# Arcadia modeli — {P['ad']}: {baslik}", "",
-             f"Ortak model: [{sis_ad}]({sis_ad}) (EH sistemi) ve [{mpm_ad}]({mpm_ad}) (MPM). Bu dosya yalnız tabana (`{f0}`) "
+             f"Ortak model (EH sistemi ve MPM): [{sis_ad}]({sis_ad}). Bu dosya yalnız tabana (`{f0}`) "
              f"göre değişenleri gösterir; `tools/model_cizim.py {plat}` ile üretilir.", "",
              "## 7. Varyant farkları", "", "### 7.1 Değerler (yapı aynı, değerler varyanta göre)", "",
              "| Gereksinim | " + " | ".join([k0] + kodlar) + " |", "|---|" + "---|" * (len(kodlar) + 1)]
@@ -677,14 +671,14 @@ def uret(plat):
                 g += [x.replace("#### ", "##### ") for x in pa_bolum(wb, f"7.{i}.{j}")]
                 j += 1
                 if any(x[0] == "LA_Bilesenler" for x in fk):
-                    g += blok(f"7.{i}.{j} LA → PA tahsisi ({k})", la_pa(wb))
+                    g += [f"#### 7.{i}.{j} LA → PA tahsisi ({k})", ""] + la_pa_tablo(wb)
                     j += 1
                 g += blok(f"7.{i}.{j} TX anten konfigürasyonu ({k})", anten_konfig(wb, k))
             j += 1
             if any(x[0] in ("MPM_PA_Bilesenler", "MPM_PA_Arayuzler") or
                    (x[0] == "ALT_Bilesenler" and not x[1].startswith("SC-ANT")) for x in fk):
-                g += blok(f"7.{i}.{j} MPM fiziksel bileşenleri ({k})", mpm_pa(wb),
-                          "MPM fiziksel yapısı tabandan farklı (yükselteç sınıfı).")
+                g += [f"#### 7.{i}.{j} MPM fiziksel bileşenleri ({k})", "", "MPM fiziksel yapısı tabandan farklı (yükselteç "
+                      "sınıfı).", ""] + mpm_pa_tablo(wb)
                 j += 1
                 g += konfig_bolum(wb, f"7.{i}.{j} MPM konfigürasyon ağacı ({k})")
             g += [f"#### 7.{i}.x Model fark tablosu ({k} − {k0})", "", "| Sayfa | Eleman | Alan | Taban | Varyant |",

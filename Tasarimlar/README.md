@@ -25,8 +25,8 @@ K-05'teki ±45° / ±135°'de kalır. Faz dizisi şimdilik kapsam dışı.
 
 ## IHA/ — MALE İHA
 
-**Arcadia model diyagramları:** [`IHA/Model_IHA.md`](IHA/Model_IHA.md) (EH sistemi: OA → SA → LA → PA),
-[`IHA/Model_IHA_MPM.md`](IHA/Model_IHA_MPM.md) (MPM alt sistemi: bağlam, SA, durumlar, LA, PA, konfigürasyon ağacı) ve
+**Arcadia model diyagramları:** [`IHA/Model_IHA.md`](IHA/Model_IHA.md) (tek doküman: EH sistemi OA → SA → LA → PA
+ve MPM alt sistemi: bağlam, SA, durumlar, LA, PA, konfigürasyon ağacı) ve
 [`IHA/Model_IHA_Varyantlar.md`](IHA/Model_IHA_Varyantlar.md) (farklar); ortak kısımlar V0'dan bir kez, varyantlarda yalnız
 V0'a göre farklar. `py tools/model_cizim.py IHA` ile model sayfalarından üretilir.
 
@@ -45,8 +45,7 @@ MPM 135 W / DC 560 W, sistem ≈ 870 W ve ≈ 34,9 kg (limit 30 kg, ≈ 4,9 kg a
 
 ## Ucak/ — jet
 
-**Arcadia model diyagramları:** [`Ucak/Model_Ucak.md`](Ucak/Model_Ucak.md) (EH sistemi, J0'dan),
-[`Ucak/Model_Ucak_MPM.md`](Ucak/Model_Ucak_MPM.md) (MPM alt sistemi),
+**Arcadia model diyagramları:** [`Ucak/Model_Ucak.md`](Ucak/Model_Ucak.md) (EH sistemi ve MPM, J0'dan),
 [`Ucak/Model_Ucak_Varyantlar.md`](Ucak/Model_Ucak_Varyantlar.md) (J1–J3 farkları) ve
 [`Ucak/Model_Ucak_Podlar.md`](Ucak/Model_Ucak_Podlar.md) (JP1 farkları); her birinin PDF'i yanında.
 
@@ -104,7 +103,7 @@ Lineer alanın üst noktası ve sabit güç seviyesi P1dB − 3 dB (kullanıcı 
 ```
 py tools/varyantlar.py            # V1, V2, V3, P (IHA/) ve J0–J3, JP1 (Ucak/); seçmek için: py tools/varyantlar.py V2 JP1
 py tools/anten_trade.py           # Anten_Trade.xlsx
-py tools/model_cizim.py           # IHA/Model_IHA*.md ve Ucak/Model_Ucak*.md (EH sistemi, MPM, farklar)
+py tools/model_cizim.py           # IHA/Model_IHA*.md ve Ucak/Model_Ucak*.md (EH sistemi + MPM tek doküman, farklar)
 py tools/pdf_uret.py              # tüm PDF'ler: model dokümanları + her tasarımın gereksinim dokümanı
 py tools/export_csv.py Tasarimlar/IHA/V1_QuadRidge_EgikTekPort.xlsx Tasarimlar/IHA/csv_V1   # diff için CSV
 ```

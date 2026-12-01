@@ -47,6 +47,47 @@ code { font-family: Consolas, monospace; font-size: 90%%; background: #f2f2f2; p
 """
 
 
+# Sayfa düzeni (kullanıcı notu 2026-12-01: başlık altı boş sayfa kalmasın). Ekran yerleşimi baskı genişliğinde yapılır;
+# sayfa sınırları sırayla izlenir (tablolarda satır satır). Sayfanın kalanına sığmayan diyagram, en fazla %40 küçülerek
+# sığıyorsa ya da kalan alan sayfanın %40'ından büyükse oraya küçültülür; değilse önündeki başlık/açıklamalarla birlikte
+# yeni sayfaya geçer (gerekirse bir sayfaya sığacak kadar küçültülür). Sayfa sonundaki yalnız başlıklar yeni sayfaya alınır.
+SAYFALA = r"""
+function sayfala(mm){
+  const H = mm * 96 / 25.4 - 16, Y = e => e.getBoundingClientRect().top + scrollY,
+        B = e => e.getBoundingClientRect().bottom + scrollY, bas = e => /^H[1-5]$/.test(e.tagName);
+  const boyut = (svg, h) => { svg.removeAttribute('width'); svg.style.maxWidth = '100%'; svg.style.maxHeight = 'none';
+                              svg.style.height = Math.floor(h) + 'px'; svg.style.width = 'auto'; };
+  const kir = e => { const d = document.createElement('div'); d.style.breakBefore = 'page'; d.style.pageBreakBefore = 'always';
+                     e.parentNode.insertBefore(d, e); return Y(e); };
+  const kids = [...document.body.children].filter(e => e.tagName !== 'SCRIPT');
+  let p = Y(kids[0]);
+  for (const e of kids) {
+    let t = Y(e), b = B(e);
+    while (t >= p + H) p += H;
+    const son = p + H;
+    if (bas(e)) { if (son - t < 0.15 * H) p = kir(e); continue; }
+    if (b <= son) continue;
+    if (e.tagName === 'TABLE') {   // satırlar bölünmez; yeni sayfada başlık satırı tekrarlanır
+      const th = e.tHead ? e.tHead.getBoundingClientRect().height : 0;
+      for (const r of e.querySelectorAll('tbody tr')) if (B(r) > p + H) p = Y(r) - th;
+      continue;
+    }
+    const svg = e.querySelector('svg');
+    if (!svg) { while (b > p + H) p += H; continue; }
+    const sh = svg.getBoundingClientRect().height, ust = (b - t) - sh;
+    const kalan = son - t - ust - 6;
+    if (kalan >= 0.6 * sh || kalan >= 0.4 * H) { if (kalan < sh) boyut(svg, kalan); continue; }
+    let s = e;   // önündeki başlık ve açıklamaları da taşı
+    while (s.previousElementSibling && (bas(s.previousElementSibling) || s.previousElementSibling.tagName === 'P')
+           && Y(s.previousElementSibling) > p + 1) s = s.previousElementSibling;
+    p = kir(s);
+    const yeni = p + H - Y(e) - ust - 6;
+    if (sh > yeni) boyut(svg, yeni);
+  }
+}
+"""
+
+
 # ------------------------------------------------------------------ ortak
 def yaz_pdf(govde, pdf, baslik, yatay=False, font="9pt", mermaid=False):
     if EDGE is None:
@@ -55,12 +96,15 @@ def yaz_pdf(govde, pdf, baslik, yatay=False, font="9pt", mermaid=False):
     if mermaid:
         if not MERMAID.exists():
             raise SystemExit(f"{MERMAID} yok — Mermaid kütüphanesi indirilmeli (README'ye bakın)")
-        js = ("<script>" + MERMAID.read_text(encoding="utf-8") + "</script><script>"
+        js = ("<script>" + MERMAID.read_text(encoding="utf-8") + "</script><script>" + SAYFALA +
               "mermaid.initialize({startOnLoad:false, securityLevel:'loose', theme:'default', "
               "flowchart:{htmlLabels:true, useMaxWidth:true}, stateDiagram:{useMaxWidth:true}});"
-              "mermaid.run({querySelector:'.mermaid'}).then(()=>{document.title='HAZIR';});</script>")
+              "mermaid.run({querySelector:'.mermaid'}).then(()=>{sayfala(" + str(186 if yatay else 273) + ");"
+              "document.title='HAZIR';});</script>")
+    ek = "@media screen { body { width: %s; margin: 0; } } body { margin: 0; }" % ("277mm" if yatay else "190mm")
     doc = (f"<!doctype html><html lang='tr'><head><meta charset='utf-8'><title>{html.escape(baslik)}</title>"
-           f"<style>{CSS % ('landscape' if yatay else 'portrait', font)}</style></head><body>{govde}{js}</body></html>")
+           f"<style>{CSS % ('landscape' if yatay else 'portrait', font)}{ek if mermaid else ''}</style></head>"
+           f"<body>{govde}{js}</body></html>")
     with tempfile.TemporaryDirectory() as td:
         hp = Path(td) / "dokuman.html"
         hp.write_text(doc, encoding="utf-8")
@@ -97,7 +141,7 @@ def md_html(md):
         m = re.match(r"(#{1,5}) (.*)", s)
         if m:
             n = len(m.group(1))
-            cls = " class='sayfa'" if n == 2 and out else ""
+            cls = ""  # bölümler zorunlu sayfa başı yapmaz; sayfa düzeni sayfala() ile (boş alan bırakmadan)
             out.append(f"<h{n}{cls}>{satir_ici(m.group(2))}</h{n}>")
         elif s.startswith("|"):
             rows = []

@@ -1,6 +1,6 @@
 # Arcadia modeli — Jet uçağı: gövde içi varyant farkları (J1–J3)
 
-Ortak model: [Model_Ucak.md](Model_Ucak.md) (EH sistemi) ve [Model_Ucak_MPM.md](Model_Ucak_MPM.md) (MPM). Bu dosya yalnız tabana (`J0_Taban_Jet.xlsx`) göre değişenleri gösterir; `tools/model_cizim.py Ucak` ile üretilir.
+Ortak model (EH sistemi ve MPM): [Model_Ucak.md](Model_Ucak.md). Bu dosya yalnız tabana (`J0_Taban_Jet.xlsx`) göre değişenleri gösterir; `tools/model_cizim.py Ucak` ile üretilir.
 
 ## 7. Varyant farkları
 
@@ -46,103 +46,76 @@ flowchart TB
 
 MPM fiziksel yapısı tabandan farklı (yükselteç sınıfı).
 
-```mermaid
-flowchart TB
-  n_MPC_01["<b>MPC-01</b> SSPA Sürücü Modülü<br/><i>Elektronik kart + RF modül</i><br/>· MLC-01 RF Giriş Katı<br/>· MLC-02 Sürücü Yükselteç"]
-  n_MPC_02["<b>MPC-02</b> Konvansiyonel TWT<br/><i>RF yükselteç tüpü (6–18 GHz helis<br/>TWT, konvansiyonel)</i><br/>· MLC-03 TWT Yükselteç"]
-  n_MPC_03["<b>MPC-03</b> Çıkış Katı<br/><i>RF montaj grubu (LPF + kuplör +<br/>dedektörler + çıkış konnektörü)</i><br/>· MLC-04 Çıkış Katı"]
-  n_MPC_04["<b>MPC-04</b> EPC<br/><i>Güç kaynağı: giriş/LV bölümü<br/>(elektronik kart) + HV bölümü<br/>(kapsüllü)</i><br/>· MLC-05 Besleme Giriş Katı<br/>· MLC-06 HV Üretimi ve Işın Modülasyonu<br/>· MLC-09 Arıza Algılama ve Koruma Kesmesi"]
-  n_MPC_05["<b>MPC-05</b> Kontrol Kartı<br/><i>Elektronik kart</i><br/>· MLC-07 Kontrol ve Sıralama<br/>· MLC-08 Emisyon Emniyeti (donanım)<br/>· MLC-09 Arıza Algılama ve Koruma Kesmesi<br/>· MLC-10 İzleme ve BIT"]
-  n_MPC_06["<b>MPC-06</b> MPM Yazılımı<br/><i>Yazılım konfigürasyon kalemi (YKK,<br/>İng. CSCI) — MPC-05 Kontrol<br/>Kartı'nda çalışır</i><br/>· MLC-07 Kontrol ve Sıralama<br/>· MLC-10 İzleme ve BIT"]
-  n_MPC_07["<b>MPC-07</b> Şasi ve Termal Yapı<br/><i>Yapısal</i><br/>· MLC-11 Termal ve Yapısal"]
-  n_MPC_01 ~~~ n_MPC_03
-  n_MPC_03 ~~~ n_MPC_05
-  n_MPC_05 ~~~ n_MPC_07
-  n_MPC_02 ~~~ n_MPC_04
-  n_MPC_04 ~~~ n_MPC_06
-```
+| Fiziksel bileşen | Ad | Tip | Gerçeklediği mantıksal bileşenler |
+|---|---|---|---|
+| MPC-01 | SSPA Sürücü Modülü (giriş katı + sürücü) | Elektronik kart + RF modül | MLC-01, MLC-02 |
+| MPC-02 | Konvansiyonel TWT (≈ 359 W, tek tüp, TBR) | RF yükselteç tüpü (6–18 GHz helis TWT, konvansiyonel) | MLC-03 |
+| MPC-03 | Çıkış Katı | RF montaj grubu (LPF + kuplör + dedektörler + çıkış konnektörü) | MLC-04 |
+| MPC-04 | EPC (elektronik güç kaynağı) | Güç kaynağı: giriş/LV bölümü (elektronik kart) + HV bölümü (kapsüllü) | MLC-05, MLC-06, MLC-09 (HV kesme) |
+| MPC-05 | Kontrol Kartı | Elektronik kart | MLC-07, MLC-08 (ayrı donanım lojiği), MLC-09, MLC-10 |
+| MPC-06 | MPM Yazılımı | Yazılım konfigürasyon kalemi (YKK; İng. CSCI) — MPC-05 Kontrol Kartı'nda çalışır | MLC-07, MLC-10 (yazılım kısmı) |
+| MPC-07 | Şasi ve Termal Yapı | Yapısal | MLC-11 |
 
 #### 7.2.3 MPM konfigürasyon ağacı (J1)
 
-Alt bileşenler (konfigürasyon parçaları) aşağıdaki tabloda, fiziksel bileşen sırasıyla.
-
-```mermaid
-flowchart LR
-  kok(["<b>MPM (PC-03)</b>"])
-  n_MPC_01["<b>MPC-01</b><br/>SSPA Sürücü Modülü<br/><i>8 alt bileşen</i>"]
-  kok --> n_MPC_01
-  n_MPC_02["<b>MPC-02</b><br/>Konvansiyonel TWT<br/><i>8 alt bileşen</i>"]
-  kok --> n_MPC_02
-  n_MPC_03["<b>MPC-03</b><br/>Çıkış Katı<br/><i>5 alt bileşen</i>"]
-  kok --> n_MPC_03
-  n_MPC_04["<b>MPC-04</b><br/>EPC<br/><i>15 alt bileşen</i>"]
-  kok --> n_MPC_04
-  n_MPC_05["<b>MPC-05</b><br/>Kontrol Kartı<br/><i>8 alt bileşen</i>"]
-  kok --> n_MPC_05
-  n_MPC_06["<b>MPC-06</b><br/>MPM Yazılımı<br/><i>5 alt bileşen</i>"]
-  kok --> n_MPC_06
-  n_MPC_07["<b>MPC-07</b><br/>Şasi ve Termal Yapı<br/><i>7 alt bileşen</i>"]
-  kok --> n_MPC_07
-```
-
 | Fiziksel bileşen | Alt bileşen | Ad | İşlev | Kritik parametre |
 |---|---|---|---|---|
-| MPC-01 | SC-SSPA-01 | Giriş eşleme ve sınırlayıcı (limiter) | Giriş uyumu, aşırı giriş koruması | VSWR, hasar seviyesi |
-| MPC-01 | SC-SSPA-02 | PIN RF anahtarı | Blanking (sürücü tarafı) | İzolasyon, anahtarlama süresi |
-| MPC-01 | SC-SSPA-03 | Sabit eğimli eşitleyici | TWT sürüş eğiminin telafisi | Eğim, artık dalgalanma |
-| MPC-01 | SC-SSPA-04 | Kalibre VGA (değişken zayıflatıcı + dedektör) | Giriş seviyesi ve kazanç dağılımı telafisi | Aralık, oturma süresi |
-| MPC-01 | SC-SSPA-05 | Kazanç katları (GaAs/GaN MMIC) | Ön yükseltme | Kazanç, Psat, doğrusallık |
-| MPC-01 | SC-SSPA-06 | Bias ve sıralama devresi | Gate-önce-drain sıralaması, inhibit ile bias kesme | Kesme süresi, bastırma |
-| MPC-01 | SC-SSPA-07 | Bant kenarı filtreleri | Bant dışı kazanç düşüşü | Bastırma |
-| MPC-01 | SC-SSPA-08 | RF muhafaza | Ekranlama, ısıl bağ | Kavite rezonansı |
-| MPC-02 | SC-TWT-01 | Elektron tabancası (katot, ısıtıcı, shadow grid, anot) | Işın üretimi ve modülasyonu | Katot akım yoğunluğu, grid kesim gerilimi, Cgk |
-| MPC-02 | SC-TWT-02 | Yavaş dalga yapısı (helix, destek çubukları, sever/zayıflatıcı) | Kazanç, bant, harmonik bastırma, kararlılık | Kazanç, 2. harmonik, faz itmesi, AM/PM |
-| MPC-02 | SC-TWT-03 | PPM odaklama yığını | Işın odaklama | Helix intercept akımı, titreşim duyarlılığı |
-| MPC-02 | SC-TWT-04 | RF giriş/çıkış geçişleri ve vakum pencereleri | Eşleme, güç taşıma | VSWR, güç kapasitesi |
-| MPC-02 | SC-TWT-05 | 4 kademeli çökertilmiş kolektör (MDC) | Verim (enerji geri kazanımı), ısı atımı | Toplam verim, kolektör ısısı |
-| MPC-02 | SC-TWT-06 | Vakum zarfı, getter / iyon pompası | Vakum ömrü | Raf ve çalışma ömrü |
-| MPC-02 | SC-TWT-07 | HV uçları ve kapsülleme | Yüksek irtifada yalıtım | Kısmi deşarj |
-| MPC-02 | SC-TWT-08 | Isıl/mekanik taban (kolektör ısıl arayüzü, montaj) | Isı yolu, mekanik dayanım | Isıl direnç, rezonans |
-| MPC-03 | SC-OUT-01 | Çift yönlü kuplör | İleri/yansıyan güç örnekleme | Yönlülük, kayıp |
-| MPC-03 | SC-OUT-02 | İleri/yansıyan güç dedektörleri | Koruma ve telemetri | Dinamik aralık, sıcaklık kararlılığı |
-| MPC-03 | SC-OUT-03 | Sabit 18,5 GHz yüksek güç LPF | Bant dışı harmonik bastırma | Bastırma, kayıp, güç |
-| MPC-03 | SC-OUT-04 | Yüksek güç çıkış konnektörü / geçiş | Dış RF arayüzü | Güç kapasitesi, irtifada RF delinmesi |
-| MPC-03 | SC-OUT-05 | Isıl bağ elemanları | Kayıp ısısının tabana iletimi | Isıl direnç |
-| MPC-04 | SC-EPC-01 | HV inverter (sabit frekans, senkron) | DC baradan HV üretimi | Verim, anahtarlama frekansı |
-| MPC-04 | SC-EPC-02 | HV trafo ve doğrultucu/çarpıcı yığınları (katot + 4 kolektör) | Gerilim kademeleri | Yalıtım, kayıp |
-| MPC-04 | SC-EPC-03 | Katot regülatörü ve çıkış filtresi | Regülasyon, dalgalanma, droop, ark enerjisi sınırı | Dalgalanma, çıkış kapasitesi |
-| MPC-04 | SC-EPC-04 | Isıtıcı beslemesi (katot potansiyelinde yüzen) | Katot ısıtma | Regülasyon, ani akım, izolasyon |
-| MPC-04 | SC-EPC-05 | Grid modülatörü (yüzen deck, izole tetik) | Işın açma/kesme | Yükselme/düşme süresi, fail-safe kesim |
-| MPC-04 | SC-EPC-06 | Koruma ve algılama (helix akım sensörü, ark algılama, HV kesme) | Hızlı koruma | Algılama süresi, doğruluk |
-| MPC-04 | SC-EPC-07 | Bleeder ağları (2 bağımsız yol) | HV deşarjı | Deşarj süresi |
-| MPC-04 | SC-EPC-08 | HV kapsülleme ve yalıtım | Yüksek irtifada yalıtım | Kısmi deşarj, creepage |
-| MPC-04 | SC-EPC-09 | Telemetri bölücüleri (Vk, kolektör akımları) | İzleme | Doğruluk |
-| MPC-04 | SC-LV-01 | EMI filtresi (diferansiyel + ortak mod) | İletim EMC'si | Bastırma, seri kayıp |
-| MPC-04 | SC-LV-02 | İnrush sınırlayıcı ve giriş korumaları | Ani akım, ters polarite, aşırı gerilim | Akım sınırı, seri direnç |
-| MPC-04 | SC-LV-03 | Hold-up kondansatör bankı | Kesintide kontrol beslemesi | Kullanılabilir enerji |
-| MPC-04 | SC-LV-04 | DC bara (MPC-04 besleme yolu) | EPC HV'ye güç aktarımı | Kayıp |
-| MPC-04 | SC-LV-05 | LV DC/DC dönüştürücüler | SSPA drain/gate, kontrol beslemeleri | Verim, dalgalanma |
-| MPC-04 | SC-LV-06 | Senkronizasyon saati | Tüm dönüştürücülerin ortak frekansı | Frekans, faz |
-| MPC-05 | SC-CTL-01 | MCU/FPGA | Mod kontrolü, zaman kritik tetik yolu | Gecikme |
-| MPC-05 | SC-CTL-02 | RS-422 alıcı-verici | RWR-GY haberleşmesi | Hız, yalıtım |
-| MPC-05 | SC-CTL-03 | Ayrık giriş arabirimleri | TX, blanking, EMCON, WoW, sahte yük | Gecikme, gürültü bağışıklığı |
-| MPC-05 | SC-CTL-04 | Programlanamaz inhibit lojiği | Emisyon emniyeti (yazılımdan bağımsız) | Gecikme, fail-safe |
-| MPC-05 | SC-CTL-05 | Donanım koruma karşılaştırıcıları | Helix akımı, yansıyan güç, aşırı sıcaklık | Algılama süresi |
-| MPC-05 | SC-CTL-06 | ADC ve ölçüm ön katı | Telemetri ölçümü | Örnekleme hızı, çözünürlük |
-| MPC-05 | SC-CTL-07 | Kalıcı bellek ve zaman sayacı | Arıza kaydı, çalışma saati | Kapasite, saklama süresi |
-| MPC-05 | SC-CTL-08 | Bağımsız watchdog | Yazılım askıda kalma tespiti | Zaman aşımı |
-| MPC-06 | SC-SW-01 | Mod/sıralama yöneticisi | Durum makinesi, ısınma ve HV sıralaması | Geçiş süreleri |
-| MPC-06 | SC-SW-02 | BIT yöneticisi | PBIT/CBIT/IBIT | Süre, kapsama |
-| MPC-06 | SC-SW-03 | Koruma yöneticisi | Yeniden deneme, foldback, kilitleme | Eşikler |
-| MPC-06 | SC-SW-04 | Telemetri ve haberleşme | RWR-GY protokolü | Gecikme, hız |
-| MPC-06 | SC-SW-05 | Arıza kaydı | Olay günlüğü | Güç kaybına dayanıklı yazma |
-| MPC-07 | SC-CHS-01 | Taban / soğuk plaka | Isı yolu, ana yapı | Isıl direnç, doğal frekans |
-| MPC-07 | SC-CHS-02 | Kapak ve EMI contası | Ekranlama | Ekranlama etkinliği |
-| MPC-07 | SC-CHS-03 | X-ışını zırhı | Personel emniyeti | Doz |
-| MPC-07 | SC-CHS-04 | Konnektör paneli (filtreli) | Dış arayüzler | Filtreleme, kör geçme |
-| MPC-07 | SC-CHS-05 | İç kablaj (RF, HV, tetik) | Bileşenler arası bağlantı | Gecikme eşleme, creepage |
-| MPC-07 | SC-CHS-06 | Montaj elemanları | LRU sök-tak, titreşim/şok dayanımı | Sök-tak süresi |
-| MPC-07 | SC-CHS-07 | Sıcaklık sensörleri (2 adet) | Taban sıcaklığı | Doğruluk |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-01 | Giriş eşleme ve sınırlayıcı (limiter) | Giriş uyumu, aşırı giriş koruması | VSWR, hasar seviyesi |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-02 | PIN RF anahtarı | Blanking (sürücü tarafı) | İzolasyon, anahtarlama süresi |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-03 | Sabit eğimli eşitleyici | TWT sürüş eğiminin telafisi | Eğim, artık dalgalanma |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-04 | Kalibre VGA (değişken zayıflatıcı + dedektör) | Giriş seviyesi ve kazanç dağılımı telafisi | Aralık, oturma süresi |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-05 | Kazanç katları (GaAs/GaN MMIC) | Ön yükseltme | Kazanç, Psat, doğrusallık |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-06 | Bias ve sıralama devresi | Gate-önce-drain sıralaması, inhibit ile bias kesme | Kesme süresi, bastırma |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-07 | Bant kenarı filtreleri | Bant dışı kazanç düşüşü | Bastırma |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-08 | RF muhafaza | Ekranlama, ısıl bağ | Kavite rezonansı |
+| MPC-02 Konvansiyonel TWT | SC-TWT-01 | Elektron tabancası (katot, ısıtıcı, shadow grid, anot) | Işın üretimi ve modülasyonu | Katot akım yoğunluğu, grid kesim gerilimi, Cgk |
+| MPC-02 Konvansiyonel TWT | SC-TWT-02 | Yavaş dalga yapısı (helix, destek çubukları, sever/zayıflatıcı) | Kazanç, bant, harmonik bastırma, kararlılık | Kazanç, 2. harmonik, faz itmesi, AM/PM |
+| MPC-02 Konvansiyonel TWT | SC-TWT-03 | PPM odaklama yığını | Işın odaklama | Helix intercept akımı, titreşim duyarlılığı |
+| MPC-02 Konvansiyonel TWT | SC-TWT-04 | RF giriş/çıkış geçişleri ve vakum pencereleri | Eşleme, güç taşıma | VSWR, güç kapasitesi |
+| MPC-02 Konvansiyonel TWT | SC-TWT-05 | 4 kademeli çökertilmiş kolektör (MDC) | Verim (enerji geri kazanımı), ısı atımı | Toplam verim, kolektör ısısı |
+| MPC-02 Konvansiyonel TWT | SC-TWT-06 | Vakum zarfı, getter / iyon pompası | Vakum ömrü | Raf ve çalışma ömrü |
+| MPC-02 Konvansiyonel TWT | SC-TWT-07 | HV uçları ve kapsülleme | Yüksek irtifada yalıtım | Kısmi deşarj |
+| MPC-02 Konvansiyonel TWT | SC-TWT-08 | Isıl/mekanik taban (kolektör ısıl arayüzü, montaj) | Isı yolu, mekanik dayanım | Isıl direnç, rezonans |
+| MPC-03 Çıkış Katı | SC-OUT-01 | Çift yönlü kuplör | İleri/yansıyan güç örnekleme | Yönlülük, kayıp |
+| MPC-03 Çıkış Katı | SC-OUT-02 | İleri/yansıyan güç dedektörleri | Koruma ve telemetri | Dinamik aralık, sıcaklık kararlılığı |
+| MPC-03 Çıkış Katı | SC-OUT-03 | Sabit 18,5 GHz yüksek güç LPF | Bant dışı harmonik bastırma | Bastırma, kayıp, güç |
+| MPC-03 Çıkış Katı | SC-OUT-04 | Yüksek güç çıkış konnektörü / geçiş | Dış RF arayüzü | Güç kapasitesi, irtifada RF delinmesi |
+| MPC-03 Çıkış Katı | SC-OUT-05 | Isıl bağ elemanları | Kayıp ısısının tabana iletimi | Isıl direnç |
+| MPC-04 EPC | SC-EPC-01 | HV inverter (sabit frekans, senkron) | DC baradan HV üretimi | Verim, anahtarlama frekansı |
+| MPC-04 EPC | SC-EPC-02 | HV trafo ve doğrultucu/çarpıcı yığınları (katot + 4 kolektör) | Gerilim kademeleri | Yalıtım, kayıp |
+| MPC-04 EPC | SC-EPC-03 | Katot regülatörü ve çıkış filtresi | Regülasyon, dalgalanma, droop, ark enerjisi sınırı | Dalgalanma, çıkış kapasitesi |
+| MPC-04 EPC | SC-EPC-04 | Isıtıcı beslemesi (katot potansiyelinde yüzen) | Katot ısıtma | Regülasyon, ani akım, izolasyon |
+| MPC-04 EPC | SC-EPC-05 | Grid modülatörü (yüzen deck, izole tetik) | Işın açma/kesme | Yükselme/düşme süresi, fail-safe kesim |
+| MPC-04 EPC | SC-EPC-06 | Koruma ve algılama (helix akım sensörü, ark algılama, HV kesme) | Hızlı koruma | Algılama süresi, doğruluk |
+| MPC-04 EPC | SC-EPC-07 | Bleeder ağları (2 bağımsız yol) | HV deşarjı | Deşarj süresi |
+| MPC-04 EPC | SC-EPC-08 | HV kapsülleme ve yalıtım | Yüksek irtifada yalıtım | Kısmi deşarj, creepage |
+| MPC-04 EPC | SC-EPC-09 | Telemetri bölücüleri (Vk, kolektör akımları) | İzleme | Doğruluk |
+| MPC-04 EPC | SC-LV-01 | EMI filtresi (diferansiyel + ortak mod) | İletim EMC'si | Bastırma, seri kayıp |
+| MPC-04 EPC | SC-LV-02 | İnrush sınırlayıcı ve giriş korumaları | Ani akım, ters polarite, aşırı gerilim | Akım sınırı, seri direnç |
+| MPC-04 EPC | SC-LV-03 | Hold-up kondansatör bankı | Kesintide kontrol beslemesi | Kullanılabilir enerji |
+| MPC-04 EPC | SC-LV-04 | DC bara (MPC-04 besleme yolu) | EPC HV'ye güç aktarımı | Kayıp |
+| MPC-04 EPC | SC-LV-05 | LV DC/DC dönüştürücüler | SSPA drain/gate, kontrol beslemeleri | Verim, dalgalanma |
+| MPC-04 EPC | SC-LV-06 | Senkronizasyon saati | Tüm dönüştürücülerin ortak frekansı | Frekans, faz |
+| MPC-05 Kontrol Kartı | SC-CTL-01 | MCU/FPGA | Mod kontrolü, zaman kritik tetik yolu | Gecikme |
+| MPC-05 Kontrol Kartı | SC-CTL-02 | RS-422 alıcı-verici | RWR-GY haberleşmesi | Hız, yalıtım |
+| MPC-05 Kontrol Kartı | SC-CTL-03 | Ayrık giriş arabirimleri | TX, blanking, EMCON, WoW, sahte yük | Gecikme, gürültü bağışıklığı |
+| MPC-05 Kontrol Kartı | SC-CTL-04 | Programlanamaz inhibit lojiği | Emisyon emniyeti (yazılımdan bağımsız) | Gecikme, fail-safe |
+| MPC-05 Kontrol Kartı | SC-CTL-05 | Donanım koruma karşılaştırıcıları | Helix akımı, yansıyan güç, aşırı sıcaklık | Algılama süresi |
+| MPC-05 Kontrol Kartı | SC-CTL-06 | ADC ve ölçüm ön katı | Telemetri ölçümü | Örnekleme hızı, çözünürlük |
+| MPC-05 Kontrol Kartı | SC-CTL-07 | Kalıcı bellek ve zaman sayacı | Arıza kaydı, çalışma saati | Kapasite, saklama süresi |
+| MPC-05 Kontrol Kartı | SC-CTL-08 | Bağımsız watchdog | Yazılım askıda kalma tespiti | Zaman aşımı |
+| MPC-06 MPM Yazılımı | SC-SW-01 | Mod/sıralama yöneticisi | Durum makinesi, ısınma ve HV sıralaması | Geçiş süreleri |
+| MPC-06 MPM Yazılımı | SC-SW-02 | BIT yöneticisi | PBIT/CBIT/IBIT | Süre, kapsama |
+| MPC-06 MPM Yazılımı | SC-SW-03 | Koruma yöneticisi | Yeniden deneme, foldback, kilitleme | Eşikler |
+| MPC-06 MPM Yazılımı | SC-SW-04 | Telemetri ve haberleşme | RWR-GY protokolü | Gecikme, hız |
+| MPC-06 MPM Yazılımı | SC-SW-05 | Arıza kaydı | Olay günlüğü | Güç kaybına dayanıklı yazma |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-01 | Taban / soğuk plaka | Isı yolu, ana yapı | Isıl direnç, doğal frekans |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-02 | Kapak ve EMI contası | Ekranlama | Ekranlama etkinliği |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-03 | X-ışını zırhı | Personel emniyeti | Doz |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-04 | Konnektör paneli (filtreli) | Dış arayüzler | Filtreleme, kör geçme |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-05 | İç kablaj (RF, HV, tetik) | Bileşenler arası bağlantı | Gecikme eşleme, creepage |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-06 | Montaj elemanları | LRU sök-tak, titreşim/şok dayanımı | Sök-tak süresi |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-07 | Sıcaklık sensörleri (2 adet) | Taban sıcaklığı | Doğruluk |
 
 #### 7.2.x Model fark tablosu (J1 − J0)
 
@@ -192,103 +165,76 @@ flowchart TB
 
 MPM fiziksel yapısı tabandan farklı (yükselteç sınıfı).
 
-```mermaid
-flowchart TB
-  n_MPC_01["<b>MPC-01</b> SSPA Sürücü Modülü<br/><i>Elektronik kart + RF modül</i><br/>· MLC-01 RF Giriş Katı<br/>· MLC-02 Sürücü Yükselteç"]
-  n_MPC_02["<b>MPC-02</b> Konvansiyonel TWT<br/><i>RF yükselteç tüpü (6–18 GHz helis<br/>TWT, konvansiyonel)</i><br/>· MLC-03 TWT Yükselteç"]
-  n_MPC_03["<b>MPC-03</b> Çıkış Katı<br/><i>RF montaj grubu (LPF + kuplör +<br/>dedektörler + çıkış konnektörü)</i><br/>· MLC-04 Çıkış Katı"]
-  n_MPC_04["<b>MPC-04</b> EPC<br/><i>Güç kaynağı: giriş/LV bölümü<br/>(elektronik kart) + HV bölümü<br/>(kapsüllü)</i><br/>· MLC-05 Besleme Giriş Katı<br/>· MLC-06 HV Üretimi ve Işın Modülasyonu<br/>· MLC-09 Arıza Algılama ve Koruma Kesmesi"]
-  n_MPC_05["<b>MPC-05</b> Kontrol Kartı<br/><i>Elektronik kart</i><br/>· MLC-07 Kontrol ve Sıralama<br/>· MLC-08 Emisyon Emniyeti (donanım)<br/>· MLC-09 Arıza Algılama ve Koruma Kesmesi<br/>· MLC-10 İzleme ve BIT"]
-  n_MPC_06["<b>MPC-06</b> MPM Yazılımı<br/><i>Yazılım konfigürasyon kalemi (YKK,<br/>İng. CSCI) — MPC-05 Kontrol<br/>Kartı'nda çalışır</i><br/>· MLC-07 Kontrol ve Sıralama<br/>· MLC-10 İzleme ve BIT"]
-  n_MPC_07["<b>MPC-07</b> Şasi ve Termal Yapı<br/><i>Yapısal</i><br/>· MLC-11 Termal ve Yapısal"]
-  n_MPC_01 ~~~ n_MPC_03
-  n_MPC_03 ~~~ n_MPC_05
-  n_MPC_05 ~~~ n_MPC_07
-  n_MPC_02 ~~~ n_MPC_04
-  n_MPC_04 ~~~ n_MPC_06
-```
+| Fiziksel bileşen | Ad | Tip | Gerçeklediği mantıksal bileşenler |
+|---|---|---|---|
+| MPC-01 | SSPA Sürücü Modülü (giriş katı + sürücü) | Elektronik kart + RF modül | MLC-01, MLC-02 |
+| MPC-02 | Konvansiyonel TWT (≈ 410 W, tek tüp, TBR) | RF yükselteç tüpü (6–18 GHz helis TWT, konvansiyonel) | MLC-03 |
+| MPC-03 | Çıkış Katı | RF montaj grubu (LPF + kuplör + dedektörler + çıkış konnektörü) | MLC-04 |
+| MPC-04 | EPC (elektronik güç kaynağı) | Güç kaynağı: giriş/LV bölümü (elektronik kart) + HV bölümü (kapsüllü) | MLC-05, MLC-06, MLC-09 (HV kesme) |
+| MPC-05 | Kontrol Kartı | Elektronik kart | MLC-07, MLC-08 (ayrı donanım lojiği), MLC-09, MLC-10 |
+| MPC-06 | MPM Yazılımı | Yazılım konfigürasyon kalemi (YKK; İng. CSCI) — MPC-05 Kontrol Kartı'nda çalışır | MLC-07, MLC-10 (yazılım kısmı) |
+| MPC-07 | Şasi ve Termal Yapı | Yapısal | MLC-11 |
 
 #### 7.3.3 MPM konfigürasyon ağacı (J2)
 
-Alt bileşenler (konfigürasyon parçaları) aşağıdaki tabloda, fiziksel bileşen sırasıyla.
-
-```mermaid
-flowchart LR
-  kok(["<b>MPM (PC-03)</b>"])
-  n_MPC_01["<b>MPC-01</b><br/>SSPA Sürücü Modülü<br/><i>8 alt bileşen</i>"]
-  kok --> n_MPC_01
-  n_MPC_02["<b>MPC-02</b><br/>Konvansiyonel TWT<br/><i>8 alt bileşen</i>"]
-  kok --> n_MPC_02
-  n_MPC_03["<b>MPC-03</b><br/>Çıkış Katı<br/><i>5 alt bileşen</i>"]
-  kok --> n_MPC_03
-  n_MPC_04["<b>MPC-04</b><br/>EPC<br/><i>15 alt bileşen</i>"]
-  kok --> n_MPC_04
-  n_MPC_05["<b>MPC-05</b><br/>Kontrol Kartı<br/><i>8 alt bileşen</i>"]
-  kok --> n_MPC_05
-  n_MPC_06["<b>MPC-06</b><br/>MPM Yazılımı<br/><i>5 alt bileşen</i>"]
-  kok --> n_MPC_06
-  n_MPC_07["<b>MPC-07</b><br/>Şasi ve Termal Yapı<br/><i>7 alt bileşen</i>"]
-  kok --> n_MPC_07
-```
-
 | Fiziksel bileşen | Alt bileşen | Ad | İşlev | Kritik parametre |
 |---|---|---|---|---|
-| MPC-01 | SC-SSPA-01 | Giriş eşleme ve sınırlayıcı (limiter) | Giriş uyumu, aşırı giriş koruması | VSWR, hasar seviyesi |
-| MPC-01 | SC-SSPA-02 | PIN RF anahtarı | Blanking (sürücü tarafı) | İzolasyon, anahtarlama süresi |
-| MPC-01 | SC-SSPA-03 | Sabit eğimli eşitleyici | TWT sürüş eğiminin telafisi | Eğim, artık dalgalanma |
-| MPC-01 | SC-SSPA-04 | Kalibre VGA (değişken zayıflatıcı + dedektör) | Giriş seviyesi ve kazanç dağılımı telafisi | Aralık, oturma süresi |
-| MPC-01 | SC-SSPA-05 | Kazanç katları (GaAs/GaN MMIC) | Ön yükseltme | Kazanç, Psat, doğrusallık |
-| MPC-01 | SC-SSPA-06 | Bias ve sıralama devresi | Gate-önce-drain sıralaması, inhibit ile bias kesme | Kesme süresi, bastırma |
-| MPC-01 | SC-SSPA-07 | Bant kenarı filtreleri | Bant dışı kazanç düşüşü | Bastırma |
-| MPC-01 | SC-SSPA-08 | RF muhafaza | Ekranlama, ısıl bağ | Kavite rezonansı |
-| MPC-02 | SC-TWT-01 | Elektron tabancası (katot, ısıtıcı, shadow grid, anot) | Işın üretimi ve modülasyonu | Katot akım yoğunluğu, grid kesim gerilimi, Cgk |
-| MPC-02 | SC-TWT-02 | Yavaş dalga yapısı (helix, destek çubukları, sever/zayıflatıcı) | Kazanç, bant, harmonik bastırma, kararlılık | Kazanç, 2. harmonik, faz itmesi, AM/PM |
-| MPC-02 | SC-TWT-03 | PPM odaklama yığını | Işın odaklama | Helix intercept akımı, titreşim duyarlılığı |
-| MPC-02 | SC-TWT-04 | RF giriş/çıkış geçişleri ve vakum pencereleri | Eşleme, güç taşıma | VSWR, güç kapasitesi |
-| MPC-02 | SC-TWT-05 | 4 kademeli çökertilmiş kolektör (MDC) | Verim (enerji geri kazanımı), ısı atımı | Toplam verim, kolektör ısısı |
-| MPC-02 | SC-TWT-06 | Vakum zarfı, getter / iyon pompası | Vakum ömrü | Raf ve çalışma ömrü |
-| MPC-02 | SC-TWT-07 | HV uçları ve kapsülleme | Yüksek irtifada yalıtım | Kısmi deşarj |
-| MPC-02 | SC-TWT-08 | Isıl/mekanik taban (kolektör ısıl arayüzü, montaj) | Isı yolu, mekanik dayanım | Isıl direnç, rezonans |
-| MPC-03 | SC-OUT-01 | Çift yönlü kuplör | İleri/yansıyan güç örnekleme | Yönlülük, kayıp |
-| MPC-03 | SC-OUT-02 | İleri/yansıyan güç dedektörleri | Koruma ve telemetri | Dinamik aralık, sıcaklık kararlılığı |
-| MPC-03 | SC-OUT-03 | Sabit 18,5 GHz yüksek güç LPF | Bant dışı harmonik bastırma | Bastırma, kayıp, güç |
-| MPC-03 | SC-OUT-04 | Yüksek güç çıkış konnektörü / geçiş | Dış RF arayüzü | Güç kapasitesi, irtifada RF delinmesi |
-| MPC-03 | SC-OUT-05 | Isıl bağ elemanları | Kayıp ısısının tabana iletimi | Isıl direnç |
-| MPC-04 | SC-EPC-01 | HV inverter (sabit frekans, senkron) | DC baradan HV üretimi | Verim, anahtarlama frekansı |
-| MPC-04 | SC-EPC-02 | HV trafo ve doğrultucu/çarpıcı yığınları (katot + 4 kolektör) | Gerilim kademeleri | Yalıtım, kayıp |
-| MPC-04 | SC-EPC-03 | Katot regülatörü ve çıkış filtresi | Regülasyon, dalgalanma, droop, ark enerjisi sınırı | Dalgalanma, çıkış kapasitesi |
-| MPC-04 | SC-EPC-04 | Isıtıcı beslemesi (katot potansiyelinde yüzen) | Katot ısıtma | Regülasyon, ani akım, izolasyon |
-| MPC-04 | SC-EPC-05 | Grid modülatörü (yüzen deck, izole tetik) | Işın açma/kesme | Yükselme/düşme süresi, fail-safe kesim |
-| MPC-04 | SC-EPC-06 | Koruma ve algılama (helix akım sensörü, ark algılama, HV kesme) | Hızlı koruma | Algılama süresi, doğruluk |
-| MPC-04 | SC-EPC-07 | Bleeder ağları (2 bağımsız yol) | HV deşarjı | Deşarj süresi |
-| MPC-04 | SC-EPC-08 | HV kapsülleme ve yalıtım | Yüksek irtifada yalıtım | Kısmi deşarj, creepage |
-| MPC-04 | SC-EPC-09 | Telemetri bölücüleri (Vk, kolektör akımları) | İzleme | Doğruluk |
-| MPC-04 | SC-LV-01 | EMI filtresi (diferansiyel + ortak mod) | İletim EMC'si | Bastırma, seri kayıp |
-| MPC-04 | SC-LV-02 | İnrush sınırlayıcı ve giriş korumaları | Ani akım, ters polarite, aşırı gerilim | Akım sınırı, seri direnç |
-| MPC-04 | SC-LV-03 | Hold-up kondansatör bankı | Kesintide kontrol beslemesi | Kullanılabilir enerji |
-| MPC-04 | SC-LV-04 | DC bara (MPC-04 besleme yolu) | EPC HV'ye güç aktarımı | Kayıp |
-| MPC-04 | SC-LV-05 | LV DC/DC dönüştürücüler | SSPA drain/gate, kontrol beslemeleri | Verim, dalgalanma |
-| MPC-04 | SC-LV-06 | Senkronizasyon saati | Tüm dönüştürücülerin ortak frekansı | Frekans, faz |
-| MPC-05 | SC-CTL-01 | MCU/FPGA | Mod kontrolü, zaman kritik tetik yolu | Gecikme |
-| MPC-05 | SC-CTL-02 | RS-422 alıcı-verici | RWR-GY haberleşmesi | Hız, yalıtım |
-| MPC-05 | SC-CTL-03 | Ayrık giriş arabirimleri | TX, blanking, EMCON, WoW, sahte yük | Gecikme, gürültü bağışıklığı |
-| MPC-05 | SC-CTL-04 | Programlanamaz inhibit lojiği | Emisyon emniyeti (yazılımdan bağımsız) | Gecikme, fail-safe |
-| MPC-05 | SC-CTL-05 | Donanım koruma karşılaştırıcıları | Helix akımı, yansıyan güç, aşırı sıcaklık | Algılama süresi |
-| MPC-05 | SC-CTL-06 | ADC ve ölçüm ön katı | Telemetri ölçümü | Örnekleme hızı, çözünürlük |
-| MPC-05 | SC-CTL-07 | Kalıcı bellek ve zaman sayacı | Arıza kaydı, çalışma saati | Kapasite, saklama süresi |
-| MPC-05 | SC-CTL-08 | Bağımsız watchdog | Yazılım askıda kalma tespiti | Zaman aşımı |
-| MPC-06 | SC-SW-01 | Mod/sıralama yöneticisi | Durum makinesi, ısınma ve HV sıralaması | Geçiş süreleri |
-| MPC-06 | SC-SW-02 | BIT yöneticisi | PBIT/CBIT/IBIT | Süre, kapsama |
-| MPC-06 | SC-SW-03 | Koruma yöneticisi | Yeniden deneme, foldback, kilitleme | Eşikler |
-| MPC-06 | SC-SW-04 | Telemetri ve haberleşme | RWR-GY protokolü | Gecikme, hız |
-| MPC-06 | SC-SW-05 | Arıza kaydı | Olay günlüğü | Güç kaybına dayanıklı yazma |
-| MPC-07 | SC-CHS-01 | Taban / soğuk plaka | Isı yolu, ana yapı | Isıl direnç, doğal frekans |
-| MPC-07 | SC-CHS-02 | Kapak ve EMI contası | Ekranlama | Ekranlama etkinliği |
-| MPC-07 | SC-CHS-03 | X-ışını zırhı | Personel emniyeti | Doz |
-| MPC-07 | SC-CHS-04 | Konnektör paneli (filtreli) | Dış arayüzler | Filtreleme, kör geçme |
-| MPC-07 | SC-CHS-05 | İç kablaj (RF, HV, tetik) | Bileşenler arası bağlantı | Gecikme eşleme, creepage |
-| MPC-07 | SC-CHS-06 | Montaj elemanları | LRU sök-tak, titreşim/şok dayanımı | Sök-tak süresi |
-| MPC-07 | SC-CHS-07 | Sıcaklık sensörleri (2 adet) | Taban sıcaklığı | Doğruluk |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-01 | Giriş eşleme ve sınırlayıcı (limiter) | Giriş uyumu, aşırı giriş koruması | VSWR, hasar seviyesi |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-02 | PIN RF anahtarı | Blanking (sürücü tarafı) | İzolasyon, anahtarlama süresi |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-03 | Sabit eğimli eşitleyici | TWT sürüş eğiminin telafisi | Eğim, artık dalgalanma |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-04 | Kalibre VGA (değişken zayıflatıcı + dedektör) | Giriş seviyesi ve kazanç dağılımı telafisi | Aralık, oturma süresi |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-05 | Kazanç katları (GaAs/GaN MMIC) | Ön yükseltme | Kazanç, Psat, doğrusallık |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-06 | Bias ve sıralama devresi | Gate-önce-drain sıralaması, inhibit ile bias kesme | Kesme süresi, bastırma |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-07 | Bant kenarı filtreleri | Bant dışı kazanç düşüşü | Bastırma |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-08 | RF muhafaza | Ekranlama, ısıl bağ | Kavite rezonansı |
+| MPC-02 Konvansiyonel TWT | SC-TWT-01 | Elektron tabancası (katot, ısıtıcı, shadow grid, anot) | Işın üretimi ve modülasyonu | Katot akım yoğunluğu, grid kesim gerilimi, Cgk |
+| MPC-02 Konvansiyonel TWT | SC-TWT-02 | Yavaş dalga yapısı (helix, destek çubukları, sever/zayıflatıcı) | Kazanç, bant, harmonik bastırma, kararlılık | Kazanç, 2. harmonik, faz itmesi, AM/PM |
+| MPC-02 Konvansiyonel TWT | SC-TWT-03 | PPM odaklama yığını | Işın odaklama | Helix intercept akımı, titreşim duyarlılığı |
+| MPC-02 Konvansiyonel TWT | SC-TWT-04 | RF giriş/çıkış geçişleri ve vakum pencereleri | Eşleme, güç taşıma | VSWR, güç kapasitesi |
+| MPC-02 Konvansiyonel TWT | SC-TWT-05 | 4 kademeli çökertilmiş kolektör (MDC) | Verim (enerji geri kazanımı), ısı atımı | Toplam verim, kolektör ısısı |
+| MPC-02 Konvansiyonel TWT | SC-TWT-06 | Vakum zarfı, getter / iyon pompası | Vakum ömrü | Raf ve çalışma ömrü |
+| MPC-02 Konvansiyonel TWT | SC-TWT-07 | HV uçları ve kapsülleme | Yüksek irtifada yalıtım | Kısmi deşarj |
+| MPC-02 Konvansiyonel TWT | SC-TWT-08 | Isıl/mekanik taban (kolektör ısıl arayüzü, montaj) | Isı yolu, mekanik dayanım | Isıl direnç, rezonans |
+| MPC-03 Çıkış Katı | SC-OUT-01 | Çift yönlü kuplör | İleri/yansıyan güç örnekleme | Yönlülük, kayıp |
+| MPC-03 Çıkış Katı | SC-OUT-02 | İleri/yansıyan güç dedektörleri | Koruma ve telemetri | Dinamik aralık, sıcaklık kararlılığı |
+| MPC-03 Çıkış Katı | SC-OUT-03 | Sabit 18,5 GHz yüksek güç LPF | Bant dışı harmonik bastırma | Bastırma, kayıp, güç |
+| MPC-03 Çıkış Katı | SC-OUT-04 | Yüksek güç çıkış konnektörü / geçiş | Dış RF arayüzü | Güç kapasitesi, irtifada RF delinmesi |
+| MPC-03 Çıkış Katı | SC-OUT-05 | Isıl bağ elemanları | Kayıp ısısının tabana iletimi | Isıl direnç |
+| MPC-04 EPC | SC-EPC-01 | HV inverter (sabit frekans, senkron) | DC baradan HV üretimi | Verim, anahtarlama frekansı |
+| MPC-04 EPC | SC-EPC-02 | HV trafo ve doğrultucu/çarpıcı yığınları (katot + 4 kolektör) | Gerilim kademeleri | Yalıtım, kayıp |
+| MPC-04 EPC | SC-EPC-03 | Katot regülatörü ve çıkış filtresi | Regülasyon, dalgalanma, droop, ark enerjisi sınırı | Dalgalanma, çıkış kapasitesi |
+| MPC-04 EPC | SC-EPC-04 | Isıtıcı beslemesi (katot potansiyelinde yüzen) | Katot ısıtma | Regülasyon, ani akım, izolasyon |
+| MPC-04 EPC | SC-EPC-05 | Grid modülatörü (yüzen deck, izole tetik) | Işın açma/kesme | Yükselme/düşme süresi, fail-safe kesim |
+| MPC-04 EPC | SC-EPC-06 | Koruma ve algılama (helix akım sensörü, ark algılama, HV kesme) | Hızlı koruma | Algılama süresi, doğruluk |
+| MPC-04 EPC | SC-EPC-07 | Bleeder ağları (2 bağımsız yol) | HV deşarjı | Deşarj süresi |
+| MPC-04 EPC | SC-EPC-08 | HV kapsülleme ve yalıtım | Yüksek irtifada yalıtım | Kısmi deşarj, creepage |
+| MPC-04 EPC | SC-EPC-09 | Telemetri bölücüleri (Vk, kolektör akımları) | İzleme | Doğruluk |
+| MPC-04 EPC | SC-LV-01 | EMI filtresi (diferansiyel + ortak mod) | İletim EMC'si | Bastırma, seri kayıp |
+| MPC-04 EPC | SC-LV-02 | İnrush sınırlayıcı ve giriş korumaları | Ani akım, ters polarite, aşırı gerilim | Akım sınırı, seri direnç |
+| MPC-04 EPC | SC-LV-03 | Hold-up kondansatör bankı | Kesintide kontrol beslemesi | Kullanılabilir enerji |
+| MPC-04 EPC | SC-LV-04 | DC bara (MPC-04 besleme yolu) | EPC HV'ye güç aktarımı | Kayıp |
+| MPC-04 EPC | SC-LV-05 | LV DC/DC dönüştürücüler | SSPA drain/gate, kontrol beslemeleri | Verim, dalgalanma |
+| MPC-04 EPC | SC-LV-06 | Senkronizasyon saati | Tüm dönüştürücülerin ortak frekansı | Frekans, faz |
+| MPC-05 Kontrol Kartı | SC-CTL-01 | MCU/FPGA | Mod kontrolü, zaman kritik tetik yolu | Gecikme |
+| MPC-05 Kontrol Kartı | SC-CTL-02 | RS-422 alıcı-verici | RWR-GY haberleşmesi | Hız, yalıtım |
+| MPC-05 Kontrol Kartı | SC-CTL-03 | Ayrık giriş arabirimleri | TX, blanking, EMCON, WoW, sahte yük | Gecikme, gürültü bağışıklığı |
+| MPC-05 Kontrol Kartı | SC-CTL-04 | Programlanamaz inhibit lojiği | Emisyon emniyeti (yazılımdan bağımsız) | Gecikme, fail-safe |
+| MPC-05 Kontrol Kartı | SC-CTL-05 | Donanım koruma karşılaştırıcıları | Helix akımı, yansıyan güç, aşırı sıcaklık | Algılama süresi |
+| MPC-05 Kontrol Kartı | SC-CTL-06 | ADC ve ölçüm ön katı | Telemetri ölçümü | Örnekleme hızı, çözünürlük |
+| MPC-05 Kontrol Kartı | SC-CTL-07 | Kalıcı bellek ve zaman sayacı | Arıza kaydı, çalışma saati | Kapasite, saklama süresi |
+| MPC-05 Kontrol Kartı | SC-CTL-08 | Bağımsız watchdog | Yazılım askıda kalma tespiti | Zaman aşımı |
+| MPC-06 MPM Yazılımı | SC-SW-01 | Mod/sıralama yöneticisi | Durum makinesi, ısınma ve HV sıralaması | Geçiş süreleri |
+| MPC-06 MPM Yazılımı | SC-SW-02 | BIT yöneticisi | PBIT/CBIT/IBIT | Süre, kapsama |
+| MPC-06 MPM Yazılımı | SC-SW-03 | Koruma yöneticisi | Yeniden deneme, foldback, kilitleme | Eşikler |
+| MPC-06 MPM Yazılımı | SC-SW-04 | Telemetri ve haberleşme | RWR-GY protokolü | Gecikme, hız |
+| MPC-06 MPM Yazılımı | SC-SW-05 | Arıza kaydı | Olay günlüğü | Güç kaybına dayanıklı yazma |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-01 | Taban / soğuk plaka | Isı yolu, ana yapı | Isıl direnç, doğal frekans |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-02 | Kapak ve EMI contası | Ekranlama | Ekranlama etkinliği |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-03 | X-ışını zırhı | Personel emniyeti | Doz |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-04 | Konnektör paneli (filtreli) | Dış arayüzler | Filtreleme, kör geçme |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-05 | İç kablaj (RF, HV, tetik) | Bileşenler arası bağlantı | Gecikme eşleme, creepage |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-06 | Montaj elemanları | LRU sök-tak, titreşim/şok dayanımı | Sök-tak süresi |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-07 | Sıcaklık sensörleri (2 adet) | Taban sıcaklığı | Doğruluk |
 
 #### 7.3.x Model fark tablosu (J2 − J0)
 
@@ -341,103 +287,76 @@ flowchart TB
 
 MPM fiziksel yapısı tabandan farklı (yükselteç sınıfı).
 
-```mermaid
-flowchart TB
-  n_MPC_01["<b>MPC-01</b> SSPA Sürücü Modülü<br/><i>Elektronik kart + RF modül</i><br/>· MLC-01 RF Giriş Katı<br/>· MLC-02 Sürücü Yükselteç"]
-  n_MPC_02["<b>MPC-02</b> Konvansiyonel TWT<br/><i>RF yükselteç tüpü (6–18 GHz helis<br/>TWT, konvansiyonel)</i><br/>· MLC-03 TWT Yükselteç"]
-  n_MPC_03["<b>MPC-03</b> Çıkış Katı<br/><i>RF montaj grubu (LPF + kuplör +<br/>dedektörler + çıkış konnektörü)</i><br/>· MLC-04 Çıkış Katı"]
-  n_MPC_04["<b>MPC-04</b> EPC<br/><i>Güç kaynağı: giriş/LV bölümü<br/>(elektronik kart) + HV bölümü<br/>(kapsüllü)</i><br/>· MLC-05 Besleme Giriş Katı<br/>· MLC-06 HV Üretimi ve Işın Modülasyonu<br/>· MLC-09 Arıza Algılama ve Koruma Kesmesi"]
-  n_MPC_05["<b>MPC-05</b> Kontrol Kartı<br/><i>Elektronik kart</i><br/>· MLC-07 Kontrol ve Sıralama<br/>· MLC-08 Emisyon Emniyeti (donanım)<br/>· MLC-09 Arıza Algılama ve Koruma Kesmesi<br/>· MLC-10 İzleme ve BIT"]
-  n_MPC_06["<b>MPC-06</b> MPM Yazılımı<br/><i>Yazılım konfigürasyon kalemi (YKK,<br/>İng. CSCI) — MPC-05 Kontrol<br/>Kartı'nda çalışır</i><br/>· MLC-07 Kontrol ve Sıralama<br/>· MLC-10 İzleme ve BIT"]
-  n_MPC_07["<b>MPC-07</b> Şasi ve Termal Yapı<br/><i>Yapısal</i><br/>· MLC-11 Termal ve Yapısal"]
-  n_MPC_01 ~~~ n_MPC_03
-  n_MPC_03 ~~~ n_MPC_05
-  n_MPC_05 ~~~ n_MPC_07
-  n_MPC_02 ~~~ n_MPC_04
-  n_MPC_04 ~~~ n_MPC_06
-```
+| Fiziksel bileşen | Ad | Tip | Gerçeklediği mantıksal bileşenler |
+|---|---|---|---|
+| MPC-01 | SSPA Sürücü Modülü (giriş katı + sürücü) | Elektronik kart + RF modül | MLC-01, MLC-02 |
+| MPC-02 | Konvansiyonel TWT (≈ 398 W, tek tüp, TBR) | RF yükselteç tüpü (6–18 GHz helis TWT, konvansiyonel) | MLC-03 |
+| MPC-03 | Çıkış Katı | RF montaj grubu (LPF + kuplör + dedektörler + çıkış konnektörü) | MLC-04 |
+| MPC-04 | EPC (elektronik güç kaynağı) | Güç kaynağı: giriş/LV bölümü (elektronik kart) + HV bölümü (kapsüllü) | MLC-05, MLC-06, MLC-09 (HV kesme) |
+| MPC-05 | Kontrol Kartı | Elektronik kart | MLC-07, MLC-08 (ayrı donanım lojiği), MLC-09, MLC-10 |
+| MPC-06 | MPM Yazılımı | Yazılım konfigürasyon kalemi (YKK; İng. CSCI) — MPC-05 Kontrol Kartı'nda çalışır | MLC-07, MLC-10 (yazılım kısmı) |
+| MPC-07 | Şasi ve Termal Yapı | Yapısal | MLC-11 |
 
 #### 7.4.3 MPM konfigürasyon ağacı (J3)
 
-Alt bileşenler (konfigürasyon parçaları) aşağıdaki tabloda, fiziksel bileşen sırasıyla.
-
-```mermaid
-flowchart LR
-  kok(["<b>MPM (PC-03)</b>"])
-  n_MPC_01["<b>MPC-01</b><br/>SSPA Sürücü Modülü<br/><i>8 alt bileşen</i>"]
-  kok --> n_MPC_01
-  n_MPC_02["<b>MPC-02</b><br/>Konvansiyonel TWT<br/><i>8 alt bileşen</i>"]
-  kok --> n_MPC_02
-  n_MPC_03["<b>MPC-03</b><br/>Çıkış Katı<br/><i>5 alt bileşen</i>"]
-  kok --> n_MPC_03
-  n_MPC_04["<b>MPC-04</b><br/>EPC<br/><i>15 alt bileşen</i>"]
-  kok --> n_MPC_04
-  n_MPC_05["<b>MPC-05</b><br/>Kontrol Kartı<br/><i>8 alt bileşen</i>"]
-  kok --> n_MPC_05
-  n_MPC_06["<b>MPC-06</b><br/>MPM Yazılımı<br/><i>5 alt bileşen</i>"]
-  kok --> n_MPC_06
-  n_MPC_07["<b>MPC-07</b><br/>Şasi ve Termal Yapı<br/><i>7 alt bileşen</i>"]
-  kok --> n_MPC_07
-```
-
 | Fiziksel bileşen | Alt bileşen | Ad | İşlev | Kritik parametre |
 |---|---|---|---|---|
-| MPC-01 | SC-SSPA-01 | Giriş eşleme ve sınırlayıcı (limiter) | Giriş uyumu, aşırı giriş koruması | VSWR, hasar seviyesi |
-| MPC-01 | SC-SSPA-02 | PIN RF anahtarı | Blanking (sürücü tarafı) | İzolasyon, anahtarlama süresi |
-| MPC-01 | SC-SSPA-03 | Sabit eğimli eşitleyici | TWT sürüş eğiminin telafisi | Eğim, artık dalgalanma |
-| MPC-01 | SC-SSPA-04 | Kalibre VGA (değişken zayıflatıcı + dedektör) | Giriş seviyesi ve kazanç dağılımı telafisi | Aralık, oturma süresi |
-| MPC-01 | SC-SSPA-05 | Kazanç katları (GaAs/GaN MMIC) | Ön yükseltme | Kazanç, Psat, doğrusallık |
-| MPC-01 | SC-SSPA-06 | Bias ve sıralama devresi | Gate-önce-drain sıralaması, inhibit ile bias kesme | Kesme süresi, bastırma |
-| MPC-01 | SC-SSPA-07 | Bant kenarı filtreleri | Bant dışı kazanç düşüşü | Bastırma |
-| MPC-01 | SC-SSPA-08 | RF muhafaza | Ekranlama, ısıl bağ | Kavite rezonansı |
-| MPC-02 | SC-TWT-01 | Elektron tabancası (katot, ısıtıcı, shadow grid, anot) | Işın üretimi ve modülasyonu | Katot akım yoğunluğu, grid kesim gerilimi, Cgk |
-| MPC-02 | SC-TWT-02 | Yavaş dalga yapısı (helix, destek çubukları, sever/zayıflatıcı) | Kazanç, bant, harmonik bastırma, kararlılık | Kazanç, 2. harmonik, faz itmesi, AM/PM |
-| MPC-02 | SC-TWT-03 | PPM odaklama yığını | Işın odaklama | Helix intercept akımı, titreşim duyarlılığı |
-| MPC-02 | SC-TWT-04 | RF giriş/çıkış geçişleri ve vakum pencereleri | Eşleme, güç taşıma | VSWR, güç kapasitesi |
-| MPC-02 | SC-TWT-05 | 4 kademeli çökertilmiş kolektör (MDC) | Verim (enerji geri kazanımı), ısı atımı | Toplam verim, kolektör ısısı |
-| MPC-02 | SC-TWT-06 | Vakum zarfı, getter / iyon pompası | Vakum ömrü | Raf ve çalışma ömrü |
-| MPC-02 | SC-TWT-07 | HV uçları ve kapsülleme | Yüksek irtifada yalıtım | Kısmi deşarj |
-| MPC-02 | SC-TWT-08 | Isıl/mekanik taban (kolektör ısıl arayüzü, montaj) | Isı yolu, mekanik dayanım | Isıl direnç, rezonans |
-| MPC-03 | SC-OUT-01 | Çift yönlü kuplör | İleri/yansıyan güç örnekleme | Yönlülük, kayıp |
-| MPC-03 | SC-OUT-02 | İleri/yansıyan güç dedektörleri | Koruma ve telemetri | Dinamik aralık, sıcaklık kararlılığı |
-| MPC-03 | SC-OUT-03 | Sabit 18,5 GHz yüksek güç LPF | Bant dışı harmonik bastırma | Bastırma, kayıp, güç |
-| MPC-03 | SC-OUT-04 | Yüksek güç çıkış konnektörü / geçiş | Dış RF arayüzü | Güç kapasitesi, irtifada RF delinmesi |
-| MPC-03 | SC-OUT-05 | Isıl bağ elemanları | Kayıp ısısının tabana iletimi | Isıl direnç |
-| MPC-04 | SC-EPC-01 | HV inverter (sabit frekans, senkron) | DC baradan HV üretimi | Verim, anahtarlama frekansı |
-| MPC-04 | SC-EPC-02 | HV trafo ve doğrultucu/çarpıcı yığınları (katot + 4 kolektör) | Gerilim kademeleri | Yalıtım, kayıp |
-| MPC-04 | SC-EPC-03 | Katot regülatörü ve çıkış filtresi | Regülasyon, dalgalanma, droop, ark enerjisi sınırı | Dalgalanma, çıkış kapasitesi |
-| MPC-04 | SC-EPC-04 | Isıtıcı beslemesi (katot potansiyelinde yüzen) | Katot ısıtma | Regülasyon, ani akım, izolasyon |
-| MPC-04 | SC-EPC-05 | Grid modülatörü (yüzen deck, izole tetik) | Işın açma/kesme | Yükselme/düşme süresi, fail-safe kesim |
-| MPC-04 | SC-EPC-06 | Koruma ve algılama (helix akım sensörü, ark algılama, HV kesme) | Hızlı koruma | Algılama süresi, doğruluk |
-| MPC-04 | SC-EPC-07 | Bleeder ağları (2 bağımsız yol) | HV deşarjı | Deşarj süresi |
-| MPC-04 | SC-EPC-08 | HV kapsülleme ve yalıtım | Yüksek irtifada yalıtım | Kısmi deşarj, creepage |
-| MPC-04 | SC-EPC-09 | Telemetri bölücüleri (Vk, kolektör akımları) | İzleme | Doğruluk |
-| MPC-04 | SC-LV-01 | EMI filtresi (diferansiyel + ortak mod) | İletim EMC'si | Bastırma, seri kayıp |
-| MPC-04 | SC-LV-02 | İnrush sınırlayıcı ve giriş korumaları | Ani akım, ters polarite, aşırı gerilim | Akım sınırı, seri direnç |
-| MPC-04 | SC-LV-03 | Hold-up kondansatör bankı | Kesintide kontrol beslemesi | Kullanılabilir enerji |
-| MPC-04 | SC-LV-04 | DC bara (MPC-04 besleme yolu) | EPC HV'ye güç aktarımı | Kayıp |
-| MPC-04 | SC-LV-05 | LV DC/DC dönüştürücüler | SSPA drain/gate, kontrol beslemeleri | Verim, dalgalanma |
-| MPC-04 | SC-LV-06 | Senkronizasyon saati | Tüm dönüştürücülerin ortak frekansı | Frekans, faz |
-| MPC-05 | SC-CTL-01 | MCU/FPGA | Mod kontrolü, zaman kritik tetik yolu | Gecikme |
-| MPC-05 | SC-CTL-02 | RS-422 alıcı-verici | RWR-GY haberleşmesi | Hız, yalıtım |
-| MPC-05 | SC-CTL-03 | Ayrık giriş arabirimleri | TX, blanking, EMCON, WoW, sahte yük | Gecikme, gürültü bağışıklığı |
-| MPC-05 | SC-CTL-04 | Programlanamaz inhibit lojiği | Emisyon emniyeti (yazılımdan bağımsız) | Gecikme, fail-safe |
-| MPC-05 | SC-CTL-05 | Donanım koruma karşılaştırıcıları | Helix akımı, yansıyan güç, aşırı sıcaklık | Algılama süresi |
-| MPC-05 | SC-CTL-06 | ADC ve ölçüm ön katı | Telemetri ölçümü | Örnekleme hızı, çözünürlük |
-| MPC-05 | SC-CTL-07 | Kalıcı bellek ve zaman sayacı | Arıza kaydı, çalışma saati | Kapasite, saklama süresi |
-| MPC-05 | SC-CTL-08 | Bağımsız watchdog | Yazılım askıda kalma tespiti | Zaman aşımı |
-| MPC-06 | SC-SW-01 | Mod/sıralama yöneticisi | Durum makinesi, ısınma ve HV sıralaması | Geçiş süreleri |
-| MPC-06 | SC-SW-02 | BIT yöneticisi | PBIT/CBIT/IBIT | Süre, kapsama |
-| MPC-06 | SC-SW-03 | Koruma yöneticisi | Yeniden deneme, foldback, kilitleme | Eşikler |
-| MPC-06 | SC-SW-04 | Telemetri ve haberleşme | RWR-GY protokolü | Gecikme, hız |
-| MPC-06 | SC-SW-05 | Arıza kaydı | Olay günlüğü | Güç kaybına dayanıklı yazma |
-| MPC-07 | SC-CHS-01 | Taban / soğuk plaka | Isı yolu, ana yapı | Isıl direnç, doğal frekans |
-| MPC-07 | SC-CHS-02 | Kapak ve EMI contası | Ekranlama | Ekranlama etkinliği |
-| MPC-07 | SC-CHS-03 | X-ışını zırhı | Personel emniyeti | Doz |
-| MPC-07 | SC-CHS-04 | Konnektör paneli (filtreli) | Dış arayüzler | Filtreleme, kör geçme |
-| MPC-07 | SC-CHS-05 | İç kablaj (RF, HV, tetik) | Bileşenler arası bağlantı | Gecikme eşleme, creepage |
-| MPC-07 | SC-CHS-06 | Montaj elemanları | LRU sök-tak, titreşim/şok dayanımı | Sök-tak süresi |
-| MPC-07 | SC-CHS-07 | Sıcaklık sensörleri (2 adet) | Taban sıcaklığı | Doğruluk |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-01 | Giriş eşleme ve sınırlayıcı (limiter) | Giriş uyumu, aşırı giriş koruması | VSWR, hasar seviyesi |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-02 | PIN RF anahtarı | Blanking (sürücü tarafı) | İzolasyon, anahtarlama süresi |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-03 | Sabit eğimli eşitleyici | TWT sürüş eğiminin telafisi | Eğim, artık dalgalanma |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-04 | Kalibre VGA (değişken zayıflatıcı + dedektör) | Giriş seviyesi ve kazanç dağılımı telafisi | Aralık, oturma süresi |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-05 | Kazanç katları (GaAs/GaN MMIC) | Ön yükseltme | Kazanç, Psat, doğrusallık |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-06 | Bias ve sıralama devresi | Gate-önce-drain sıralaması, inhibit ile bias kesme | Kesme süresi, bastırma |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-07 | Bant kenarı filtreleri | Bant dışı kazanç düşüşü | Bastırma |
+| MPC-01 SSPA Sürücü Modülü | SC-SSPA-08 | RF muhafaza | Ekranlama, ısıl bağ | Kavite rezonansı |
+| MPC-02 Konvansiyonel TWT | SC-TWT-01 | Elektron tabancası (katot, ısıtıcı, shadow grid, anot) | Işın üretimi ve modülasyonu | Katot akım yoğunluğu, grid kesim gerilimi, Cgk |
+| MPC-02 Konvansiyonel TWT | SC-TWT-02 | Yavaş dalga yapısı (helix, destek çubukları, sever/zayıflatıcı) | Kazanç, bant, harmonik bastırma, kararlılık | Kazanç, 2. harmonik, faz itmesi, AM/PM |
+| MPC-02 Konvansiyonel TWT | SC-TWT-03 | PPM odaklama yığını | Işın odaklama | Helix intercept akımı, titreşim duyarlılığı |
+| MPC-02 Konvansiyonel TWT | SC-TWT-04 | RF giriş/çıkış geçişleri ve vakum pencereleri | Eşleme, güç taşıma | VSWR, güç kapasitesi |
+| MPC-02 Konvansiyonel TWT | SC-TWT-05 | 4 kademeli çökertilmiş kolektör (MDC) | Verim (enerji geri kazanımı), ısı atımı | Toplam verim, kolektör ısısı |
+| MPC-02 Konvansiyonel TWT | SC-TWT-06 | Vakum zarfı, getter / iyon pompası | Vakum ömrü | Raf ve çalışma ömrü |
+| MPC-02 Konvansiyonel TWT | SC-TWT-07 | HV uçları ve kapsülleme | Yüksek irtifada yalıtım | Kısmi deşarj |
+| MPC-02 Konvansiyonel TWT | SC-TWT-08 | Isıl/mekanik taban (kolektör ısıl arayüzü, montaj) | Isı yolu, mekanik dayanım | Isıl direnç, rezonans |
+| MPC-03 Çıkış Katı | SC-OUT-01 | Çift yönlü kuplör | İleri/yansıyan güç örnekleme | Yönlülük, kayıp |
+| MPC-03 Çıkış Katı | SC-OUT-02 | İleri/yansıyan güç dedektörleri | Koruma ve telemetri | Dinamik aralık, sıcaklık kararlılığı |
+| MPC-03 Çıkış Katı | SC-OUT-03 | Sabit 18,5 GHz yüksek güç LPF | Bant dışı harmonik bastırma | Bastırma, kayıp, güç |
+| MPC-03 Çıkış Katı | SC-OUT-04 | Yüksek güç çıkış konnektörü / geçiş | Dış RF arayüzü | Güç kapasitesi, irtifada RF delinmesi |
+| MPC-03 Çıkış Katı | SC-OUT-05 | Isıl bağ elemanları | Kayıp ısısının tabana iletimi | Isıl direnç |
+| MPC-04 EPC | SC-EPC-01 | HV inverter (sabit frekans, senkron) | DC baradan HV üretimi | Verim, anahtarlama frekansı |
+| MPC-04 EPC | SC-EPC-02 | HV trafo ve doğrultucu/çarpıcı yığınları (katot + 4 kolektör) | Gerilim kademeleri | Yalıtım, kayıp |
+| MPC-04 EPC | SC-EPC-03 | Katot regülatörü ve çıkış filtresi | Regülasyon, dalgalanma, droop, ark enerjisi sınırı | Dalgalanma, çıkış kapasitesi |
+| MPC-04 EPC | SC-EPC-04 | Isıtıcı beslemesi (katot potansiyelinde yüzen) | Katot ısıtma | Regülasyon, ani akım, izolasyon |
+| MPC-04 EPC | SC-EPC-05 | Grid modülatörü (yüzen deck, izole tetik) | Işın açma/kesme | Yükselme/düşme süresi, fail-safe kesim |
+| MPC-04 EPC | SC-EPC-06 | Koruma ve algılama (helix akım sensörü, ark algılama, HV kesme) | Hızlı koruma | Algılama süresi, doğruluk |
+| MPC-04 EPC | SC-EPC-07 | Bleeder ağları (2 bağımsız yol) | HV deşarjı | Deşarj süresi |
+| MPC-04 EPC | SC-EPC-08 | HV kapsülleme ve yalıtım | Yüksek irtifada yalıtım | Kısmi deşarj, creepage |
+| MPC-04 EPC | SC-EPC-09 | Telemetri bölücüleri (Vk, kolektör akımları) | İzleme | Doğruluk |
+| MPC-04 EPC | SC-LV-01 | EMI filtresi (diferansiyel + ortak mod) | İletim EMC'si | Bastırma, seri kayıp |
+| MPC-04 EPC | SC-LV-02 | İnrush sınırlayıcı ve giriş korumaları | Ani akım, ters polarite, aşırı gerilim | Akım sınırı, seri direnç |
+| MPC-04 EPC | SC-LV-03 | Hold-up kondansatör bankı | Kesintide kontrol beslemesi | Kullanılabilir enerji |
+| MPC-04 EPC | SC-LV-04 | DC bara (MPC-04 besleme yolu) | EPC HV'ye güç aktarımı | Kayıp |
+| MPC-04 EPC | SC-LV-05 | LV DC/DC dönüştürücüler | SSPA drain/gate, kontrol beslemeleri | Verim, dalgalanma |
+| MPC-04 EPC | SC-LV-06 | Senkronizasyon saati | Tüm dönüştürücülerin ortak frekansı | Frekans, faz |
+| MPC-05 Kontrol Kartı | SC-CTL-01 | MCU/FPGA | Mod kontrolü, zaman kritik tetik yolu | Gecikme |
+| MPC-05 Kontrol Kartı | SC-CTL-02 | RS-422 alıcı-verici | RWR-GY haberleşmesi | Hız, yalıtım |
+| MPC-05 Kontrol Kartı | SC-CTL-03 | Ayrık giriş arabirimleri | TX, blanking, EMCON, WoW, sahte yük | Gecikme, gürültü bağışıklığı |
+| MPC-05 Kontrol Kartı | SC-CTL-04 | Programlanamaz inhibit lojiği | Emisyon emniyeti (yazılımdan bağımsız) | Gecikme, fail-safe |
+| MPC-05 Kontrol Kartı | SC-CTL-05 | Donanım koruma karşılaştırıcıları | Helix akımı, yansıyan güç, aşırı sıcaklık | Algılama süresi |
+| MPC-05 Kontrol Kartı | SC-CTL-06 | ADC ve ölçüm ön katı | Telemetri ölçümü | Örnekleme hızı, çözünürlük |
+| MPC-05 Kontrol Kartı | SC-CTL-07 | Kalıcı bellek ve zaman sayacı | Arıza kaydı, çalışma saati | Kapasite, saklama süresi |
+| MPC-05 Kontrol Kartı | SC-CTL-08 | Bağımsız watchdog | Yazılım askıda kalma tespiti | Zaman aşımı |
+| MPC-06 MPM Yazılımı | SC-SW-01 | Mod/sıralama yöneticisi | Durum makinesi, ısınma ve HV sıralaması | Geçiş süreleri |
+| MPC-06 MPM Yazılımı | SC-SW-02 | BIT yöneticisi | PBIT/CBIT/IBIT | Süre, kapsama |
+| MPC-06 MPM Yazılımı | SC-SW-03 | Koruma yöneticisi | Yeniden deneme, foldback, kilitleme | Eşikler |
+| MPC-06 MPM Yazılımı | SC-SW-04 | Telemetri ve haberleşme | RWR-GY protokolü | Gecikme, hız |
+| MPC-06 MPM Yazılımı | SC-SW-05 | Arıza kaydı | Olay günlüğü | Güç kaybına dayanıklı yazma |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-01 | Taban / soğuk plaka | Isı yolu, ana yapı | Isıl direnç, doğal frekans |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-02 | Kapak ve EMI contası | Ekranlama | Ekranlama etkinliği |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-03 | X-ışını zırhı | Personel emniyeti | Doz |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-04 | Konnektör paneli (filtreli) | Dış arayüzler | Filtreleme, kör geçme |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-05 | İç kablaj (RF, HV, tetik) | Bileşenler arası bağlantı | Gecikme eşleme, creepage |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-06 | Montaj elemanları | LRU sök-tak, titreşim/şok dayanımı | Sök-tak süresi |
+| MPC-07 Şasi ve Termal Yapı | SC-CHS-07 | Sıcaklık sensörleri (2 adet) | Taban sıcaklığı | Doğruluk |
 
 #### 7.4.x Model fark tablosu (J3 − J0)
 
