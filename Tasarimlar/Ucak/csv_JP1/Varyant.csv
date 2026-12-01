@@ -224,7 +224,7 @@ EHS-SA,toplu metin,±30° yatış zarfında → ±60° yatış zarfında (TBR) (
 EHS-SA,toplu deger,yatış ±30° → yatış ±60° (TBR) (1 satır)
 EHS-SA-013,not,AÇIK KARAR K-J-01 (Varyant JP1): İnsanlı jette YKİ veri bağı yerine kokpit kontrol arayüzü; insansız jette (UCAV) aynen kalır.
 EHS-SA-028,not,"AÇIK KARAR K-J-01 (Varyant JP1): Jet çevre profilinde (titreşim, sıcaklık) MTBF tahmini yeniden yapılmalı."
-EHS-SA-057,not,"AÇIK KARAR K-J-04 (Varyant JP1): Jet kurban alıcı listesi (ateş kontrol radarı, IFF, TACAN, veri bağı) platformla güncellenmeli."
+EHS-SA-057,not,"AÇIK KARAR K-J-04 (Varyant JP1): Jet eş-konumlu alıcı listesi (ateş kontrol radarı, IFF, TACAN, veri bağı) platformla güncellenmeli."
 MPM_Aktorler,toplu metin,MALE İHA güç bütçesi kısıtlı → Jet güç bütçesi (28 VDC; 115 VAC mevcut) (1 hücre)
 MPM_Aktorler,toplu metin,Pervaneli MALE titreşim spektrumu → Jet titreşim spektrumu (514.8 Kat. 12) ve 9 g ivme (1 hücre)
 OA_Varliklar,toplu metin,İHA'mız → uçağımız (jet) (1 hücre)
@@ -269,7 +269,7 @@ EHS-SA-013,kgerekce yeniden yazıldı,İnsansız platform: YKİ veri bağı kayb
 K-J-01,açık karar,Jet platformu ve ortam değerleri
 K-J-02,açık karar,Yüksek ivme ve titreşimde TWT
 K-J-03,açık karar,Jet pod soğutması ve sıcak ortam
-K-J-04,açık karar,Kurban alıcılar ve pod–platform izolasyonu (jet)
+K-J-04,açık karar,Eş-konumlu alıcılar ve pod–platform izolasyonu (jet)
 EHS-SA-003,deger yeniden yazıldı,Ön/arka koni ±9° (TBR); yanlar yok
 EHS-SA-003,metin yeniden yazıldı,"EH podu, burun (0°) ve kuyruk (180°) radomlarındaki iki TX anten ile ön ve arka konilerde, boresight etrafında azimut ve elevasyonda en az ±9° (TBR; 6 GHz'te ≈ "
 EHS-SA-003,not,"Varyant JP1: Kullanıcı kararı (2026-11-30): jete takılan pod; ön ve arkada 1'er TX anten, RWR MALE pod'daki gibi sınırlı (ön/arka sektör); JP1 = J1 anteni; pylo"

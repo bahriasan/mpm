@@ -3,7 +3,7 @@ MF-01,RF sinyali yükselt (6–18 GHz),Uyarıcı sinyalini gerekli çıkış gü
 MF-02,RF çıkışını sustur / serbest bırak,Hızlı RF on/off (blanking) ve EMCON hard-inhibit,"MLC-01, MLC-06, MLC-08","LF-06, LF-07","LC-05, LC-01 (komut)"
 MF-03,Besleme gücünü al ve iç gerilimleri üret,"28 VDC beslemeden ısıtıcı, katot, helis ve kolektör yüksek gerilimlerinin ve LV beslemelerin üretilmesi","MLC-05, MLC-06",LF-04 (besleme LF-09 arayüzünden),LC-03
 MF-04,Mod ve sıralamayı yönet,"Isınma, bekleme, TX, bozulmuş mod, bakım geçişleri",MLC-07,"LF-07 (komut), LF-04","LC-01 (komut), LC-03"
-MF-05,Kendini koru: arızayı algıla ve hızla kes,"Helix aşırı akım, ark, aşırı sıcaklık, yansıyan güç, düşük gerilim korumaları",MLC-09,"LF-04, LF-08","LC-03, LC-06"
+MF-05,Kendini koru: arızayı algıla ve hızla kes,"Helix aşırı akım, ark, aşırı sıcaklık, yansıyan güç, düşük gerilim korumaları. Amaç MPM donanımını korumaktır; yayın yetkisi değildir (yayın yetkisi MF-02 RF çıkışını sustur / serbest bırak → EH sistemi LF-06 yolundadır).",MLC-09,"LF-04 (yükseltecin güvenli çalışması; türetilmiş), LF-08 (arıza algılama ve bildirim)","LC-03, LC-06"
 MF-06,İzle ve BIT yap,"PBIT/CBIT/IBIT, telemetri ölçümü, arıza kaydı",MLC-10,LF-08,LC-06
 MF-07,Raporla,Durum/arıza/telemetrinin RWR-GY'ye iletilmesi,MLC-07,LF-08,LC-06
 MF-08,Isıyı at,Dağıtılan gücün soğutma ortamına iletilmesi,MLC-11,LF-10,LC-08

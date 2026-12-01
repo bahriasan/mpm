@@ -1,0 +1,95 @@
+﻿ID,Kaynak,Hedef,Tür,Akış,Yön
+SCI-01,ACT-01,SC-SSPA-01,RF,RF giriş (−60…+3 dBm),→
+SCI-02,SC-SSPA-01,SC-SSPA-02,RF,Sınırlanmış RF,→
+SCI-03,SC-SSPA-02,SC-SSPA-04,RF,Anahtarlanmış RF,→
+SCI-04,SC-SSPA-04,SC-SSPA-03,RF,Seviyesi ayarlı RF,→
+SCI-05,SC-SSPA-03,SC-SSPA-05,RF,Eğimi düzeltilmiş RF,→
+SCI-06,SC-SSPA-05,SC-SSPA-07,RF,Yükseltilmiş RF,→
+SCI-07,SC-SSPA-07,SC-TWT-04,RF,RF sürüş ≈ +12 dBm,→
+SCI-08,SC-SSPA-06,SC-SSPA-05,Güç,Gate/drain bias (gate önce),→
+SCI-09,SC-SSPA-04,SC-CTL-06,Ölçüm,Giriş seviyesi dedektörü,→
+SCI-10,SC-SSPA-08,SC-CHS-01,Isı,Muhafaza ısıl bağı,→
+SCI-11,SC-TWT-04,SC-TWT-02,RF,RF giriş (giriş penceresi),→
+SCI-12,SC-TWT-02,SC-TWT-04,RF,Yükseltilmiş RF (çıkış penceresi),→
+SCI-13,SC-TWT-04,SC-OUT-03,RF,Yüksek güç RF,→
+SCI-14,SC-TWT-07,SC-TWT-01,Güç,"Katot HV, ısıtıcı, grid",→
+SCI-15,SC-TWT-07,SC-TWT-05,Güç,Kolektör gerilimleri (4 kademe),→
+SCI-16,SC-TWT-01,SC-TWT-02,Işın,Elektron demeti,→
+SCI-17,SC-TWT-03,SC-TWT-02,Işın,Odaklama alanı,→
+SCI-18,SC-TWT-02,SC-TWT-05,Işın,Harcanmış demet,→
+SCI-19,SC-TWT-06,SC-TWT-02,Mekanik,Vakum,→
+SCI-20,SC-TWT-02,SC-EPC-06,Ölçüm,Helis akımı (dönüş yolu),→
+SCI-21,SC-TWT-05,SC-TWT-08,Isı,Kolektör ısısı,→
+SCI-22,SC-TWT-08,SC-CHS-01,Isı,Tüp ısısı,→
+SCI-23,SC-OUT-03,SC-OUT-01,RF,Süzülmüş RF,→
+SCI-24,SC-OUT-01,SC-OUT-04,RF,Çıkış RF,→
+SCI-25,SC-OUT-04,ACT-02,RF,RF çıkış (flanş); yansıyan güç geri döner,→
+SCI-26,SC-OUT-01,SC-OUT-02,RF,İleri / yansıyan örnek,→
+SCI-27,SC-OUT-02,SC-CTL-05,Ölçüm,Yansıyan güç (koruma),→
+SCI-28,SC-OUT-02,SC-CTL-06,Ölçüm,İleri ve yansıyan güç (telemetri),→
+SCI-29,SC-OUT-03,SC-OUT-05,Isı,LPF kaybı,→
+SCI-30,SC-OUT-05,SC-CHS-01,Isı,Çıkış katı ısısı,→
+SCI-31,ACT-03,SC-LV-01,Güç,28 VDC besleme,→
+SCI-32,SC-LV-01,SC-LV-02,Güç,Filtrelenmiş 28 VDC,→
+SCI-33,SC-LV-02,SC-LV-04,Güç,Korumalı 28 VDC,→
+SCI-34,SC-LV-04,SC-LV-03,Güç,Şarj,→
+SCI-35,SC-LV-03,SC-LV-05,Güç,Kesintide besleme (hold-up),→
+SCI-36,SC-LV-04,SC-LV-05,Güç,DC bara,→
+SCI-37,SC-LV-04,SC-EPC-01,Güç,DC bara (HV için),→
+SCI-38,SC-LV-05,SC-SSPA-06,Güç,SSPA drain/gate beslemeleri,→
+SCI-39,SC-LV-05,SC-CTL-01,Güç,Kontrol beslemeleri,→
+SCI-40,SC-LV-06,SC-LV-05,Kontrol,Senkron saat,→
+SCI-41,SC-LV-06,SC-EPC-01,Kontrol,Senkron saat,→
+SCI-42,SC-EPC-01,SC-EPC-02,Güç,Yüksek frekanslı AC,→
+SCI-43,SC-EPC-01,SC-EPC-04,Güç,Isıtıcı sargısı,→
+SCI-44,SC-EPC-02,SC-EPC-03,Güç,Ham katot HV,→
+SCI-45,SC-EPC-03,SC-TWT-07,Güç,Katot HV (≈ −6 kV),→
+SCI-46,SC-EPC-02,SC-TWT-07,Güç,Kolektör HV (4 kademe),→
+SCI-47,SC-EPC-04,SC-TWT-07,Güç,Isıtıcı (katot potansiyelinde),→
+SCI-48,SC-EPC-05,SC-TWT-07,Kontrol,Grid (ışın aç/kes),→
+SCI-49,SC-EPC-03,SC-EPC-07,Güç,HV deşarj yolu,→
+SCI-50,SC-EPC-08,SC-EPC-02,Mekanik,Kapsülleme / yalıtım,→
+SCI-51,SC-EPC-06,SC-EPC-01,Kontrol,Hızlı HV kesme,→
+SCI-52,SC-EPC-06,SC-CTL-05,Ölçüm,"Helis akımı, ark",→
+SCI-53,SC-EPC-02,SC-EPC-09,Ölçüm,Gerilim / akım örnekleri,→
+SCI-54,SC-EPC-09,SC-CTL-06,Ölçüm,"Vk, kolektör akımları",→
+SCI-55,SC-EPC-01,SC-CHS-01,Isı,Dönüştürücü kayıpları,→
+SCI-56,ACT-05,SC-CTL-02,Veri,RS-422 komut ↔ telemetri,↔
+SCI-57,SC-CTL-02,SC-CTL-01,Veri,Mesajlar,↔
+SCI-58,ACT-01,SC-CTL-03,Ayrık,Blanking (TTL),→
+SCI-59,ACT-06,SC-CTL-03,Ayrık,"EMCON, WoW, Master Arm",→
+SCI-60,SC-CTL-03,SC-CTL-01,Ayrık,"TX, blanking",→
+SCI-61,SC-CTL-03,SC-CTL-04,Ayrık,"EMCON, WoW",→
+SCI-62,SC-CTL-04,SC-SSPA-06,Kontrol,Donanım inhibiti: bias kesme,→
+SCI-63,SC-CTL-04,SC-EPC-05,Kontrol,Donanım inhibiti: ışın kesme,→
+SCI-64,SC-CTL-01,SC-SSPA-02,Kontrol,Blanking / susturma,→
+SCI-65,SC-CTL-01,SC-SSPA-04,Kontrol,Kazanç ayarı (VGA),→
+SCI-66,SC-CTL-01,SC-EPC-01,Kontrol,"HV aç/kapa, sıralama",→
+SCI-67,SC-CTL-01,SC-EPC-05,Kontrol,Grid tetiği (izole),→
+SCI-68,SC-CTL-05,SC-EPC-01,Kontrol,Koruma kesmesi (HV),→
+SCI-69,SC-CTL-05,SC-SSPA-02,Kontrol,Koruma kesmesi (RF),→
+SCI-70,SC-CTL-05,SC-CTL-01,Kontrol,Olay bildirimi,→
+SCI-71,SC-CTL-06,SC-CTL-01,Ölçüm,Telemetri örnekleri,→
+SCI-72,SC-CHS-07,SC-CTL-05,Ölçüm,Aşırı sıcaklık,→
+SCI-73,SC-CHS-07,SC-CTL-06,Ölçüm,Taban sıcaklığı,→
+SCI-74,SC-CTL-01,SC-CTL-07,Veri,"Arıza kaydı, çalışma saati",↔
+SCI-75,SC-CTL-08,SC-CTL-01,Kontrol,Watchdog (yeniden başlatma),↔
+SCI-76,ACT-07,SC-CTL-02,Veri,Bakım (RWR-GY üzerinden veya doğrudan),↔
+SCI-77,SC-SW-04,SC-SW-01,Yazılım,Mod komutları ↔ durum,↔
+SCI-78,SC-SW-03,SC-SW-01,Yazılım,Foldback / kilitleme,→
+SCI-79,SC-SW-02,SC-SW-04,Yazılım,BIT sonuçları,→
+SCI-80,SC-SW-02,SC-SW-05,Yazılım,BIT olayları,→
+SCI-81,SC-SW-03,SC-SW-05,Yazılım,Koruma olayları,→
+SCI-82,SC-SW-04,SC-CTL-02,Yazılım,RWR-GY protokolü,↔
+SCI-83,SC-SW-05,SC-CTL-07,Yazılım,Kalıcı kayıt,→
+SCI-84,SC-CTL-06,SC-SW-02,Ölçüm,Ölçümler,→
+SCI-85,SC-CTL-05,SC-SW-03,Kontrol,Donanım koruma olayları,→
+SCI-86,SC-SW-01,SC-CTL-01,Yazılım,MCU/FPGA üzerinde çalışır,↔
+SCI-87,"ACT-01, ACT-03, ACT-05, ACT-06",SC-CHS-04,Bağlantı,Dış konnektörler (filtreli),→
+SCI-88,SC-CHS-04,SC-CHS-05,Bağlantı,"İç kablaj (RF, HV, tetik)",→
+SCI-89,SC-CHS-01,ACT-04,Isı,Isı atımı (taban plakası),→
+SCI-90,SC-CHS-01,SC-CHS-07,Ölçüm,Taban sıcaklığı,→
+SCI-91,SC-CHS-02,SC-CHS-01,Mekanik,"Kapak, EMI contası",→
+SCI-92,SC-CHS-03,SC-TWT-02,Mekanik,X-ışını zırhı,→
+SCI-93,SC-CHS-01,SC-CHS-06,Mekanik,Yapı → montaj,→
+SCI-94,SC-CHS-06,ACT-08,Mekanik,"Montaj, topraklama",↔

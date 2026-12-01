@@ -18,7 +18,7 @@ SHEETS = ["Gereksinimler", "Acik_Kararlar", "OA_Varliklar", "OA_Kabiliyetler", "
           "OA_Senaryolar", "OA_Modlar", "SA_Aktorler", "SA_Fonksiyonlar", "LA_Fonksiyonlar", "LA_Bilesenler", "PA_Bilesenler",
           "PA_Arayuzler",
           "MPM_Aktorler", "MPM_Fonksiyonlar", "MPM_Modlar", "MPM_LA_Fonksiyonlar", "MPM_LA_Bilesenler",
-          "MPM_LA_Arayuzler", "MPM_PA_Bilesenler", "MPM_PA_Arayuzler", "ALT_Bilesenler", "Varyant"]
+          "MPM_LA_Arayuzler", "MPM_PA_Bilesenler", "MPM_PA_Arayuzler", "ALT_Bilesenler", "ALT_Arayuzler", "Varyant"]
 
 
 def main():

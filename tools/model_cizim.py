@@ -31,7 +31,7 @@ PLATFORM = {
 MODEL = ["OA_Varliklar", "OA_Kabiliyetler", "OA_Faaliyetler", "OA_Senaryolar", "OA_Modlar", "SA_Aktorler", "SA_Fonksiyonlar",
          "LA_Fonksiyonlar", "LA_Bilesenler", "PA_Bilesenler", "PA_Arayuzler", "MPM_Aktorler", "MPM_Fonksiyonlar", "MPM_Modlar",
          "MPM_LA_Fonksiyonlar", "MPM_LA_Bilesenler", "MPM_LA_Arayuzler", "MPM_PA_Bilesenler", "MPM_PA_Arayuzler",
-         "ALT_Bilesenler"]
+         "ALT_Bilesenler", "ALT_Arayuzler"]
 ID = re.compile(r"^[A-Z]{2,4}(?:-[A-Z]{2,4})?-\d{2}$")
 DUGUM = re.compile(r"\b(?:PC|SAC|MLC|MPC|ACT)-\d{2}\b")
 
@@ -543,6 +543,139 @@ def anten_konfig(wb, kod):
     return L
 
 
+# ------------------------------------------------------------------ blok şemaları (fiziksel katman; kullanıcı isteği 2026-12-01)
+RENK = {"RF": "#c0392b", "Güç": "#e67e22", "Kontrol": "#2471a3", "Ayrık": "#2471a3", "Veri / ayrık": "#7d3c98",
+        "Kontrol / veri": "#2471a3", "Veri": "#7d3c98", "Ölçüm": "#138d75", "Işın": "#b7950b", "Isı": "#7f8c8d",
+        "Termal / mekanik / EM": "#7f8c8d", "Termal / mekanik": "#7f8c8d", "Mekanik": "#a6acaf", "Yazılım": "#5d6d7e",
+        "Bağlantı": "#566573"}
+RENK_ACIKLAMA = ("Çizgi renkleri: RF kırmızı, güç ve yüksek gerilim turuncu, kontrol ve ayrık sinyaller mavi, veri mor, ölçüm "
+                 "yeşil, elektron ışını sarı, ısı ve mekanik gri. Kesik çerçeveler dış birimlerdir.")
+
+
+def renkli(kenarlar):
+    """[(kenar satırı, tür)] → kenar satırları + linkStyle renkleri."""
+    L = [k for k, _ in kenarlar]
+    for i, (_, t) in enumerate(kenarlar):
+        L.append(f"  linkStyle {i} stroke:{RENK.get(t, '#555')},stroke-width:2px")
+    return L
+
+
+def blok_eh(wb):
+    pc, sac, pi = satirlar(wb, "PA_Bilesenler"), satirlar(wb, "SA_Aktorler"), satirlar(wb, "PA_Arayuzler")
+    kul = list(dict.fromkeys(x for v in pi.values() for x in DUGUM.findall(f"{v[1]} {v[2]}")))
+    L = ["flowchart LR", '  subgraph sg_eh["EH sistemi"]', "    direction LR"]
+    for k, v in pc.items():
+        ad = sar(temiz(kisa(v[1])), 22)
+        sekil = ('(["', '"])') if "anten" in str(v[1]).lower() else ('["', '"]')
+        L.append(f"    {nid(k)}{sekil[0]}<b>{k}</b><br/>{ad}{sekil[1]}")
+    L.append("  end")
+    dis = [x for x in kul if x.startswith("SAC")]
+    L += [f'  {nid(x)}[/"<b>{x}</b><br/>{sar(temiz(kisa(sac[x][1])), 20)}"/]' for x in dis]
+    kenar = []
+    for k, v in pi.items():
+        for a in DUGUM.findall(str(v[1])):
+            for b in DUGUM.findall(str(v[2])):
+                kenar.append((f'  {nid(a)} {ok(v[5])}|"{k}"| {nid(b)}', str(v[3])))
+    L += renkli(kenar)
+    L += [DIS_STIL, f"  class {','.join(nid(x) for x in dis)} dis"]
+    return L
+
+
+def blok_mpm(wb):
+    mpc, act, sc, mpi = (satirlar(wb, "MPM_PA_Bilesenler"), satirlar(wb, "MPM_Aktorler"), satirlar(wb, "ALT_Bilesenler"),
+                         satirlar(wb, "MPM_PA_Arayuzler"))
+    L = ["flowchart LR", '  subgraph sg_mpm["MPM (PC-03)"]', "    direction LR"]
+    for k, v in mpc.items():
+        alt = [kisa(s[2]) for s in sc.values() if str(s[1]).strip() == k]
+        icerik = "<br/>".join(f"· {sar(temiz(a), 30)}" for a in alt)
+        L.append(f'    {nid(k)}["<b>{k} {sar(temiz(kisa(v[1])), 26)}</b>' + (f"<br/>{icerik}" if icerik else "") + '"]')
+    L.append("  end")
+    kul = list(dict.fromkeys(x for v in mpi.values() for x in DUGUM.findall(f"{v[1]} {v[2]}") if x.startswith("ACT")))
+    L += [f'  {nid(x)}[/"<b>{x}</b><br/>{sar(temiz(kisa(act[x][1])), 20)}"/]' for x in kul]
+    kenar = []
+    for k, v in mpi.items():
+        for a in DUGUM.findall(str(v[1])):
+            for b in DUGUM.findall(str(v[2])):
+                kenar.append((f'  {nid(a)} {ok(v[5])}|"{k}"| {nid(b)}', str(v[3])))
+    L += renkli(kenar)
+    L += [DIS_STIL, f"  class {','.join(nid(x) for x in kul)} dis"]
+    return L
+
+
+SC_ID = re.compile(r"\b(?:SC-[A-Z]+-\d{2}|ACT-\d{2})\b")
+
+
+def blok_ic(wb, m):
+    """Bir MPM fiziksel bileşeninin iç blok şeması: kendi alt bileşenleri, aralarındaki ve dışa giden yönlü bağlantılar."""
+    mpc, act, sc, sci = (satirlar(wb, "MPM_PA_Bilesenler"), satirlar(wb, "MPM_Aktorler"), satirlar(wb, "ALT_Bilesenler"),
+                         satirlar(wb, "ALT_Arayuzler"))
+    ust = {k: str(v[1]).strip() for k, v in sc.items()}
+    kendi = [k for k, u in ust.items() if u == m]
+    satir = {k: v for k, v in sci.items()
+             if any(ust.get(x) == m for x in SC_ID.findall(f"{v[1]} {v[2]}"))
+             and (str(v[3]) != "Bağlantı" or m == "MPC-07")}
+    kul = list(dict.fromkeys(x for v in satir.values() for x in SC_ID.findall(f"{v[1]} {v[2]}")))
+    dugum = lambda x: f'{nid(x)}["<b>{x}</b><br/>{sar(temiz(kisa(sc[x][2])), 22)}"]'  # noqa: E731
+    L = ["flowchart LR", f'  subgraph sg_m["{m} {temiz(kisa(mpc[m][1]))}"]', "    direction LR"]
+    aileler = list(dict.fromkeys(re.sub(r"-\d{2}$", "", k) for k in kendi))
+    BOLUM = {"SC-LV": "Giriş/LV bölümü", "SC-EPC": "HV bölümü"}
+    for a in aileler:
+        uyeler = [k for k in kendi if k.startswith(a + "-")]
+        if len(aileler) > 1:
+            L += [f'    subgraph sg_{a.replace("-", "_")}["{BOLUM.get(a, a)}"]', "      direction LR"]
+            L += [f"      {dugum(k)}" for k in uyeler] + ["    end"]
+        else:
+            L += [f"    {dugum(k)}" for k in uyeler]
+    L.append("  end")
+    dis_sg = {}
+    for x in kul:
+        if x in kendi or x.startswith("ACT"):
+            continue
+        dis_sg.setdefault(ust[x], []).append(x)
+    for u, uy in dis_sg.items():
+        L += [f'  subgraph sg_{nid(u)}["{temiz(u)} {temiz(kisa(mpc[u][1]))}"]', "    direction TB"]
+        L += [f"    {dugum(x)}" for x in uy] + ["  end", f"  style sg_{nid(u)} fill:#fafafa,stroke:#999,stroke-dasharray: 3 3"]
+    disa = [x for x in kul if x.startswith("ACT")]
+    L += [f'  {nid(x)}[/"<b>{x}</b><br/>{sar(temiz(kisa(act[x][1])), 20)}"/]' for x in disa]
+    kenar = []
+    for k, v in satir.items():
+        for a in SC_ID.findall(str(v[1])):
+            for b in SC_ID.findall(str(v[2])):
+                kenar.append((f'  {nid(a)} {ok(v[5])}|"{sar(temiz(v[4]), 20)}"| {nid(b)}', str(v[3])))
+    L += renkli(kenar)
+    if disa:
+        L += [DIS_STIL, f"  class {','.join(nid(x) for x in disa)} dis"]
+    tab_ = [(k, v[1], v[5], v[2], v[3], v[4]) for k, v in satir.items()]
+    return L, tab_
+
+
+def blok_dokumani(P, wb0, f0, plat, model_ad):
+    md = [f"# Blok şemaları — {P['ad']} (fiziksel katman)", "",
+          f"Bu doküman `tools/model_cizim.py {plat}` ile tabanın (`{f0}`) model sayfalarından üretilir; elle düzenlenmez. "
+          f"Arcadia modeli: [{model_ad}]({model_ad}).", "",
+          "**İçerik:** §1 EH sistemi blok şeması (LRU seviyesi), §2 MPM blok şeması (fiziksel bileşen seviyesi), §3 MPM "
+          "fiziksel bileşenlerinin iç blok şemaları (alt bileşen seviyesi). Varyantlarda yapı aynıdır; farklar (pod mimarisi, "
+          "jette konvansiyonel TWT) varyant dokümanlarında.", "", RENK_ACIKLAMA, ""]
+    pi, mpi = satirlar(wb0, "PA_Arayuzler"), satirlar(wb0, "MPM_PA_Arayuzler")
+    md += ["## 1. EH sistemi blok şeması", ""]
+    md += blok("1.1 EH sistemi — fiziksel bileşenler ve arayüzler", blok_eh(wb0),
+               "Oklar üzerindeki kimlikler aşağıdaki tabloda (PA_Arayuzler).")
+    md += tablo(["Kimlik", "Kaynak", "Yön", "Hedef", "Tür", "Akış"], [(k, v[1], v[5], v[2], v[3], v[4]) for k, v in pi.items()])
+    md += ["## 2. MPM blok şeması", ""]
+    md += blok("2.1 MPM — fiziksel bileşenler, alt bileşenleri ve arayüzler", blok_mpm(wb0),
+               "Her fiziksel bileşen kutusunda alt bileşenleri listelenir; oklar üzerindeki kimlikler aşağıdaki tabloda "
+               "(MPM_PA_Arayuzler).")
+    md += tablo(["Kimlik", "Kaynak", "Yön", "Hedef", "Tür", "Akış"], [(k, v[1], v[5], v[2], v[3], v[4]) for k, v in mpi.items()])
+    md += ["## 3. MPM fiziksel bileşenlerinin iç blok şemaları", "",
+           "Her şemada bileşenin kendi alt bileşenleri düz çerçevede; bağlandığı diğer bileşenlerin alt bileşenleri kesik "
+           "çerçevede, dış birimler paralelkenar. Bağlantılar ALT_Arayuzler'den (SCI-xx).", ""]
+    for i, (m, v) in enumerate(satirlar(wb0, "MPM_PA_Bilesenler").items(), 1):
+        L, t = blok_ic(wb0, m)
+        md += blok(f"3.{i} {m} {kisa(v[1])}", L, f"*{tab(v[3])}*")
+        md += tablo(["Kimlik", "Kaynak", "Yön", "Hedef", "Tür", "Akış"], t)
+    return md
+
+
 # ------------------------------------------------------------------ farklar
 def fark(wb0, wb1):
     out = []
@@ -645,7 +778,7 @@ def uret(plat):
     farklar = {k: fark(wb0, wb) for k, _, wb in vw}
     linkler = ", ".join(f"[{ad}]({ad})" for ad, _, _ in P["gruplar"])
     sis = sistem_dokumani(P, wb0, f0, farklar, vw, plat) + mpm_dokumani(wb0) + ["---", "", f"Varyant farkları: {linkler}", ""]
-    dosyalar = [(sis_ad, sis)]
+    dosyalar = [(sis_ad, sis), (f"Blok_Semalari_{P['on']}.md", blok_dokumani(P, wb0, f0, plat, sis_ad))]
     vd = {k: (f, wb) for k, f, wb in vw}
     for ad, baslik, kodlar in P["gruplar"]:
         g = [f"# Arcadia modeli — {P['ad']}: {baslik}", "",

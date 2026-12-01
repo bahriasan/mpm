@@ -27,7 +27,7 @@ K-05'teki ±45° / ±135°'de kalır. Faz dizisi şimdilik kapsam dışı.
 
 **Arcadia model diyagramları:** [`IHA/Model_IHA.md`](IHA/Model_IHA.md) (tek doküman: EH sistemi OA → SA → LA → PA
 ve MPM alt sistemi: bağlam, SA, durumlar, LA, PA, konfigürasyon ağacı) ve
-[`IHA/Model_IHA_Varyantlar.md`](IHA/Model_IHA_Varyantlar.md) (farklar); ortak kısımlar V0'dan bir kez, varyantlarda yalnız
+[`IHA/Model_IHA_Varyantlar.md`](IHA/Model_IHA_Varyantlar.md) (farklar); blok şemaları [`IHA/Blok_Semalari_IHA.md`](IHA/Blok_Semalari_IHA.md) (EH sistemi, MPM ve her MPM fiziksel bileşeninin iç blok şeması; PDF yatay A4); ortak kısımlar V0'dan bir kez, varyantlarda yalnız
 V0'a göre farklar. `py tools/model_cizim.py IHA` ile model sayfalarından üretilir.
 
 | Dosya | Anten ve polarizasyon | MPM çıkışı | Ek parça |
@@ -45,7 +45,7 @@ MPM 135 W / DC 560 W, sistem ≈ 870 W ve ≈ 34,9 kg (limit 30 kg, ≈ 4,9 kg a
 
 ## Ucak/ — jet
 
-**Arcadia model diyagramları:** [`Ucak/Model_Ucak.md`](Ucak/Model_Ucak.md) (EH sistemi ve MPM, J0'dan),
+**Arcadia model diyagramları:** [`Ucak/Model_Ucak.md`](Ucak/Model_Ucak.md) (EH sistemi ve MPM, J0'dan), [`Ucak/Blok_Semalari_Ucak.md`](Ucak/Blok_Semalari_Ucak.md) (blok şemaları),
 [`Ucak/Model_Ucak_Varyantlar.md`](Ucak/Model_Ucak_Varyantlar.md) (J1–J3 farkları) ve
 [`Ucak/Model_Ucak_Podlar.md`](Ucak/Model_Ucak_Podlar.md) (JP1 farkları); her birinin PDF'i yanında.
 
@@ -95,8 +95,9 @@ Lineer alanın üst noktası ve sabit güç seviyesi P1dB − 3 dB (kullanıcı 
 - MPM fiziksel bileşenleri: MPC-01 SSPA Sürücü Modülü (giriş katı + sürücü), MPC-02 TWT, MPC-03 Çıkış Katı, MPC-04 EPC (tek
   bileşen; giriş/LV ve HV bölümleri ALT seviyesinde), MPC-05 Kontrol Kartı, MPC-06 MPM Yazılımı (YKK), MPC-07 Şasi ve Termal
   Yapı. Fiziksel arayüzler `MPM_PA_Arayuzler` (MPI-xx), yönlü. Eski → yeni numaralar `Rehber` sayfasında.
+- Blok şemaları (2026-12-01): `ALT_Arayuzler` (SCI-xx) alt bileşenler arası yönlü bağlantılar; `Blok_Semalari_*.md` EH sistemi (LRU), MPM (bileşen) ve MPC iç blok şemalarını renkli bağlantı türleriyle çizer.
 - Terimler (`Rehber`): besleme (eski "primer güç"), elektronik kart (CCA), yazılım konfigürasyon kalemi (YKK, CSCI),
-  eş-konum (co-site) bütçesi (`EsKonum_Butcesi`, eski `Kosit_Butcesi`).
+  eş-konum (co-site) bütçesi (`EsKonum_Butcesi`, eski `Kosit_Butcesi`), eş-konumlu alıcı (eski "kurban alıcı").
 
 ### Üretim
 

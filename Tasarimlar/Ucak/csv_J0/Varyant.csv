@@ -173,7 +173,7 @@ MPM-SA-032,not,Varyant J0: Jet tavanı ≈ 50.000 ft (TBR); 55.000 ft sınırı 
 EHS-SA-013,not,AÇIK KARAR K-J-01 (Varyant J0): İnsanlı jette YKİ veri bağı yerine kokpit kontrol arayüzü; insansız jette (UCAV) aynen kalır.
 EHS-SA-021,not,Varyant J0: Jette 28 VDC ve 115 VAC 400 Hz baraları var; 28 VDC korunur.
 EHS-SA-028,not,"AÇIK KARAR K-J-01 (Varyant J0): Jet çevre profilinde (titreşim, sıcaklık) MTBF tahmini yeniden yapılmalı."
-EHS-SA-057,not,"AÇIK KARAR K-J-04 (Varyant J0): Jet kurban alıcı listesi (ateş kontrol radarı, IFF, TACAN, veri bağı) platformla güncellenmeli."
+EHS-SA-057,not,"AÇIK KARAR K-J-04 (Varyant J0): Jet eş-konumlu alıcı listesi (ateş kontrol radarı, IFF, TACAN, veri bağı) platformla güncellenmeli."
 EHS-SA-060,not,AÇIK KARAR K-J-04 (Varyant J0): Jette antenler arası mesafe MALE'den kısa; EsKonum_Butcesi izolasyonları yeniden hesaplanmalı.
 MPM_Aktorler,toplu metin,MALE İHA güç bütçesi kısıtlı → Jet güç bütçesi (28 VDC; 115 VAC mevcut) (1 hücre)
 MPM_Aktorler,toplu metin,Pervaneli MALE titreşim spektrumu → Jet titreşim spektrumu (514.8 Kat. 12) ve 9 g ivme (1 hücre)

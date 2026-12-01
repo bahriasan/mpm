@@ -52,7 +52,7 @@ code { font-family: Consolas, monospace; font-size: 90%%; background: #f2f2f2; p
 # sığıyorsa ya da kalan alan sayfanın %40'ından büyükse oraya küçültülür; değilse önündeki başlık/açıklamalarla birlikte
 # yeni sayfaya geçer (gerekirse bir sayfaya sığacak kadar küçültülür). Sayfa sonundaki yalnız başlıklar yeni sayfaya alınır.
 SAYFALA = r"""
-function sayfala(mm){
+function sayfala(mm, tam){
   const H = mm * 96 / 25.4 - 16, Y = e => e.getBoundingClientRect().top + scrollY,
         B = e => e.getBoundingClientRect().bottom + scrollY, bas = e => /^H[1-5]$/.test(e.tagName);
   const boyut = (svg, h) => { svg.removeAttribute('width'); svg.style.maxWidth = '100%'; svg.style.maxHeight = 'none';
@@ -66,13 +66,25 @@ function sayfala(mm){
     while (t >= p + H) p += H;
     const son = p + H;
     if (bas(e)) { if (son - t < 0.15 * H) p = kir(e); continue; }
-    if (b <= son) continue;
+    if (b <= son && !(tam && e.querySelector('svg'))) continue;
     if (e.tagName === 'TABLE') {   // satırlar bölünmez; yeni sayfada başlık satırı tekrarlanır
       const th = e.tHead ? e.tHead.getBoundingClientRect().height : 0;
       for (const r of e.querySelectorAll('tbody tr')) if (B(r) > p + H) p = Y(r) - th;
       continue;
     }
     const svg = e.querySelector('svg');
+    if (svg && tam) {   // tam sayfa: şema yeni sayfada, sayfa genişliğine veya yüksekliğine büyütülür
+      let s = e;
+      while (s.previousElementSibling && (bas(s.previousElementSibling) || s.previousElementSibling.tagName === 'P')
+             && Y(s.previousElementSibling) > p + 1) s = s.previousElementSibling;
+      if (Y(s) - p > 0.2 * H) p = kir(s);   // sayfanın en üstündeyse (ör. doküman başlığının altında) burada kalır
+      const r = svg.getBoundingClientRect(), ust = (B(e) - Y(e)) - r.height, W = document.body.clientWidth - 4;
+      const vb = svg.viewBox && svg.viewBox.baseVal, oran = vb && vb.width ? vb.height / vb.width : r.height / r.width;
+      const h = Math.min(p + H - Y(e) - ust - 6, W * oran);
+      boyut(svg, h);
+      continue;
+    }
+    if (b <= son) continue;
     if (!svg) { while (b > p + H) p += H; continue; }
     const sh = svg.getBoundingClientRect().height, ust = (b - t) - sh;
     const kalan = son - t - ust - 6;
@@ -89,7 +101,7 @@ function sayfala(mm){
 
 
 # ------------------------------------------------------------------ ortak
-def yaz_pdf(govde, pdf, baslik, yatay=False, font="9pt", mermaid=False):
+def yaz_pdf(govde, pdf, baslik, yatay=False, font="9pt", mermaid=False, tam=False):
     if EDGE is None:
         raise SystemExit("Edge/Chrome bulunamadı")
     js = ""
@@ -99,7 +111,7 @@ def yaz_pdf(govde, pdf, baslik, yatay=False, font="9pt", mermaid=False):
         js = ("<script>" + MERMAID.read_text(encoding="utf-8") + "</script><script>" + SAYFALA +
               "mermaid.initialize({startOnLoad:false, securityLevel:'loose', theme:'default', "
               "flowchart:{htmlLabels:true, useMaxWidth:true}, stateDiagram:{useMaxWidth:true}});"
-              "mermaid.run({querySelector:'.mermaid'}).then(()=>{sayfala(" + str(186 if yatay else 273) + ");"
+              "mermaid.run({querySelector:'.mermaid'}).then(()=>{sayfala(" + str(186 if yatay else 273) + ", " + ("true" if tam else "false") + ");"
               "document.title='HAZIR';});</script>")
     ek = "@media screen { body { width: %s; margin: 0; } } body { margin: 0; }" % ("277mm" if yatay else "190mm")
     doc = (f"<!doctype html><html lang='tr'><head><meta charset='utf-8'><title>{html.escape(baslik)}</title>"
@@ -187,10 +199,11 @@ def bloklar(out):
 
 # ------------------------------------------------------------------ model dokümanları
 def model_pdfleri():
-    for md in sorted(TASARIM.glob("*/Model_*.md")):
+    for md in sorted(list(TASARIM.glob("*/Model_*.md")) + list(TASARIM.glob("*/Blok_*.md"))):
         pdf = md.with_suffix(".pdf")
         govde = md_html(md.read_text(encoding="utf-8").replace(".md)", ".pdf)"))
-        yaz_pdf(govde, pdf, md.stem, mermaid=True, font="9pt")
+        yaz_pdf(govde, pdf, md.stem, mermaid=True, font="9pt", yatay=md.stem.startswith("Blok_"),
+                tam=md.stem.startswith("Blok_"))  # blok şemaları yatay A4, her şema tam sayfa
         print(f"model: {pdf.relative_to(ROOT)} ({pdf.stat().st_size // 1024} kB)")
 
 

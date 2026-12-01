@@ -28,6 +28,7 @@ Bu doküman `tools/model_cizim.py Ucak` ile çalışma kitaplarının model sayf
 | MPM_PA_Bilesenler | MPC-02 | MPC-02 | MPC-02 | MPC-02 |
 | MPM_PA_Arayuzler | ortak | ortak | ortak | ortak |
 | ALT_Bilesenler | SC-ANT-01, SC-ANT-02, SC-ANT-03 | SC-ANT-01, SC-ANT-02, SC-ANT-03 | SC-ANT-01, SC-ANT-02, SC-ANT-03, SC-ANT-04 | SC-ANT-01, SC-ANT-02, SC-ANT-03, SC-ANT-04 |
+| ALT_Arayuzler | ortak | ortak | ortak | ortak |
 
 *'ortak': tabanla aynı. Değerler (güç, ısı, kütle) bu tabloda değil, varyant dosyasında.*
 
@@ -210,7 +211,7 @@ flowchart LR
 | SF-05 | Karıştırma sinyalini tehdide yönlendir ve ışı | Tehdit yönündeki TX anteninden ışıma | OA-04 |
 | SF-06 | Işımayı yetkilendir, sustur ve sonlandır | Master Arm, WoW, EMCON ve operatör yetkisine göre ışıma; look-through susturma; ışımanın sonlandırılması | OA-03, OA-06 |
 | SF-07 | Karıştırma etkinliğini ve sistem durumunu izle | Tehdit tepkisinin ve sistem sağlığının (BIT) izlenmesi, operatöre raporlanması | OA-05 |
-| SF-08 | Eş-konumlu alıcılarla uyumlu çalış | İstenmeyen emisyonların sınırlanması; kurban alıcılar için zaman paylaşımı veya susturma (OC-02) | OA-04 |
+| SF-08 | Eş-konumlu alıcılarla uyumlu çalış | İstenmeyen emisyonların sınırlanması; eş-konumlu alıcılar için zaman paylaşımı veya susturma (OC-02) | OA-04 |
 | SF-09 | Eskort rolünü destekle | Korunan pakete göre rol seçimi, göreli konumun izlenmesi ve uyarı | OA-08, OA-09 |
 | SF-10 | Görev hazırlığını ve bakımı destekle | Görev verisi ve yazılım yükleme, kayıt, uçuş öncesi BIT, bakım emniyeti | OA-07 |
 | SF-11 | Platformdan güç al ve ısıyı at | 28 VDC beslemenin dağıtımı ve korunması; ısının platform soğutmasına aktarımı | OA-04 (destek) |

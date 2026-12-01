@@ -1016,7 +1016,7 @@ def jet_donusumu(v, kod, kutup=True, pod=False, ac=False):
     if not (pod or ac):
         v.note("EHS-SA-021", "Jette 28 VDC ve 115 VAC 400 Hz baraları var; 28 VDC korunur.")
     v.note("EHS-SA-028", "Jet çevre profilinde (titreşim, sıcaklık) MTBF tahmini yeniden yapılmalı.", acik="K-J-01")
-    v.note("EHS-SA-057", "Jet kurban alıcı listesi (ateş kontrol radarı, IFF, TACAN, veri bağı) platformla güncellenmeli.",
+    v.note("EHS-SA-057", "Jet eş-konumlu alıcı listesi (ateş kontrol radarı, IFF, TACAN, veri bağı) platformla güncellenmeli.",
            acik="K-J-04")
     if not pod:
         v.note("EHS-SA-060", "Jette antenler arası mesafe MALE'den kısa; EsKonum_Butcesi izolasyonları yeniden hesaplanmalı.",
@@ -1087,8 +1087,8 @@ def jet_donusumu(v, kod, kutup=True, pod=False, ac=False):
              "ortam +71 °C ile MPM taban plakasını (+71 °C) zorlar. Yerde ve taksi sırasında yalnız fan.",
              "(a) Ram hava + fan, yerde ışıma süresi sınırı. (b) Pod içi sıvı döngü + yüzey ısı değiştiricisi. "
              "(c) Yüksek Mach'ta güç sınırlaması (foldback).", "EHS-SA-025, EHS-SA-026, MPM-SA-033, MPM-PA-045")
-        v.kk("K-J-04", "Kurban alıcılar ve pod–platform izolasyonu (jet)",
-             "Jet kurban alıcıları (ateş kontrol radarı, IFF, TACAN, veri bağı) ve pod antenleri ile platform antenleri "
+        v.kk("K-J-04", "Eş-konumlu alıcılar ve pod–platform izolasyonu (jet)",
+             "Jet eş-konumlu alıcıları (ateş kontrol radarı, IFF, TACAN, veri bağı) ve pod antenleri ile platform antenleri "
              "arasındaki izolasyon platform ve istasyon seçimine bağlı.",
              "(a) İstasyon seçimiyle EsKonum_Butcesi'ni yeniden hesapla. (b) Korunan frekans listesi ve susturma.",
              "EHS-SA-057, EHS-SA-060")
