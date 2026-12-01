@@ -1,11 +1,11 @@
-﻿ID,Fonksiyon,Açıklama,Aday LA bileşeni
-MF-01,RF sinyali yükselt (6–18 GHz),Uyarıcı sinyalini gerekli çıkış gücüne yükseltir,SSPA sürücü; Mini-TWT
-MF-02,RF çıkışını sustur / serbest bırak,Hızlı RF on/off (blanking) ve EMCON hard-inhibit,SSPA sürücü; Kontrol kartı
-MF-03,Primer gücü şartlandır,"28 VDC'den heater, katot, helix, kolektör yüksek gerilimlerini üretir",EPC/HVPS
-MF-04,Mod ve sıralama yönet,"Isınma, bekleme, TX, bozulmuş mod, bakım geçişleri",Kontrol kartı; Yazılım
-MF-05,Koru,"Helix aşırı akım, ark, aşırı sıcaklık, yansıyan güç, düşük gerilim korumaları",Kontrol kartı; EPC/HVPS
-MF-06,İzle ve BIT yap,"PBIT/CBIT/IBIT, telemetri ölçümü, arıza kaydı",Kontrol kartı; Yazılım
-MF-07,Raporla,Durum/arıza/telemetrinin RWR-GY'ye iletilmesi,Kontrol kartı
-MF-08,Isıyı at,Dağıtılan gücün soğutma ortamına iletilmesi,Termal/Mekanik
-MF-09,Personeli koru,"HV deşarj, kilitler, X-ışını sınırlama",EPC/HVPS; Mini-TWT; Termal/Mekanik
-MF-10,Kalibre et ve güç modunu yönet,"Lineer / sabit güç / satürasyon / kalibrasyon modları, foldback, kalibrasyon tabloları (K-11)",Kontrol kartı; Yazılım; SSPA sürücü
+﻿ID,Fonksiyon,Açıklama,MPM mantıksal bileşenleri (MLC),Üst: EHS mantıksal fonksiyonu (LF),EHS mantıksal bileşeni (PC-03'e tahsisli)
+MF-01,RF sinyali yükselt (6–18 GHz),Uyarıcı sinyalini gerekli çıkış gücüne yükseltir,"MLC-01, MLC-02, MLC-03, MLC-04",LF-04,LC-03
+MF-02,RF çıkışını sustur / serbest bırak,Hızlı RF on/off (blanking) ve EMCON hard-inhibit,"MLC-01, MLC-06, MLC-08","LF-06, LF-07","LC-05, LC-01 (komut)"
+MF-03,Besleme gücünü al ve iç gerilimleri üret,"28 VDC beslemeden ısıtıcı, katot, helis ve kolektör yüksek gerilimlerinin ve LV beslemelerin üretilmesi","MLC-05, MLC-06",LF-04 (besleme LF-09 arayüzünden),LC-03
+MF-04,Mod ve sıralamayı yönet,"Isınma, bekleme, TX, bozulmuş mod, bakım geçişleri",MLC-07,"LF-07 (komut), LF-04","LC-01 (komut), LC-03"
+MF-05,Kendini koru: arızayı algıla ve hızla kes,"Helix aşırı akım, ark, aşırı sıcaklık, yansıyan güç, düşük gerilim korumaları",MLC-09,"LF-04, LF-08","LC-03, LC-06"
+MF-06,İzle ve BIT yap,"PBIT/CBIT/IBIT, telemetri ölçümü, arıza kaydı",MLC-10,LF-08,LC-06
+MF-07,Raporla,Durum/arıza/telemetrinin RWR-GY'ye iletilmesi,MLC-07,LF-08,LC-06
+MF-08,Isıyı at,Dağıtılan gücün soğutma ortamına iletilmesi,MLC-11,LF-10,LC-08
+MF-09,Personeli koru,"HV deşarj, kilitler, X-ışını sınırlama","MLC-06, MLC-11",LF-08 (bakım emniyeti),LC-06
+MF-10,Kalibre et ve güç modunu yönet,"Lineer / sabit güç / satürasyon / kalibrasyon modları, foldback, kalibrasyon tabloları (K-11)","MLC-07, MLC-01",LF-04,LC-03

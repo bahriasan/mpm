@@ -1,15 +1,20 @@
-﻿ID,Kaynak,Hedef,Akış,İlgili gereksinim
-MLI-01,ACT-01 Exciter,MLC-01,"RF giriş 6–18 GHz; doyum 0 ±3 dBm, lineer −60…−10 dBm","MPM-SA-004, -013"
-MLI-02,ACT-01 Exciter,"MLC-06, MLC-01, MLC-05",Blanking TTL (zaman kritik tetik),"MPM-SA-015, -016"
-MLI-03,MLC-01,MLC-02,RF sürüş ≈ +12 dBm,MPM_LA_Butceler §1
-MLI-04,MLC-02,MLC-03,RF ≥ 180 W,MPM_LA_Butceler §1
-MLI-05,MLC-03,ACT-02 RF Anahtar/Anten,RF ≥ 160 W (flanş); yansıyan güç geri döner,"MPM-SA-002, -011, -012"
-MLI-06,MLC-03,"MLC-07, MLC-09",İleri/yansıyan güç dedektör çıkışları,"MPM-SA-012, -025"
-MLI-07,ACT-03 28 VDC,MLC-04,Primer güç,"MPM-SA-027, -029"
-MLI-08,MLC-04,"MLC-05, MLC-01, MLC-06, MLC-09",Düzenlenmiş DC bara / LV beslemeler,MPM_LA_Butceler §3
-MLI-09,MLC-05,MLC-02,"Isıtıcı, katot, helix, kolektör HV; grid","MPM-SA-014, -015"
-MLI-10,ACT-05 RWR-GY,MLC-06,RS-422 mod komutları / telemetri ≥ 10 Hz,"MPM-SA-025, -031"
-MLI-11,ACT-06 Platform ayrıkları,MLC-08,"EMCON hard-inhibit, WoW, Master Arm","MPM-SA-017, -018"
-MLI-12,MLC-08,"MLC-01, MLC-05",Donanım inhibit (sürücü bias kapama + ışın kapama),MPM-SA-017
-MLI-13,MLC-07,"MLC-05, MLC-01, MLC-06",Hızlı kesme komutu; olay bildirimi,"MPM-SA-021, -022"
-MLI-14,"MLC-02, MLC-05, MLC-04",MLC-10 → ACT-04,Isı akışı ≈ 494 W (yayın),MPM-SA-042
+﻿ID,Kaynak,Hedef,Akış,İlgili gereksinim,Kısa ad,Grup,Yön
+MLI-01,ACT-01 Exciter,MLC-01,"RF giriş 6–18 GHz; doyum 0 ±3 dBm, lineer −60…−10 dBm","MPM-SA-004, -013",RF giriş,RF,→
+MLI-02,MLC-01,MLC-02,"Seviyesi ayarlı, susturulabilir RF",MPM_LA_Butceler §1,Ayarlı RF,RF,→
+MLI-03,MLC-02,MLC-03,RF sürüş ≈ +12 dBm,MPM_LA_Butceler §1,RF sürüş,RF,→
+MLI-04,MLC-03,MLC-04,RF ≥ 180 W,MPM_LA_Butceler §1,Yüksek güç RF,RF,→
+MLI-05,MLC-04,ACT-02 RF Anahtar/Anten,RF ≥ 160 W (flanş); yansıyan güç geri döner,"MPM-SA-002, -011, -012",RF çıkış,RF,→
+MLI-06,ACT-03 28 VDC,MLC-05,28 VDC besleme (MIL-STD-704F),"MPM-SA-027, -029",28 VDC,Güç,→
+MLI-07,MLC-05,MLC-06,Filtrelenmiş ara DC bara,MPM_LA_Butceler §3,Ara DC bara,Güç,→
+MLI-08,MLC-06,MLC-03,"Isıtıcı, katot, helis, kolektör yüksek gerilimleri; grid (ışın modülasyonu)","MPM-SA-014, -015",HV + grid,Güç,→
+MLI-09,MLC-05,"MLC-01, MLC-02, MLC-07, MLC-08, MLC-09, MLC-10",Düzenlenmiş LV beslemeler,MPM_LA_Butceler §3,LV beslemeler,Güç,→
+MLI-10,ACT-05 RWR-GY,MLC-07,RS-422 mod komutları / telemetri ≥ 10 Hz,"MPM-SA-025, -031",Komut ↔ telemetri,Komut,↔
+MLI-11,ACT-01 Exciter,"MLC-07, MLC-01, MLC-06",Blanking TTL (zaman kritik tetik),"MPM-SA-015, -016",Blanking,Komut,→
+MLI-12,ACT-06 Platform ayrıkları,MLC-08,"EMCON hard-inhibit, WoW, Master Arm","MPM-SA-017, -018",Emniyet ayrıkları,Komut,→
+MLI-13,MLC-08,"MLC-02, MLC-06",Donanım inhibiti (sürücü bias kapama + ışın kapama),MPM-SA-017,Donanım inhibiti,Komut,→
+MLI-14,MLC-04,"MLC-09, MLC-10",İleri/yansıyan güç dedektör çıkışları,"MPM-SA-012, -025",Dedektörler,Koruma,→
+MLI-15,MLC-09,"MLC-06, MLC-01, MLC-07",Hızlı kesme komutu; olay bildirimi,"MPM-SA-021, -022",Koruma kesmesi,Koruma,→
+MLI-16,MLC-07,"MLC-01, MLC-02, MLC-06","Mod, kalibrasyon ve sıralama komutları (VGA, bias, HV açma)",MPM-SA-070,Mod / sıralama komutları,Komut,→
+MLI-17,MLC-10,MLC-07,İzleme ve BIT sonuçları,MPM-SA-025,BIT sonuçları,Koruma,→
+MLI-18,"MLC-03, MLC-06, MLC-05, MLC-04",MLC-11,Bileşen ısı akışları,MPM-SA-042,Isı akışı,Termal,→
+MLI-19,MLC-11,ACT-04 Soğutma,Isı atımı ≈ 494 W (yayın),MPM-SA-042,Isı atımı,Termal,→

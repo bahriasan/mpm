@@ -42,7 +42,7 @@ MPM-LA-043,değişti,≈ 466 W → ≈ 566 W
 MPM-LA-043,değişti,≈ 373 W → ≈ 453 W
 MPM-LA-044,değişti,≥ 200 W CW → ≥ 250 W CW
 EHS-PA-107,değişti,≈ ≤ 19 dB → ≈ ≤ 18 dB
-EHS-PA-107,not,"Varyant V2: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 56,9 ≈ 18,1 dB (Kosit_Butcesi B24)."
+EHS-PA-107,not,"Varyant V2: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 56,9 ≈ 18,1 dB (EsKonum_Butcesi B24)."
 MPM-LA-066,not,"Varyant V2: Lineer kazanç 56,9 dB ile −47 dBm/MHz bant içi gürültü için zincir NF ≤ 10,6 dB gerekir."
 MPM-LA-072,değişti,"≥ 56 dB → ≥ 56,9 dB"
 MPM-LA-072,değişti,"≥ 46 dBm → ≥ 46,9 dBm"

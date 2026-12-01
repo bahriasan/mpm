@@ -32,7 +32,9 @@ CSS = """
 @page { size: A4 %s; margin: 12mm 10mm; }
 body { font-family: Arial, 'Segoe UI', sans-serif; font-size: %s; color: #111; }
 h1 { font-size: 18pt; margin: 0 0 6pt; } h2 { font-size: 13pt; margin: 14pt 0 6pt; border-bottom: 1px solid #999; }
-h3 { font-size: 11pt; margin: 10pt 0 4pt; } h4 { font-size: 10pt; margin: 10pt 0 4pt; }
+h3 { font-size: 11pt; margin: 10pt 0 4pt; } h4 { font-size: 10pt; margin: 10pt 0 4pt; } h5 { font-size: 9.5pt; margin: 8pt 0 3pt; }
+h1, h2, h3, h4, h5 { break-after: avoid; page-break-after: avoid; }
+.blok { break-inside: avoid; page-break-inside: avoid; }
 table { border-collapse: collapse; width: 100%%; margin: 4pt 0 8pt; }
 th, td { border: 1px solid #bbb; padding: 2pt 3pt; vertical-align: top; text-align: left; }
 th { background: #dde4f0; } tr { page-break-inside: avoid; } thead { display: table-header-group; }
@@ -92,7 +94,7 @@ def md_html(md):
             out.append("<pre class='mermaid'>" + html.escape("\n".join(L[i + 1:j])) + "</pre>")
             i = j + 1
             continue
-        m = re.match(r"(#{1,4}) (.*)", s)
+        m = re.match(r"(#{1,5}) (.*)", s)
         if m:
             n = len(m.group(1))
             cls = " class='sayfa'" if n == 2 and out else ""
@@ -119,7 +121,24 @@ def md_html(md):
         elif s.strip():
             out.append(f"<p>{satir_ici(s)}</p>")
         i += 1
-    return "\n".join(out)
+    return "\n".join(bloklar(out))
+
+
+def bloklar(out):
+    """Başlık + açıklama paragrafları + diyagram tek blok: başlık sayfa sonunda yalnız kalmaz (kullanıcı notu 2026-12-01)."""
+    son, i = [], 0
+    while i < len(out):
+        if re.match(r"<h[3-5]", out[i]):
+            j = i + 1
+            while j < len(out) and out[j].startswith("<p>"):
+                j += 1
+            if j < len(out) and out[j].startswith("<pre class='mermaid'>"):
+                son.append("<div class='blok'>" + "".join(out[i:j + 1]) + "</div>")
+                i = j + 1
+                continue
+        son.append(out[i])
+        i += 1
+    return son
 
 
 # ------------------------------------------------------------------ model dokümanları

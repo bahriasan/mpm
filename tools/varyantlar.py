@@ -160,6 +160,7 @@ def model_anten(v, A, P, heat):
     if "anahtar" in A["pa_ad"]:  # V3/J3: RWR-GY polarizasyon seçer
         for pc in ("PC-05", "PC-06"):
             v.model("PA_Bilesenler", pc, E="RF Anahtar; PC-01 RWR-GY (polarizasyon anahtarı komutu)")
+        v.model_ekle("PA_Arayuzler", ["PI-25", "PC-01", "PC-05, PC-06", "Veri / ayrık", "Polarizasyon seçimi (H/V)", "→"])
         v.model_rep("LA_Fonksiyonlar", "Teknik seçimi, ≥4 tehdit için zaman/frekans/sektör kaynağı atama",
                     "Teknik seçimi, ≥4 tehdit için zaman/frekans/sektör kaynağı atama; tehdit polarizasyonuna göre TX "
                     "polarizasyonu (H/V) seçimi")
@@ -459,10 +460,10 @@ def twt_olcekle(v, kod, A, P):
     v.rep("MPM-LA-043", f"≈ {B['heat']} W", f"≈ {heat} W")
     v.rep("MPM-LA-043", f"≈ {B['avg']} W", f"≈ {avg} W")
     v.rep("MPM-LA-044", "≥ 200 W CW", f"≥ {A['path']} W CW")
-    # lineer döngü bütçesi (Kosit_Butcesi §2): izolasyon 85 − pay 10 − MPM lineer kazancı
+    # lineer döngü bütçesi (EsKonum_Butcesi §2): izolasyon 85 − pay 10 − MPM lineer kazancı
     kalan = 85 - 10 - lin
     v.rep("EHS-PA-107", f"≈ ≤ {85 - 10 - 56} dB", f"≈ ≤ {tr(kalan, 0)} dB", alan=("deger",))
-    v.note("EHS-PA-107", f"Alma yolu + Teknik Üreteci için kalan: 85 − 10 − {tr(lin)} ≈ {tr(kalan)} dB (Kosit_Butcesi B24).")
+    v.note("EHS-PA-107", f"Alma yolu + Teknik Üreteci için kalan: 85 − 10 − {tr(lin)} ≈ {tr(kalan)} dB (EsKonum_Butcesi B24).")
     nf = 11.5 - (lin - 56)
     v.note("MPM-LA-066", f"Lineer kazanç {tr(lin)} dB ile −47 dBm/MHz bant içi gürültü için zincir NF ≤ {tr(nf)} dB gerekir.")
     v.rep("MPM-LA-072", "≥ 56 dB", f"≥ {tr(lin)} dB")
@@ -740,6 +741,13 @@ def pod_donusumu(v, kod, A, m, P, o):
             D="Aracı seviyesinde tek LRU (yapı)",
             E="Platform pylonu (askı, sway-brace, umbilikal), ram hava, tüm LRM'ler (montaj, soğutma havası)")
     v.model(pa, "PC-09", B="Jammer RX antenleri (2 adet ön/arka, pod içinde, TBR)", D=lrm)
+    pi = "PA_Arayuzler"
+    v.model(pi, "PI-07", E="Ön anten (burun)")
+    v.model(pi, "PI-08", E="Arka anten (kuyruk)")
+    v.model(pi, "PI-10", E=f"Pylon gücü {besl} (umbilikal) → pod güç modülü")
+    v.model(pi, "PI-12", E="İç 28 VDC bara (SSPC kanalları)")
+    v.model(pi, "PI-13", E="Görev verisi, yetki, EMCON ↔ durum ve rapor (pylon umbilikali üzerinden)")
+    v.model(pi, "PI-22", E="Isı (ram hava + fan), pylon askısı ve sway-brace")
     v.model(pa, "PC-10", B="RWR antenleri (2 adet ön/arka, her biri ±60°, TBR)", D=lrm)
     la = "LA_Bilesenler"
     v.model(la, "LC-04", D="PC-04 RF Anahtar (SPDT)/kablolama; PC-05 Ön anten (burun); PC-06 Arka anten (kuyruk)")
@@ -811,7 +819,7 @@ def konv_twt(v, m, kt):
     v.toplu(["ALT"], "metin", "MPC-02 Mini-TWT:", "MPC-02 Konvansiyonel TWT:")
     v.rep("MPM-SA-040", "Mini-TWT katot ömrü", "TWT katot ömrü", alan=("metin",))
     v.model("MPM_PA_Bilesenler", "MPC-02", B=f"Konvansiyonel TWT (≈ {round(m['pamp'])} W, tek tüp, TBR)",
-            D="Satın alınan bileşen (kritik, uzun tedarik)",
+            D="RF yükselteç tüpü (6–18 GHz helis TWT, konvansiyonel)",
             E=f"Gridli, PPM odaklı helix, çok kademeli kolektör; 6–18 GHz CW tek tüp ({kt})")
     v.sayfa_rep("MPM_PA_Bilesenler", "Mini-TWT", "Konvansiyonel TWT")
     v.model("PA_Bilesenler", "PC-03", B="MPM (SSPA + konvansiyonel TWT + EPC)")
@@ -1011,17 +1019,18 @@ def jet_donusumu(v, kod, kutup=True, pod=False, ac=False):
     v.note("EHS-SA-057", "Jet kurban alıcı listesi (ateş kontrol radarı, IFF, TACAN, veri bağı) platformla güncellenmeli.",
            acik="K-J-04")
     if not pod:
-        v.note("EHS-SA-060", "Jette antenler arası mesafe MALE'den kısa; Kosit_Butcesi izolasyonları yeniden hesaplanmalı.",
+        v.note("EHS-SA-060", "Jette antenler arası mesafe MALE'den kısa; EsKonum_Butcesi izolasyonları yeniden hesaplanmalı.",
                acik="K-J-04")
     v.sayfa_rep("MPM_Aktorler", "MALE İHA güç bütçesi kısıtlı", "Jet güç bütçesi (28 VDC; 115 VAC mevcut)")
     v.sayfa_rep("MPM_Aktorler", "Pervaneli MALE titreşim spektrumu", "Jet titreşim spektrumu (514.8 Kat. 12) ve 9 g ivme")
     # Arcadia model sayfaları: OA (platform, aktörler, senaryolar), LA/PA arayüzleri
-    for sh in ("OA_Varliklar", "OA_Kabiliyetler", "OA_Faaliyetler", "OA_Senaryolar"):
+    for sh in ("OA_Varliklar", "OA_Kabiliyetler", "OA_Faaliyetler", "OA_Senaryolar", "SA_Aktorler", "SA_Fonksiyonlar"):
         v.sayfa_rep(sh, "İHA'mız", "uçağımız (jet)")
         v.sayfa_rep(sh, "İHA'lar", "uçaklar")
         v.sayfa_rep(sh, "İHA", "uçak")
     v.model("OA_Varliklar", "OE-01", C="Görevi icra eden, korunan platform (jet; insanlı veya insansız, TBR K-J-01)")
     v.model("OA_Varliklar", "OE-02", B="Pilot / görev bilgisayarı (insansız jette YKİ / operatör)")
+    v.model("SA_Aktorler", "SAC-01", B="Pilot / görev bilgisayarı (insansız jette YKİ / operatör)")
     v.model_rep("OA_Kabiliyetler", "Operatör kontrolünde", "Pilot / operatör kontrolünde")
     v.model("OA_Senaryolar", "OS-05", B="YKİ ile veri bağı kaybı (yalnız insansız jet; insanlıda pilot kontrolü sürer)")
     v.model("OA_Senaryolar", "OS-06", B="Yüksek irtifa / yüksek hızda karıştırma (jet zarfı: 50.000 ft, +71 °C, TBR)")
@@ -1081,7 +1090,7 @@ def jet_donusumu(v, kod, kutup=True, pod=False, ac=False):
         v.kk("K-J-04", "Kurban alıcılar ve pod–platform izolasyonu (jet)",
              "Jet kurban alıcıları (ateş kontrol radarı, IFF, TACAN, veri bağı) ve pod antenleri ile platform antenleri "
              "arasındaki izolasyon platform ve istasyon seçimine bağlı.",
-             "(a) İstasyon seçimiyle Kosit_Butcesi'ni yeniden hesapla. (b) Korunan frekans listesi ve susturma.",
+             "(a) İstasyon seçimiyle EsKonum_Butcesi'ni yeniden hesapla. (b) Korunan frekans listesi ve susturma.",
              "EHS-SA-057, EHS-SA-060")
     else:
         v.kk("K-J-03", "Jet soğutması ve sıcak ortam",

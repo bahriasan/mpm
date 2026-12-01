@@ -4,5 +4,5 @@ OE-02,Pilot / görev bilgisayarı (insansız jette YKİ / operatör),"Görev pla
 OE-03,Tehdit radarları,"Arama, takip, atış kontrol radarları (6-18 GHz bandındakiler)",Tehdit kütüphanesi ayrı ve gizli dokümanda tutulur
 OE-04,Dost unsurlar / Hava sahası kontrolü,"Spektrum koordinasyonu, fratricide riski"
 OE-05,Bakım personeli,"Uçuş öncesi kontrol, arıza giderme, LRU değişimi"
-OE-06,Elektromanyetik ortam,"Yoğun, çok sinyalli spektrum","Kendi alıcılarımız (GNSS, veri bağları, SATCOM, SAR, RWR/ESM, altimetre, IFF) kurban olarak Kosit_Butcesi'nde."
+OE-06,Elektromanyetik ortam,"Yoğun, çok sinyalli spektrum","Kendi alıcılarımız (GNSS, veri bağları, SATCOM, SAR, RWR/ESM, altimetre, IFF) kurban olarak EsKonum_Butcesi'nde."
 OE-07,Korunan uçak paketi,"Eskort rolünde korunan, aynı sınıf uçaklar",Eskort ile aynı çözünürlük hücresinde uçar

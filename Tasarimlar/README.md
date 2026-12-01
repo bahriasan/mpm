@@ -25,9 +25,10 @@ K-05'teki ±45° / ±135°'de kalır. Faz dizisi şimdilik kapsam dışı.
 
 ## IHA/ — MALE İHA
 
-**Arcadia model diyagramları:** [`IHA/Model_IHA.md`](IHA/Model_IHA.md) (ortak) ve [`IHA/Model_IHA_Varyantlar.md`](IHA/Model_IHA_Varyantlar.md) (farklar) — OA, LA, PA, MPM (LA/PA) ve konfigürasyon
-parçaları (alt bileşenler) Mermaid olarak; ortak kısımlar V0'dan bir kez, varyantlarda yalnız V0'a göre farklar
-(fark tablosu + fark diyagramları). `py tools/model_cizim.py IHA` ile model sayfalarından üretilir.
+**Arcadia model diyagramları:** [`IHA/Model_IHA.md`](IHA/Model_IHA.md) (EH sistemi: OA → SA → LA → PA),
+[`IHA/Model_IHA_MPM.md`](IHA/Model_IHA_MPM.md) (MPM alt sistemi: bağlam, SA, durumlar, LA, PA, konfigürasyon ağacı) ve
+[`IHA/Model_IHA_Varyantlar.md`](IHA/Model_IHA_Varyantlar.md) (farklar); ortak kısımlar V0'dan bir kez, varyantlarda yalnız
+V0'a göre farklar. `py tools/model_cizim.py IHA` ile model sayfalarından üretilir.
 
 | Dosya | Anten ve polarizasyon | MPM çıkışı | Ek parça |
 |---|---|---|---|
@@ -44,7 +45,8 @@ MPM 135 W / DC 560 W, sistem ≈ 870 W ve ≈ 34,9 kg (limit 30 kg, ≈ 4,9 kg a
 
 ## Ucak/ — jet
 
-**Arcadia model diyagramları:** [`Ucak/Model_Ucak.md`](Ucak/Model_Ucak.md) (ortak, J0'dan),
+**Arcadia model diyagramları:** [`Ucak/Model_Ucak.md`](Ucak/Model_Ucak.md) (EH sistemi, J0'dan),
+[`Ucak/Model_Ucak_MPM.md`](Ucak/Model_Ucak_MPM.md) (MPM alt sistemi),
 [`Ucak/Model_Ucak_Varyantlar.md`](Ucak/Model_Ucak_Varyantlar.md) (J1–J3 farkları) ve
 [`Ucak/Model_Ucak_Podlar.md`](Ucak/Model_Ucak_Podlar.md) (JP1 farkları); her birinin PDF'i yanında.
 
@@ -84,12 +86,25 @@ LRM'ler) ve LA tahsisleri; jette OA (platform, pilot/YKİ, senaryolar, OS-11 man
 Varyantlara özgü açık kararlar `Acik_Kararlar` sayfasında `K-V1-xx`, `K-V2-xx`, `K-V3-xx`, `K-P-xx`, `K-J-xx` / `K-Jn-xx` koduyla.
 Lineer alanın üst noktası ve sabit güç seviyesi P1dB − 3 dB (kullanıcı kararı 2026-11-30, İşPaketi-2 ile uyumlu).
 
+**Model yapısı (kullanıcı inceleme notları, 2026-12-01):**
+- EH sistemi SA katmanı: `SA_Aktorler` (SAC-xx, sistem bağlamı) ve `SA_Fonksiyonlar` (SF-xx, OA faaliyetlerinden); LF'ler
+  SF'lere bağlıdır. Fiziksel arayüzler yönlü: `PA_Arayuzler` (PI-xx).
+- MPM izlenebilirliği: EHS LF → MPM fonksiyonu (MF, `MPM_Fonksiyonlar` E/F sütunları) → MLF → MLC → MPC → alt bileşen.
+- MPM mantıksal bileşenleri üç paralel akışta: 1 RF sinyal yolu (MLC-01 RF Giriş Katı → MLC-02 Sürücü Yükselteç → MLC-03
+  TWT Yükselteç → MLC-04 Çıkış Katı), 2 besleme ve yüksek gerilim (MLC-05 Besleme Giriş Katı → MLC-06 HV Üretimi ve Işın
+  Modülasyonu), 3 kontrol, emniyet, izleme ve termal (MLC-07…11). Mantıksal arayüzler `MPM_LA_Arayuzler` (MLI-xx), yönlü.
+- MPM fiziksel bileşenleri: MPC-01 SSPA Sürücü Modülü (giriş katı + sürücü), MPC-02 TWT, MPC-03 Çıkış Katı, MPC-04 EPC (tek
+  bileşen; giriş/LV ve HV bölümleri ALT seviyesinde), MPC-05 Kontrol Kartı, MPC-06 MPM Yazılımı (YKK), MPC-07 Şasi ve Termal
+  Yapı. Fiziksel arayüzler `MPM_PA_Arayuzler` (MPI-xx), yönlü. Eski → yeni numaralar `Rehber` sayfasında.
+- Terimler (`Rehber`): besleme (eski "primer güç"), elektronik kart (CCA), yazılım konfigürasyon kalemi (YKK, CSCI),
+  eş-konum (co-site) bütçesi (`EsKonum_Butcesi`, eski `Kosit_Butcesi`).
+
 ### Üretim
 
 ```
 py tools/varyantlar.py            # V1, V2, V3, P (IHA/) ve J0–J3, JP1 (Ucak/); seçmek için: py tools/varyantlar.py V2 JP1
 py tools/anten_trade.py           # Anten_Trade.xlsx
-py tools/model_cizim.py           # IHA/Model_IHA*.md ve Ucak/Model_Ucak*.md (Arcadia diyagramları)
+py tools/model_cizim.py           # IHA/Model_IHA*.md ve Ucak/Model_Ucak*.md (EH sistemi, MPM, farklar)
 py tools/pdf_uret.py              # tüm PDF'ler: model dokümanları + her tasarımın gereksinim dokümanı
 py tools/export_csv.py Tasarimlar/IHA/V1_QuadRidge_EgikTekPort.xlsx Tasarimlar/IHA/csv_V1   # diff için CSV
 ```

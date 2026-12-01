@@ -1,11 +1,12 @@
-﻿ID,Mantıksal Bileşen,Fonksiyonlar,PA'ya tahsis (MPM_PA_Bilesenler)
-MLC-01,RF Giriş ve Sürücü Zinciri,"MLF-01, MLF-02, MLF-05 (sürücü tarafı)",MPC-01
-MLC-02,Yüksek Güç Yükseltici,MLF-03,MPC-02
-MLC-03,Çıkış Koşullandırma,MLF-04,MPC-03
-MLC-04,Primer Güç Koşullandırma,MLF-07,MPC-04
-MLC-05,Yüksek Gerilim Üretimi ve Işın Modülasyonu,"MLF-08, MLF-05 (ışın tarafı)",MPC-05
-MLC-06,Kontrol ve Sıralama,"MLF-09, MLF-12",MPC-06 + MPC-08
-MLC-07,Koruma,MLF-10,MPC-06 (karşılaştırıcılar) + MPC-05 (HV kesme) + MPC-08
-MLC-08,Emisyon Emniyeti (donanım),MLF-06,MPC-06 (programlanamaz ayrık lojik)
-MLC-09,İzleme ve BIT,MLF-11,MPC-06 + MPC-08 (sensörler MPC-03/05/07'de)
-MLC-10,Termal ve Yapısal,MLF-13,MPC-07
+﻿ID,Mantıksal Bileşen,Fonksiyonlar,PA'ya tahsis (MPM_PA_Bilesenler),Akış (paralel)
+MLC-01,RF Giriş Katı,"MLF-01, MLF-05 (RF anahtarı), MLF-14 (kazanç ayarı)",MPC-01,1 — RF sinyal yolu
+MLC-02,Sürücü Yükselteç,MLF-02,MPC-01,1 — RF sinyal yolu
+MLC-03,TWT Yükselteç,MLF-03,MPC-02,1 — RF sinyal yolu
+MLC-04,Çıkış Katı,MLF-04,MPC-03,1 — RF sinyal yolu
+MLC-05,Besleme Giriş Katı,MLF-07,MPC-04 (giriş/LV bölümü),2 — Besleme ve yüksek gerilim
+MLC-06,HV Üretimi ve Işın Modülasyonu,"MLF-08, MLF-05 (ışın tarafı)",MPC-04 (HV bölümü),2 — Besleme ve yüksek gerilim
+MLC-07,Kontrol ve Sıralama,"MLF-09, MLF-12, MLF-14",MPC-05 + MPC-06,"3 — Kontrol, emniyet, izleme ve termal"
+MLC-08,Emisyon Emniyeti (donanım),MLF-06,MPC-05 (programlanamaz ayrık lojik),"3 — Kontrol, emniyet, izleme ve termal"
+MLC-09,Arıza Algılama ve Koruma Kesmesi,MLF-10,MPC-05 (karşılaştırıcılar) + MPC-04 (HV kesme) + MPC-06,"3 — Kontrol, emniyet, izleme ve termal"
+MLC-10,İzleme ve BIT,MLF-11,MPC-05 + MPC-06 (sensörler MPC-03/04/07'de),"3 — Kontrol, emniyet, izleme ve termal"
+MLC-11,Termal ve Yapısal,MLF-13,MPC-07,"3 — Kontrol, emniyet, izleme ve termal"

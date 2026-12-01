@@ -20,7 +20,7 @@ MPM kütle limiti,"6,9 kg"
 "Az kapsama (≥ 26 dBW, 4 sabit sektör)",%22–35,bant içi
 Sistem kütlesi / yayın DC,"≈ 35,7 kg / ≈ 1663 W",limit 30 kg / 1050 W
 Kaynak,Anten_Trade.xlsx (tools/anten_trade.py),aynı model: tools/anten_model.py
-Tabana göre değişiklik günlüğü (316 kayıt)
+Tabana göre değişiklik günlüğü (317 kayıt)
 Yer / ID,İşlem,Ayrıntı
 MPM-SA-002,değişti,en az 150 W CW → en az 355 W CW
 MPM-SA-002,deger yeniden yazıldı,≥355 W
@@ -47,7 +47,7 @@ MPM-LA-043,değişti,≈ 466 W → ≈ 1053 W
 MPM-LA-043,değişti,≈ 373 W → ≈ 842 W
 MPM-LA-044,değişti,≥ 200 W CW → ≥ 450 W CW
 EHS-PA-107,değişti,≈ ≤ 19 dB → ≈ ≤ 15 dB
-EHS-PA-107,not,"Varyant J3: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 59,7 ≈ 15,3 dB (Kosit_Butcesi B24)."
+EHS-PA-107,not,"Varyant J3: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 59,7 ≈ 15,3 dB (EsKonum_Butcesi B24)."
 MPM-LA-066,not,"Varyant J3: Lineer kazanç 59,7 dB ile −47 dBm/MHz bant içi gürültü için zincir NF ≤ 7,8 dB gerekir."
 MPM-LA-072,değişti,"≥ 56 dB → ≥ 59,7 dB"
 MPM-LA-072,değişti,"≥ 46 dBm → ≥ 49,7 dBm"
@@ -150,6 +150,7 @@ ALT_Bilesenler!SC-ANT-04,model satırı eklendi,PC-05/06
 LA_Fonksiyonlar,toplu metin,birine yönlendirilmesi ve ışınması → birine yönlendirilmesi ve H/V seçilebilir doğrusal polarizasyon ile ışınması (1 hücre)
 PA_Bilesenler!PC-05,model E,RF Anahtar → RF Anahtar; PC-01 RWR-GY (polarizasyon anahtarı komutu)
 PA_Bilesenler!PC-06,model E,RF Anahtar → RF Anahtar; PC-01 RWR-GY (polarizasyon anahtarı komutu)
+PA_Arayuzler!PI-25,model satırı eklendi,PC-01
 LA_Fonksiyonlar,toplu metin,"Teknik seçimi, ≥4 tehdit için zaman/frekans/sektör kaynağı atama → Teknik seçimi, ≥4 tehdit için zaman/frekans/sektör kaynağı atama; tehdit polarizasyonuna göre TX polarizasyonu (H/V) seçimi (1 hücre)"
 EHS-SA-002,not,"Varyant J3: Ana hüzmede ERP 31,00 dBW (bant içi en düşük kazanç 11,5 dBi, 355 W, polarizasyon + ek kayıp 3,50 dB dahil)."
 EHS-SA-003,not,AÇIK KARAR K-J3-01 (Varyant J3): Gerçek antenin hüzmesi dar (Az HPBW 10–24°): 4 sabit sektörle azimutun yalnız ≈ %22–35'i 26 dBW alıyor; El ±30° sağlanmıyor.
@@ -257,7 +258,7 @@ EHS-SA-013,not,AÇIK KARAR K-J-01 (Varyant J3): İnsanlı jette YKİ veri bağı
 EHS-SA-021,not,Varyant J3: Jette 28 VDC ve 115 VAC 400 Hz baraları var; 28 VDC korunur.
 EHS-SA-028,not,"AÇIK KARAR K-J-01 (Varyant J3): Jet çevre profilinde (titreşim, sıcaklık) MTBF tahmini yeniden yapılmalı."
 EHS-SA-057,not,"AÇIK KARAR K-J-04 (Varyant J3): Jet kurban alıcı listesi (ateş kontrol radarı, IFF, TACAN, veri bağı) platformla güncellenmeli."
-EHS-SA-060,not,AÇIK KARAR K-J-04 (Varyant J3): Jette antenler arası mesafe MALE'den kısa; Kosit_Butcesi izolasyonları yeniden hesaplanmalı.
+EHS-SA-060,not,AÇIK KARAR K-J-04 (Varyant J3): Jette antenler arası mesafe MALE'den kısa; EsKonum_Butcesi izolasyonları yeniden hesaplanmalı.
 MPM_Aktorler,toplu metin,MALE İHA güç bütçesi kısıtlı → Jet güç bütçesi (28 VDC; 115 VAC mevcut) (1 hücre)
 MPM_Aktorler,toplu metin,Pervaneli MALE titreşim spektrumu → Jet titreşim spektrumu (514.8 Kat. 12) ve 9 g ivme (1 hücre)
 OA_Varliklar,toplu metin,İHA'mız → uçağımız (jet) (1 hücre)
@@ -266,8 +267,10 @@ OA_Varliklar,toplu metin,İHA → uçak (1 hücre)
 OA_Kabiliyetler,toplu metin,İHA → uçak (1 hücre)
 OA_Faaliyetler,toplu metin,İHA → uçak (1 hücre)
 OA_Senaryolar,toplu metin,İHA → uçak (1 hücre)
+SA_Aktorler,toplu metin,İHA → uçak (1 hücre)
 OA_Varliklar!OE-01,model C,"Görevi icra eden, korunan platform → Görevi icra eden, korunan platform (jet; insanlı veya insansız, TBR K-J-01)"
 OA_Varliklar!OE-02,model B,YKİ / Operatör → Pilot / görev bilgisayarı (insansız jette YKİ / operatör)
+SA_Aktorler!SAC-01,model B,YKİ / Operatör (platform görev bilgisayarı üzerinden) → Pilot / görev bilgisayarı (insansız jette YKİ / operatör)
 OA_Kabiliyetler,toplu metin,Operatör kontrolünde → Pilot / operatör kontrolünde (1 hücre)
 OA_Senaryolar!OS-05,model B,YKİ ile veri bağı kaybı → YKİ ile veri bağı kaybı (yalnız insansız jet; insanlıda pilot kontrolü sürer)
 OA_Senaryolar!OS-06,model B,"Yüksek irtifada uzun süreli karıştırma → Yüksek irtifa / yüksek hızda karıştırma (jet zarfı: 50.000 ft, +71 °C, TBR)"
@@ -310,15 +313,13 @@ K-J-04,açık karar,Anten entegrasyonu (jet gövdesi)
 ALT,toplu metin,MPC-02 Mini-TWT: → MPC-02 Konvansiyonel TWT: (12 satır)
 MPM-SA-040,değişti,Mini-TWT katot ömrü → TWT katot ömrü
 MPM_PA_Bilesenler!MPC-02,model B,"Mini-TWT → Konvansiyonel TWT (≈ 398 W, tek tüp, TBR)"
-MPM_PA_Bilesenler!MPC-02,model D,"Satın alınan bileşen (kritik) → Satın alınan bileşen (kritik, uzun tedarik)"
+MPM_PA_Bilesenler!MPC-02,model D,"RF yükselteç tüpü (6–18 GHz helis TWT) → RF yükselteç tüpü (6–18 GHz helis TWT, konvansiyonel)"
 MPM_PA_Bilesenler!MPC-02,model E,"Gridli, PPM odaklı, harmonik bastırmalı helix, 4 kademeli kolektör → Gridli, PPM odaklı helix, çok kademeli kolektör; 6–18 GHz CW tek tüp (K-J3-05)"
 PA_Bilesenler!PC-03,model B,MPM (SSPA + TWT + EPC) → MPM (SSPA + konvansiyonel TWT + EPC)
 "EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu kaynak,Mini-TWT → TWT (2 satır)
-MPM_Fonksiyonlar,toplu metin,Mini-TWT → Konvansiyonel TWT (2 hücre)
 MPM_PA_Butceler,toplu metin,MPC-02 Mini-TWT → MPC-02 Konvansiyonel TWT (3 hücre)
 MPM_PA_Butceler,toplu metin,Mini-TWT tipik → TWT tipik (1 hücre)
 MPM_LA_Butceler,toplu metin,Mini-TWT tipik → TWT tipik (2 hücre)
-Rehber,toplu metin,Mini-TWT → Konvansiyonel TWT (2 hücre)
 EHS-SA,toplu metin,28 dBW → 31 dBW (1 satır)
 EHS-SA,toplu metin,23 dBW → 26 dBW (1 satır)
 EHS-SA,toplu deger,28 dBW → 31 dBW (1 satır)

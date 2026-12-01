@@ -7,5 +7,5 @@ PC-05,"TX Anten — Ön, 2 adet: FR (+45°), FL (−45°)",LC-04,LRU,RF Anahtar
 PC-06,"TX Anten — Arka, 2 adet: AR (+135°), AL (−135°)",LC-04,LRU,RF Anahtar
 PC-07,"Güç Dağıtım Birimi (PDU, SSPC kanallı, izlemeli)",LC-07,LRU,"Platform 28 VDC barası, tüm PC'ler (güç), PC-01 RWR-GY (veri: kanal durumu/komut), platform 'EH güç kes' ayrığı"
 PC-08,Montaj / Soğutma Arayüzü,LC-08,Yapısal,"Platform ECS hava kanalı, tüm LRU'lar"
-PC-09,"Jammer RX antenleri (2 adet ön/arka, TBR)",LC-10 (anten),Gövde antenleri,PC-02 Jammer LRU; TX antenlerine karşı izolasyon (Kosit_Butcesi §2)
+PC-09,"Jammer RX antenleri (2 adet ön/arka, TBR)",LC-10 (anten),Gövde antenleri,PC-02 Jammer LRU; TX antenlerine karşı izolasyon (EsKonum_Butcesi §2)
 PC-10,"RWR antenleri (4 adet, 360°, TBR)",LC-11 (anten),Gövde antenleri,PC-01 RWR LRU

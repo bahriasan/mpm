@@ -1,0 +1,10 @@
+﻿ID,Sistem aktörü,OA karşılığı,EH sistemiyle değişim (akış),Arayüz tipi
+SAC-01,Pilot / görev bilgisayarı (insansız jette YKİ / operatör),OE-02,"Görev verisi, emisyon yetkisi ve EMCON → ; ← durum, tehdit ve arıza raporu",Veri
+SAC-02,Platform (görev bilgisayarı ve ayrık sinyaller),OE-01,"Master Arm, WoW, EMCON hard-inhibit ayrıkları →",Ayrık
+SAC-03,Platform elektrik sistemi,OE-01,28 VDC besleme → ; 'EH güç kes' ayrığı →,Güç
+SAC-04,Platform yapısı ve soğutma (ECS),OE-01,Montaj ve soğutma havası → ; ← ısı,Termal / mekanik
+SAC-05,Tehdit radarları,OE-03,"Radar sinyali → (algılama, jammer alma) ; ← karıştırma ışıması",RF (serbest uzay)
+SAC-06,"Eş-konumlu alıcılar (GNSS, veri bağı, SATCOM, SAR, IFF)",OE-06,← istenmeyen emisyon (eş-konum girişimi); korunan frekans/zaman paylaşımı görev verisinde,EM
+SAC-07,Bakım personeli / yer destek ekipmanı,OE-05,"IBIT, arıza kaydı okuma, görev verisi/yazılım yükleme ↔",Veri / fiziksel
+SAC-08,Korunan uçak paketi (eskort rolü),OE-07,"Konum ve tehdit bilgisi ↔ (platform veri bağı üzerinden, dolaylı)",Veri (dolaylı)
+SAC-09,Dost unsurlar / hava sahası kontrolü,OE-04,"Spektrum koordinasyonu (görev verisiyle, dolaylı)",Dolaylı

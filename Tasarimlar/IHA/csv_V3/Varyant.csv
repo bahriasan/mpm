@@ -18,7 +18,7 @@ MPM kütle limiti,"4,2 kg"
 "Az kapsama (≥ 23 dBW, 4 sabit sektör)",%22–35,bant içi
 Sistem kütlesi / yayın DC,"≈ 33,0 kg / ≈ 755 W",limit 30 kg / 1050 W
 Kaynak,Anten_Trade.xlsx (tools/anten_trade.py),aynı model: tools/anten_model.py
-Tabana göre değişiklik günlüğü (180 kayıt)
+Tabana göre değişiklik günlüğü (181 kayıt)
 Yer / ID,İşlem,Ayrıntı
 MPM-SA-002,değişti,en az 150 W CW → en az 120 W CW
 MPM-SA-002,deger yeniden yazıldı,≥120 W
@@ -45,7 +45,7 @@ MPM-LA-043,değişti,≈ 466 W → ≈ 380 W
 MPM-LA-043,değişti,≈ 373 W → ≈ 304 W
 MPM-LA-044,değişti,≥ 200 W CW → ≥ 160 W CW
 EHS-PA-107,değişti,≈ ≤ 19 dB → ≈ ≤ 20 dB
-EHS-PA-107,not,"Varyant V3: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 55,0 ≈ 20,0 dB (Kosit_Butcesi B24)."
+EHS-PA-107,not,"Varyant V3: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 55,0 ≈ 20,0 dB (EsKonum_Butcesi B24)."
 MPM-LA-066,not,"Varyant V3: Lineer kazanç 55,0 dB ile −47 dBm/MHz bant içi gürültü için zincir NF ≤ 12,5 dB gerekir."
 MPM-LA-072,değişti,"≥ 56 dB → ≥ 55,0 dB"
 MPM-LA-072,değişti,"≥ 46 dBm → ≥ 45,0 dBm"
@@ -145,6 +145,7 @@ ALT_Bilesenler!SC-ANT-04,model satırı eklendi,PC-05/06
 LA_Fonksiyonlar,toplu metin,birine yönlendirilmesi ve ışınması → birine yönlendirilmesi ve H/V seçilebilir doğrusal polarizasyon ile ışınması (1 hücre)
 PA_Bilesenler!PC-05,model E,RF Anahtar → RF Anahtar; PC-01 RWR-GY (polarizasyon anahtarı komutu)
 PA_Bilesenler!PC-06,model E,RF Anahtar → RF Anahtar; PC-01 RWR-GY (polarizasyon anahtarı komutu)
+PA_Arayuzler!PI-25,model satırı eklendi,PC-01
 LA_Fonksiyonlar,toplu metin,"Teknik seçimi, ≥4 tehdit için zaman/frekans/sektör kaynağı atama → Teknik seçimi, ≥4 tehdit için zaman/frekans/sektör kaynağı atama; tehdit polarizasyonuna göre TX polarizasyonu (H/V) seçimi (1 hücre)"
 EHS-SA-002,not,"Varyant V3: Ana hüzmede ERP 28,04 dBW (bant içi en düşük kazanç 11,5 dBi, 120 W, polarizasyon + ek kayıp 1,75 dB dahil)."
 EHS-SA-003,not,AÇIK KARAR K-V3-01 (Varyant V3): Gerçek antenin hüzmesi dar (Az HPBW 10–24°): 4 sabit sektörle azimutun yalnız ≈ %22–35'i 23 dBW alıyor; El ±30° sağlanmıyor.

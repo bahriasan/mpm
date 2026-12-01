@@ -20,7 +20,7 @@ MPM kütle limiti,"6,0 kg"
 Kapsama (≥ 26 dBW),ön/arka koni ±9° (6 GHz'te ≈ ±16°),yan sektörler kapsanmaz (kullanıcı kararı)
 Sistem kütlesi / yayın DC,"≈ 36,5 kg / ≈ 1434 W",limit 30 kg / 1050 W
 Kaynak,Anten_Trade.xlsx (tools/anten_trade.py),aynı model: tools/anten_model.py
-Tabana göre değişiklik günlüğü (418 kayıt)
+Tabana göre değişiklik günlüğü (424 kayıt)
 Yer / ID,İşlem,Ayrıntı
 MPM-SA-002,değişti,en az 150 W CW → en az 270 W CW
 MPM-SA-002,deger yeniden yazıldı,≥270 W
@@ -44,7 +44,7 @@ MPM-LA-043,değişti,≈ 466 W → ≈ 809 W
 MPM-LA-043,değişti,≈ 373 W → ≈ 647 W
 MPM-LA-044,değişti,≥ 200 W CW → ≥ 340 W CW
 EHS-PA-107,değişti,≈ ≤ 19 dB → ≈ ≤ 16 dB
-EHS-PA-107,not,"Varyant JP1: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 58,6 ≈ 16,4 dB (Kosit_Butcesi B24)."
+EHS-PA-107,not,"Varyant JP1: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 58,6 ≈ 16,4 dB (EsKonum_Butcesi B24)."
 MPM-LA-066,not,"Varyant JP1: Lineer kazanç 58,6 dB ile −47 dBm/MHz bant içi gürültü için zincir NF ≤ 8,9 dB gerekir."
 MPM-LA-072,değişti,"≥ 56 dB → ≥ 58,6 dB"
 MPM-LA-072,değişti,"≥ 46 dBm → ≥ 48,6 dBm"
@@ -233,8 +233,10 @@ OA_Varliklar,toplu metin,İHA → uçak (1 hücre)
 OA_Kabiliyetler,toplu metin,İHA → uçak (1 hücre)
 OA_Faaliyetler,toplu metin,İHA → uçak (1 hücre)
 OA_Senaryolar,toplu metin,İHA → uçak (1 hücre)
+SA_Aktorler,toplu metin,İHA → uçak (1 hücre)
 OA_Varliklar!OE-01,model C,"Görevi icra eden, korunan platform → Görevi icra eden, korunan platform (jet; insanlı veya insansız, TBR K-J-01)"
 OA_Varliklar!OE-02,model B,YKİ / Operatör → Pilot / görev bilgisayarı (insansız jette YKİ / operatör)
+SA_Aktorler!SAC-01,model B,YKİ / Operatör (platform görev bilgisayarı üzerinden) → Pilot / görev bilgisayarı (insansız jette YKİ / operatör)
 OA_Kabiliyetler,toplu metin,Operatör kontrolünde → Pilot / operatör kontrolünde (1 hücre)
 OA_Senaryolar!OS-05,model B,YKİ ile veri bağı kaybı → YKİ ile veri bağı kaybı (yalnız insansız jet; insanlıda pilot kontrolü sürer)
 OA_Senaryolar!OS-06,model B,"Yüksek irtifada uzun süreli karıştırma → Yüksek irtifa / yüksek hızda karıştırma (jet zarfı: 50.000 ft, +71 °C, TBR)"
@@ -395,13 +397,19 @@ PA_Bilesenler!PC-08,model D,Yapısal → Aracı seviyesinde tek LRU (yapı)
 PA_Bilesenler!PC-08,model E,"Platform ECS hava kanalı, tüm LRU'lar → Platform pylonu (askı, sway-brace, umbilikal), ram hava, tüm LRM'ler (montaj, soğutma havası)"
 PA_Bilesenler!PC-09,model B,"Jammer RX antenleri (2 adet ön/arka, TBR) → Jammer RX antenleri (2 adet ön/arka, pod içinde, TBR)"
 PA_Bilesenler!PC-09,model D,Gövde antenleri → LRM (pod içinde)
+PA_Arayuzler!PI-07,model E,Ön antenler (FR/FL) → Ön anten (burun)
+PA_Arayuzler!PI-08,model E,Arka antenler (AR/AL) → Arka anten (kuyruk)
+PA_Arayuzler!PI-10,model E,28 VDC platform beslemesi → Pylon gücü 115/200 VAC 3 faz 400 Hz (umbilikal) → pod güç modülü
+PA_Arayuzler!PI-12,model E,28 VDC (SSPC kanalları) → İç 28 VDC bara (SSPC kanalları)
+PA_Arayuzler!PI-13,model E,"Görev verisi, yetki, EMCON ↔ durum ve rapor → Görev verisi, yetki, EMCON ↔ durum ve rapor (pylon umbilikali üzerinden)"
+PA_Arayuzler!PI-22,model E,"Isı (ECS havası), montaj → Isı (ram hava + fan), pylon askısı ve sway-brace"
 PA_Bilesenler!PC-10,model B,"RWR antenleri (4 adet, 360°, TBR) → RWR antenleri (2 adet ön/arka, her biri ±60°, TBR)"
 PA_Bilesenler!PC-10,model D,Gövde antenleri → LRM (pod içinde)
 LA_Bilesenler!LC-04,model D,"PC-04 RF Anahtar (SP4T)/Kablolama; PC-05 Ön Antenler (FR, FL); PC-06 Arka Antenler (AR, AL) → PC-04 RF Anahtar (SPDT)/kablolama; PC-05 Ön anten (burun); PC-06 A"
 LA_Bilesenler!LC-07,model D,PC-07 Güç Dağıtım Birimi → PC-07 Pod güç modülü (115/200 VAC 3 faz 400 Hz → 28 VDC)
 LA_Bilesenler!LC-08,model D,PC-08 Montaj/Soğutma Arayüzü; her PC'nin ısı yolu → PC-08 Pod yapısı ve soğutma (ram hava + fan); her LRM'nin ısı yolu
 LA_Fonksiyonlar!LF-05,model C,RF'nin dört TX antenden (FR/FL/AR/AL) birine yönlendirilmesi ve ışınması → RF'nin iki TX antenden (ön/arka) birine yönlendirilmesi ve ±45° eğik doğrusal polariz
-LA_Fonksiyonlar!LF-09,model C,"28 VDC primer gücün kanal bazında koruması, dağıtımı, sıralaması, izlenmesi ve uzaktan kontrolü → 115/200 VAC 3 faz 400 Hz pylon gücünün 28 VDC iç baraya dönüşt"
+LA_Fonksiyonlar!LF-09,model C,"28 VDC platform beslemesinin kanal bazında koruması, dağıtımı, sıralaması, izlenmesi ve uzaktan kontrolü → 115/200 VAC 3 faz 400 Hz pylon gücünün 28 VDC iç bara"
 LA_Fonksiyonlar!LF-10,model C,Dağıtılan ısının platform soğutmasına aktarılması → Dağıtılan ısının pod soğutmasına (ram hava + fan) aktarılması
 LA_Fonksiyonlar!LF-14,model C,"6–18 GHz tehdit radarlarının 360° algılanması, kimliklendirilmesi ve yön bulma; jammer/MPM arızasında uyarının sürmesi → 6–18 GHz tehdit radarlarının ön ve arka"
 OA_Varliklar!OE-01,model D,None → Pod varyantı: EH sistemi harici yük (pod) olarak taşınır; karıştırma ve algılama yalnız ön ve arka (kullanıcı kararı 2026-11-30)
@@ -414,15 +422,13 @@ MPM_Aktorler!ACT-08,model F,Jet titreşim spektrumu (514.8 Kat. 12) ve 9 g ivme 
 ALT,toplu metin,MPC-02 Mini-TWT: → MPC-02 Konvansiyonel TWT: (12 satır)
 MPM-SA-040,değişti,Mini-TWT katot ömrü → TWT katot ömrü
 MPM_PA_Bilesenler!MPC-02,model B,"Mini-TWT → Konvansiyonel TWT (≈ 303 W, tek tüp, TBR)"
-MPM_PA_Bilesenler!MPC-02,model D,"Satın alınan bileşen (kritik) → Satın alınan bileşen (kritik, uzun tedarik)"
+MPM_PA_Bilesenler!MPC-02,model D,"RF yükselteç tüpü (6–18 GHz helis TWT) → RF yükselteç tüpü (6–18 GHz helis TWT, konvansiyonel)"
 MPM_PA_Bilesenler!MPC-02,model E,"Gridli, PPM odaklı, harmonik bastırmalı helix, 4 kademeli kolektör → Gridli, PPM odaklı helix, çok kademeli kolektör; 6–18 GHz CW tek tüp (K-JP1-08)"
 PA_Bilesenler!PC-03,model B,MPM (SSPA + TWT + EPC) → MPM (SSPA + konvansiyonel TWT + EPC)
 "EHS-SA,EHS-LA,EHS-PA,MPM-SA,MPM-LA,MPM-PA,ALT",toplu kaynak,Mini-TWT → TWT (2 satır)
-MPM_Fonksiyonlar,toplu metin,Mini-TWT → Konvansiyonel TWT (2 hücre)
 MPM_PA_Butceler,toplu metin,MPC-02 Mini-TWT → MPC-02 Konvansiyonel TWT (3 hücre)
 MPM_PA_Butceler,toplu metin,Mini-TWT tipik → TWT tipik (1 hücre)
 MPM_LA_Butceler,toplu metin,Mini-TWT tipik → TWT tipik (2 hücre)
-Rehber,toplu metin,Mini-TWT → Konvansiyonel TWT (2 hücre)
 EHS-SA,toplu metin,28 dBW → 31 dBW (1 satır)
 EHS-SA,toplu deger,28 dBW → 31 dBW (1 satır)
 EHS-SA,toplu not,28 dBW → 31 dBW (1 satır)

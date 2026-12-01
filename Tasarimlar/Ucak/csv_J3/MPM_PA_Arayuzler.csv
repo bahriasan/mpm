@@ -1,0 +1,19 @@
+﻿ID,Kaynak,Hedef,Tür,Akış,Yön
+MPI-01,ACT-01,MPC-01,RF,RF giriş,→
+MPI-02,MPC-01,MPC-02,RF,RF sürüş,→
+MPI-03,MPC-02,MPC-03,RF,Yüksek güç RF,→
+MPI-04,MPC-03,ACT-02,RF,RF çıkış (flanş),→
+MPI-05,ACT-03,MPC-04,Güç,28 VDC besleme,→
+MPI-06,MPC-04,MPC-02,Güç,"HV: ısıtıcı, katot, helis, kolektör; grid",→
+MPI-07,MPC-04,"MPC-01, MPC-05",Güç,LV beslemeler,→
+MPI-08,ACT-05,MPC-05,Kontrol / veri,Mod komutları ↔ telemetri (RS-422),↔
+MPI-09,ACT-01,MPC-05,Kontrol / veri,Blanking (TTL),→
+MPI-10,ACT-06,MPC-05,Kontrol / veri,"EMCON, WoW, Master Arm ayrıkları",→
+MPI-11,MPC-05,MPC-01,Kontrol / veri,"Bias, VGA, RF anahtarı, inhibit",→
+MPI-12,MPC-05,MPC-04,Kontrol / veri,"HV açma/kesme, grid ↔ gerilim/akım ölçümleri",↔
+MPI-13,MPC-03,MPC-05,Kontrol / veri,İleri/yansıyan güç dedektörleri,→
+MPI-14,MPC-06,MPC-05,Kontrol / veri,Yazılım Kontrol Kartı işlemcisinde çalışır,↔
+MPI-15,ACT-07,MPC-05,Kontrol / veri,Bakım (RWR-GY üzerinden veya doğrudan),↔
+MPI-16,"MPC-01, MPC-02, MPC-03, MPC-04, MPC-05",MPC-07,Termal / mekanik,Isı yolu (taban plakası),→
+MPI-17,MPC-07,ACT-04,Termal / mekanik,Isı atımı (MPM_PA_Butceler §5),→
+MPI-18,MPC-07,ACT-08,Termal / mekanik,"Montaj, topraklama",↔

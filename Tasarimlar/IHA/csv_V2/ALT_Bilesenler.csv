@@ -7,15 +7,15 @@ SC-TWT-05,MPC-02,4 kademeli çökertilmiş kolektör (MDC),"Verim (enerji geri k
 SC-TWT-06,MPC-02,"Vakum zarfı, getter / iyon pompası",Vakum ömrü,Raf ve çalışma ömrü
 SC-TWT-07,MPC-02,HV uçları ve kapsülleme,Yüksek irtifada yalıtım,Kısmi deşarj
 SC-TWT-08,MPC-02,"Isıl/mekanik taban (kolektör ısıl arayüzü, montaj)","Isı yolu, mekanik dayanım","Isıl direnç, rezonans"
-SC-EPC-01,MPC-05,"HV inverter (sabit frekans, senkron)",DC baradan HV üretimi,"Verim, anahtarlama frekansı"
-SC-EPC-02,MPC-05,HV trafo ve doğrultucu/çarpıcı yığınları (katot + 4 kolektör),Gerilim kademeleri,"Yalıtım, kayıp"
-SC-EPC-03,MPC-05,Katot regülatörü ve çıkış filtresi,"Regülasyon, dalgalanma, droop, ark enerjisi sınırı","Dalgalanma, çıkış kapasitesi"
-SC-EPC-04,MPC-05,Isıtıcı beslemesi (katot potansiyelinde yüzen),Katot ısıtma,"Regülasyon, ani akım, izolasyon"
-SC-EPC-05,MPC-05,"Grid modülatörü (yüzen deck, izole tetik)",Işın açma/kesme,"Yükselme/düşme süresi, fail-safe kesim"
-SC-EPC-06,MPC-05,"Koruma ve algılama (helix akım sensörü, ark algılama, HV kesme)",Hızlı koruma,"Algılama süresi, doğruluk"
-SC-EPC-07,MPC-05,Bleeder ağları (2 bağımsız yol),HV deşarjı,Deşarj süresi
-SC-EPC-08,MPC-05,HV kapsülleme ve yalıtım,Yüksek irtifada yalıtım,"Kısmi deşarj, creepage"
-SC-EPC-09,MPC-05,"Telemetri bölücüleri (Vk, kolektör akımları)",İzleme,Doğruluk
+SC-EPC-01,MPC-04,"HV inverter (sabit frekans, senkron)",DC baradan HV üretimi,"Verim, anahtarlama frekansı"
+SC-EPC-02,MPC-04,HV trafo ve doğrultucu/çarpıcı yığınları (katot + 4 kolektör),Gerilim kademeleri,"Yalıtım, kayıp"
+SC-EPC-03,MPC-04,Katot regülatörü ve çıkış filtresi,"Regülasyon, dalgalanma, droop, ark enerjisi sınırı","Dalgalanma, çıkış kapasitesi"
+SC-EPC-04,MPC-04,Isıtıcı beslemesi (katot potansiyelinde yüzen),Katot ısıtma,"Regülasyon, ani akım, izolasyon"
+SC-EPC-05,MPC-04,"Grid modülatörü (yüzen deck, izole tetik)",Işın açma/kesme,"Yükselme/düşme süresi, fail-safe kesim"
+SC-EPC-06,MPC-04,"Koruma ve algılama (helix akım sensörü, ark algılama, HV kesme)",Hızlı koruma,"Algılama süresi, doğruluk"
+SC-EPC-07,MPC-04,Bleeder ağları (2 bağımsız yol),HV deşarjı,Deşarj süresi
+SC-EPC-08,MPC-04,HV kapsülleme ve yalıtım,Yüksek irtifada yalıtım,"Kısmi deşarj, creepage"
+SC-EPC-09,MPC-04,"Telemetri bölücüleri (Vk, kolektör akımları)",İzleme,Doğruluk
 SC-SSPA-01,MPC-01,Giriş eşleme ve sınırlayıcı (limiter),"Giriş uyumu, aşırı giriş koruması","VSWR, hasar seviyesi"
 SC-SSPA-02,MPC-01,PIN RF anahtarı,Blanking (sürücü tarafı),"İzolasyon, anahtarlama süresi"
 SC-SSPA-03,MPC-01,Sabit eğimli eşitleyici,TWT sürüş eğiminin telafisi,"Eğim, artık dalgalanma"
@@ -32,17 +32,17 @@ SC-OUT-05,MPC-03,Isıl bağ elemanları,Kayıp ısısının tabana iletimi,Isıl
 SC-LV-01,MPC-04,EMI filtresi (diferansiyel + ortak mod),İletim EMC'si,"Bastırma, seri kayıp"
 SC-LV-02,MPC-04,İnrush sınırlayıcı ve giriş korumaları,"Ani akım, ters polarite, aşırı gerilim","Akım sınırı, seri direnç"
 SC-LV-03,MPC-04,Hold-up kondansatör bankı,Kesintide kontrol beslemesi,Kullanılabilir enerji
-SC-LV-04,MPC-04,DC bara (MPC-05 besleme yolu),EPC HV'ye güç aktarımı,Kayıp
+SC-LV-04,MPC-04,DC bara (MPC-04 besleme yolu),EPC HV'ye güç aktarımı,Kayıp
 SC-LV-05,MPC-04,LV DC/DC dönüştürücüler,"SSPA drain/gate, kontrol beslemeleri","Verim, dalgalanma"
 SC-LV-06,MPC-04,Senkronizasyon saati,Tüm dönüştürücülerin ortak frekansı,"Frekans, faz"
-SC-CTL-01,MPC-06,MCU/FPGA,"Mod kontrolü, zaman kritik tetik yolu",Gecikme
-SC-CTL-02,MPC-06,RS-422 alıcı-verici,RWR-GY haberleşmesi,"Hız, yalıtım"
-SC-CTL-03,MPC-06,Ayrık giriş arabirimleri,"TX, blanking, EMCON, WoW, sahte yük","Gecikme, gürültü bağışıklığı"
-SC-CTL-04,MPC-06,Programlanamaz inhibit lojiği,Emisyon emniyeti (yazılımdan bağımsız),"Gecikme, fail-safe"
-SC-CTL-05,MPC-06,Donanım koruma karşılaştırıcıları,"Helix akımı, yansıyan güç, aşırı sıcaklık",Algılama süresi
-SC-CTL-06,MPC-06,ADC ve sinyal koşullandırma,Telemetri ölçümü,"Örnekleme hızı, çözünürlük"
-SC-CTL-07,MPC-06,Kalıcı bellek ve zaman sayacı,"Arıza kaydı, çalışma saati","Kapasite, saklama süresi"
-SC-CTL-08,MPC-06,Bağımsız watchdog,Yazılım askıda kalma tespiti,Zaman aşımı
+SC-CTL-01,MPC-05,MCU/FPGA,"Mod kontrolü, zaman kritik tetik yolu",Gecikme
+SC-CTL-02,MPC-05,RS-422 alıcı-verici,RWR-GY haberleşmesi,"Hız, yalıtım"
+SC-CTL-03,MPC-05,Ayrık giriş arabirimleri,"TX, blanking, EMCON, WoW, sahte yük","Gecikme, gürültü bağışıklığı"
+SC-CTL-04,MPC-05,Programlanamaz inhibit lojiği,Emisyon emniyeti (yazılımdan bağımsız),"Gecikme, fail-safe"
+SC-CTL-05,MPC-05,Donanım koruma karşılaştırıcıları,"Helix akımı, yansıyan güç, aşırı sıcaklık",Algılama süresi
+SC-CTL-06,MPC-05,ADC ve ölçüm ön katı,Telemetri ölçümü,"Örnekleme hızı, çözünürlük"
+SC-CTL-07,MPC-05,Kalıcı bellek ve zaman sayacı,"Arıza kaydı, çalışma saati","Kapasite, saklama süresi"
+SC-CTL-08,MPC-05,Bağımsız watchdog,Yazılım askıda kalma tespiti,Zaman aşımı
 SC-CHS-01,MPC-07,Taban / soğuk plaka,"Isı yolu, ana yapı","Isıl direnç, doğal frekans"
 SC-CHS-02,MPC-07,Kapak ve EMI contası,Ekranlama,Ekranlama etkinliği
 SC-CHS-03,MPC-07,X-ışını zırhı,Personel emniyeti,Doz
@@ -50,11 +50,11 @@ SC-CHS-04,MPC-07,Konnektör paneli (filtreli),Dış arayüzler,"Filtreleme, kör
 SC-CHS-05,MPC-07,"İç kablaj (RF, HV, tetik)",Bileşenler arası bağlantı,"Gecikme eşleme, creepage"
 SC-CHS-06,MPC-07,Montaj elemanları,"LRU sök-tak, titreşim/şok dayanımı",Sök-tak süresi
 SC-CHS-07,MPC-07,Sıcaklık sensörleri (2 adet),Taban sıcaklığı,Doğruluk
-SC-SW-01,MPC-08,Mod/sıralama yöneticisi,"Durum makinesi, ısınma ve HV sıralaması",Geçiş süreleri
-SC-SW-02,MPC-08,BIT yöneticisi,PBIT/CBIT/IBIT,"Süre, kapsama"
-SC-SW-03,MPC-08,Koruma yöneticisi,"Yeniden deneme, foldback, kilitleme",Eşikler
-SC-SW-04,MPC-08,Telemetri ve haberleşme,RWR-GY protokolü,"Gecikme, hız"
-SC-SW-05,MPC-08,Arıza kaydı,Olay günlüğü,Güç kaybına dayanıklı yazma
+SC-SW-01,MPC-06,Mod/sıralama yöneticisi,"Durum makinesi, ısınma ve HV sıralaması",Geçiş süreleri
+SC-SW-02,MPC-06,BIT yöneticisi,PBIT/CBIT/IBIT,"Süre, kapsama"
+SC-SW-03,MPC-06,Koruma yöneticisi,"Yeniden deneme, foldback, kilitleme",Eşikler
+SC-SW-04,MPC-06,Telemetri ve haberleşme,RWR-GY protokolü,"Gecikme, hız"
+SC-SW-05,MPC-06,Arıza kaydı,Olay günlüğü,Güç kaybına dayanıklı yazma
 SC-ANT-01,PC-05/06,"AS-48461-07 quad-ridge horn, H ve V portları",Işıma (iki ortogonal port),"200 W CW/port; port izleme ±1,5 dB / ±17°"
 SC-ANT-02,PC-05/06,Yüksek güçlü 90° hibrit (özel geliştirme),İki portu 90° fazla besleyerek dairesel polarizasyon,"≥ 250 W CW; ≤ 0,6 dB; ±0,5 dB / ±5°"
 SC-ANT-03,PC-05/06,50 Ω yük (hibritin izole portu),Ters el yansımasının sönümlenmesi,Yansıyan güç (TBR)

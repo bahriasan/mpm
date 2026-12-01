@@ -20,7 +20,7 @@ MPM kütle limiti,"4,3 kg"
 Kapsama (≥ 23 dBW),ön/arka koni ±9° (6 GHz'te ≈ ±15°),yan sektörler kapsanmaz (kullanıcı kararı)
 Sistem kütlesi / yayın DC,"≈ 34,8 kg / ≈ 867 W",limit 30 kg / 1050 W
 Kaynak,Anten_Trade.xlsx (tools/anten_trade.py),aynı model: tools/anten_model.py
-Tabana göre değişiklik günlüğü (293 kayıt)
+Tabana göre değişiklik günlüğü (299 kayıt)
 Yer / ID,İşlem,Ayrıntı
 MPM-SA-002,değişti,en az 150 W CW → en az 135 W CW
 MPM-SA-002,deger yeniden yazıldı,≥135 W
@@ -44,7 +44,7 @@ MPM-LA-043,değişti,≈ 466 W → ≈ 423 W
 MPM-LA-043,değişti,≈ 373 W → ≈ 338 W
 MPM-LA-044,değişti,≥ 200 W CW → ≥ 170 W CW
 EHS-PA-107,değişti,≈ ≤ 19 dB → ≈ ≤ 19 dB
-EHS-PA-107,not,"Varyant P: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 55,5 ≈ 19,5 dB (Kosit_Butcesi B24)."
+EHS-PA-107,not,"Varyant P: Alma yolu + Teknik Üreteci için kalan: 85 − 10 − 55,5 ≈ 19,5 dB (EsKonum_Butcesi B24)."
 MPM-LA-066,not,"Varyant P: Lineer kazanç 55,5 dB ile −47 dBm/MHz bant içi gürültü için zincir NF ≤ 12,0 dB gerekir."
 MPM-LA-072,değişti,"≥ 56 dB → ≥ 55,5 dB"
 MPM-LA-072,değişti,"≥ 46 dBm → ≥ 45,5 dBm"
@@ -300,13 +300,19 @@ PA_Bilesenler!PC-08,model D,Yapısal → Aracı seviyesinde tek LRU (yapı)
 PA_Bilesenler!PC-08,model E,"Platform ECS hava kanalı, tüm LRU'lar → Platform pylonu (askı, sway-brace, umbilikal), ram hava, tüm LRM'ler (montaj, soğutma havası)"
 PA_Bilesenler!PC-09,model B,"Jammer RX antenleri (2 adet ön/arka, TBR) → Jammer RX antenleri (2 adet ön/arka, pod içinde, TBR)"
 PA_Bilesenler!PC-09,model D,Gövde antenleri → LRM (pod içinde)
+PA_Arayuzler!PI-07,model E,Ön antenler (FR/FL) → Ön anten (burun)
+PA_Arayuzler!PI-08,model E,Arka antenler (AR/AL) → Arka anten (kuyruk)
+PA_Arayuzler!PI-10,model E,28 VDC platform beslemesi → Pylon gücü 270 VDC (umbilikal) → pod güç modülü
+PA_Arayuzler!PI-12,model E,28 VDC (SSPC kanalları) → İç 28 VDC bara (SSPC kanalları)
+PA_Arayuzler!PI-13,model E,"Görev verisi, yetki, EMCON ↔ durum ve rapor → Görev verisi, yetki, EMCON ↔ durum ve rapor (pylon umbilikali üzerinden)"
+PA_Arayuzler!PI-22,model E,"Isı (ECS havası), montaj → Isı (ram hava + fan), pylon askısı ve sway-brace"
 PA_Bilesenler!PC-10,model B,"RWR antenleri (4 adet, 360°, TBR) → RWR antenleri (2 adet ön/arka, her biri ±60°, TBR)"
 PA_Bilesenler!PC-10,model D,Gövde antenleri → LRM (pod içinde)
 LA_Bilesenler!LC-04,model D,"PC-04 RF Anahtar (SP4T)/Kablolama; PC-05 Ön Antenler (FR, FL); PC-06 Arka Antenler (AR, AL) → PC-04 RF Anahtar (SPDT)/kablolama; PC-05 Ön anten (burun); PC-06 A"
 LA_Bilesenler!LC-07,model D,PC-07 Güç Dağıtım Birimi → PC-07 Pod güç modülü (270 VDC → 28 VDC)
 LA_Bilesenler!LC-08,model D,PC-08 Montaj/Soğutma Arayüzü; her PC'nin ısı yolu → PC-08 Pod yapısı ve soğutma (ram hava + fan); her LRM'nin ısı yolu
 LA_Fonksiyonlar!LF-05,model C,RF'nin dört TX antenden (FR/FL/AR/AL) birine yönlendirilmesi ve ışınması → RF'nin iki TX antenden (ön/arka) birine yönlendirilmesi ve ±45° eğik doğrusal polariz
-LA_Fonksiyonlar!LF-09,model C,"28 VDC primer gücün kanal bazında koruması, dağıtımı, sıralaması, izlenmesi ve uzaktan kontrolü → 270 VDC pylon gücünün 28 VDC iç baraya dönüştürülmesi; kanal b"
+LA_Fonksiyonlar!LF-09,model C,"28 VDC platform beslemesinin kanal bazında koruması, dağıtımı, sıralaması, izlenmesi ve uzaktan kontrolü → 270 VDC pylon gücünün 28 VDC iç baraya dönüştürülmesi"
 LA_Fonksiyonlar!LF-10,model C,Dağıtılan ısının platform soğutmasına aktarılması → Dağıtılan ısının pod soğutmasına (ram hava + fan) aktarılması
 LA_Fonksiyonlar!LF-14,model C,"6–18 GHz tehdit radarlarının 360° algılanması, kimliklendirilmesi ve yön bulma; jammer/MPM arızasında uyarının sürmesi → 6–18 GHz tehdit radarlarının ön ve arka"
 OA_Varliklar!OE-01,model D,None → Pod varyantı: EH sistemi harici yük (pod) olarak taşınır; karıştırma ve algılama yalnız ön ve arka (kullanıcı kararı 2026-11-29)

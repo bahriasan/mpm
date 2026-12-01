@@ -1,0 +1,12 @@
+﻿ID,Sistem fonksiyonu,Açıklama,OA faaliyeti,Sahibi
+SF-01,Tehdit radarlarını algıla ve tanımla,"6–18 GHz tehdit sinyallerinin algılanması, kimliklendirilmesi ve önceliklendirilmesi","OA-01, OA-02",EH sistemi
+SF-02,Karşı tedbire karar ver ve kaynak ata,"Teknik seçimi; tehditlere zaman, frekans ve yön kaynağı ataması; sistem modlarının yönetimi",OA-03,EH sistemi
+SF-03,Karıştırma sinyalini üret,Seçilen tekniğe göre karıştırma dalga formunun üretimi,OA-04,EH sistemi
+SF-04,Karıştırma sinyalini gereken güce yükselt,Gereken ERP için RF güç yükseltme; tekniğe göre lineer / sabit güç / doyum modları,"OA-04, OA-10",EH sistemi
+SF-05,Karıştırma sinyalini tehdide yönlendir ve ışı,Tehdit yönündeki TX anteninden ışıma,OA-04,EH sistemi
+SF-06,"Işımayı yetkilendir, sustur ve sonlandır","Master Arm, WoW, EMCON ve operatör yetkisine göre ışıma; look-through susturma; ışımanın sonlandırılması","OA-03, OA-06",EH sistemi
+SF-07,Karıştırma etkinliğini ve sistem durumunu izle,"Tehdit tepkisinin ve sistem sağlığının (BIT) izlenmesi, operatöre raporlanması",OA-05,EH sistemi
+SF-08,Eş-konumlu alıcılarla uyumlu çalış,İstenmeyen emisyonların sınırlanması; kurban alıcılar için zaman paylaşımı veya susturma (OC-02),OA-04,EH sistemi
+SF-09,Eskort rolünü destekle,"Korunan pakete göre rol seçimi, göreli konumun izlenmesi ve uyarı","OA-08, OA-09",EH sistemi
+SF-10,Görev hazırlığını ve bakımı destekle,"Görev verisi ve yazılım yükleme, kayıt, uçuş öncesi BIT, bakım emniyeti",OA-07,EH sistemi
+SF-11,Platformdan güç al ve ısıyı at,28 VDC beslemenin dağıtımı ve korunması; ısının platform soğutmasına aktarımı,OA-04 (destek),EH sistemi

@@ -1,0 +1,25 @@
+﻿ID,Kaynak,Hedef,Tür,Akış,Yön
+PI-01,SAC-05,PC-10,RF,Tehdit radar sinyali,→
+PI-02,PC-10,PC-01,RF,RWR anten çıkışları,→
+PI-03,SAC-05,PC-09,RF,Radar sinyali (jammer alma),→
+PI-04,PC-09,PC-02,RF,Jammer RX RF,→
+PI-05,PC-02,PC-03,RF,Karıştırma sinyali (MPM RF girişi),→
+PI-06,PC-03,PC-04,RF,Yüksek güç RF,→
+PI-07,PC-04,PC-05,RF,Ön antenler (FR/FL),→
+PI-08,PC-04,PC-06,RF,Arka antenler (AR/AL),→
+PI-09,"PC-05, PC-06",SAC-05,RF,Karıştırma ışıması,→
+PI-10,SAC-03,PC-07,Güç,28 VDC platform beslemesi,→
+PI-11,SAC-03,PC-07,Güç,'EH güç kes' ayrığı,→
+PI-12,PC-07,"PC-01, PC-02, PC-03, PC-04",Güç,28 VDC (SSPC kanalları),→
+PI-13,SAC-01,PC-01,Veri / ayrık,"Görev verisi, yetki, EMCON ↔ durum ve rapor",↔
+PI-14,SAC-02,"PC-01, PC-03",Veri / ayrık,"Master Arm, WoW, EMCON hard-inhibit",→
+PI-15,PC-01,PC-02,Veri / ayrık,Teknik ve kaynak ataması ↔ durum,↔
+PI-16,PC-01,PC-03,Veri / ayrık,Mod komutları ↔ telemetri (RS-422); look-through susturma,↔
+PI-17,PC-02,PC-03,Veri / ayrık,Teknik blanking (TTL),→
+PI-18,PC-01,PC-04,Veri / ayrık,Anten seçimi,→
+PI-19,PC-01,PC-07,Veri / ayrık,Kanal kontrolü ↔ akım/gerilim durumu,↔
+PI-20,SAC-07,PC-01,Veri / ayrık,"Bakım portu: IBIT, kayıt, yükleme",↔
+PI-21,"PC-01, PC-02, PC-03, PC-04, PC-07",PC-08,Termal / mekanik / EM,Isı ve montaj yükleri,→
+PI-22,PC-08,SAC-04,Termal / mekanik / EM,"Isı (ECS havası), montaj",→
+PI-23,"PC-05, PC-06","PC-09, PC-10",Termal / mekanik / EM,Antenler arası kuplaj (EsKonum_Butcesi §2),→
+PI-24,"PC-03, PC-05, PC-06",SAC-06,Termal / mekanik / EM,İstenmeyen emisyon (eş-konum girişimi),→

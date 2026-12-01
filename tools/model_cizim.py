@@ -1,7 +1,9 @@
-"""Arcadia model diyagramları (Mermaid, GitHub'da doğrudan görüntülenir) — platform klasörü başına tek doküman.
+"""Arcadia model diyagramları (Mermaid, GitHub'da doğrudan görüntülenir) — platform klasörü başına dokümanlar.
 
-Ortak kısımlar (OA, LA, PA, MPM LA/PA, konfigürasyon parçaları) tabandan bir kez çizilir; her varyant için yalnız tabana
-göre değişen model elemanları (fark tablosu + fark diyagramları) çizilir. Kaynak: çalışma kitaplarının model sayfaları.
+Ortak kısımlar tabandan bir kez çizilir: EH sistemi (OA → SA → LA → PA) bir dokümanda, MPM alt sistemi (bağlam, SA, LA, PA,
+konfigürasyon ağacı) ayrı dokümanda. Her varyant için yalnız tabana göre değişen model elemanları (fark tablosu + fark
+diyagramları) çizilir. Kaynak: çalışma kitaplarının model sayfaları. Arayüzler yönlüdür (PA_Arayuzler, MPM_LA_Arayuzler,
+MPM_PA_Arayuzler); etiketlerde kimlik + kısa ad, tam metin diyagramın altındaki tabloda (kullanıcı inceleme notları 2026-12-01).
 
 Kullanım (depo kökünde):  py tools/model_cizim.py           # IHA ve Ucak
                           py tools/model_cizim.py IHA      # Tasarimlar/IHA/Model_IHA*.md
@@ -16,21 +18,22 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 
 PLATFORM = {
-    "IHA": dict(ad="MALE İHA", klasor="Tasarimlar/IHA", taban=("V0", "V0_Taban_IHA.xlsx"),
+    "IHA": dict(ad="MALE İHA", klasor="Tasarimlar/IHA", taban=("V0", "V0_Taban_IHA.xlsx"), on="IHA",
                 varyantlar=[("V1", "V1_QuadRidge_EgikTekPort.xlsx"), ("V2", "V2_QuadRidge_Dairesel_Hibrit.xlsx"),
                             ("V3", "V3_QuadRidge_HV_Anahtar.xlsx"), ("P", "P_Pod_OnArka.xlsx")],
-                cikti="Model_IHA.md", gruplar=[("Model_IHA_Varyantlar.md", "varyant farkları", ["V1", "V2", "V3", "P"])]),
-    "Ucak": dict(ad="Jet uçağı", klasor="Tasarimlar/Ucak", taban=("J0", "J0_Taban_Jet.xlsx"),
+                gruplar=[("Model_IHA_Varyantlar.md", "varyant farkları", ["V1", "V2", "V3", "P"])]),
+    "Ucak": dict(ad="Jet uçağı", klasor="Tasarimlar/Ucak", taban=("J0", "J0_Taban_Jet.xlsx"), on="Ucak",
                  varyantlar=[("J1", "J1_QuadRidge_EgikTekPort_Jet.xlsx"), ("J2", "J2_QuadRidge_Dairesel_Hibrit_Jet.xlsx"),
                              ("J3", "J3_QuadRidge_HV_Anahtar_Jet.xlsx"), ("JP1", "JP1_Pod_QuadRidge_Jet.xlsx")],
-                 cikti="Model_Ucak.md",
                  gruplar=[("Model_Ucak_Varyantlar.md", "gövde içi varyant farkları (J1–J3)", ["J1", "J2", "J3"]),
                           ("Model_Ucak_Podlar.md", "jet pod farkları (JP1)", ["JP1"])]),
 }
-MODEL = ["OA_Varliklar", "OA_Kabiliyetler", "OA_Faaliyetler", "OA_Senaryolar", "OA_Modlar", "LA_Fonksiyonlar", "LA_Bilesenler",
-         "PA_Bilesenler", "MPM_Aktorler", "MPM_Fonksiyonlar", "MPM_Modlar", "MPM_LA_Fonksiyonlar", "MPM_LA_Bilesenler",
-         "MPM_LA_Arayuzler", "MPM_PA_Bilesenler", "ALT_Bilesenler"]
+MODEL = ["OA_Varliklar", "OA_Kabiliyetler", "OA_Faaliyetler", "OA_Senaryolar", "OA_Modlar", "SA_Aktorler", "SA_Fonksiyonlar",
+         "LA_Fonksiyonlar", "LA_Bilesenler", "PA_Bilesenler", "PA_Arayuzler", "MPM_Aktorler", "MPM_Fonksiyonlar", "MPM_Modlar",
+         "MPM_LA_Fonksiyonlar", "MPM_LA_Bilesenler", "MPM_LA_Arayuzler", "MPM_PA_Bilesenler", "MPM_PA_Arayuzler",
+         "ALT_Bilesenler"]
 ID = re.compile(r"^[A-Z]{2,4}(?:-[A-Z]{2,4})?-\d{2}$")
+DUGUM = re.compile(r"\b(?:PC|SAC|MLC|MPC|ACT)-\d{2}\b")
 
 
 # ------------------------------------------------------------------ okuma
@@ -62,18 +65,14 @@ def nid(x):
     return "n_" + re.sub(r"[^A-Za-z0-9]", "_", x)
 
 
-def temiz(t, n=None):
+def temiz(t):
     t = str(t or "").replace('"', "'").replace("|", "/").replace("#", "No").replace("<", "‹").replace(">", "›")
-    t = t.replace(";", ",").replace("`", "'").strip()
-    if n and len(t) > n:
-        t = t[: n - 1].rstrip() + "…"
-    return t
+    return t.replace(";", ",").replace("`", "'").strip()
 
 
-def tab(t, n=None):
-    """Markdown tablo hücresi: yalnız '|' ve satır sonu kaçırılır, metin olduğu gibi kalır."""
-    t = str(t or "").replace("|", "/").replace("\n", " ").strip()
-    return t[: n - 1].rstrip() + "…" if n and len(t) > n else t
+def tab(t):
+    """Markdown tablo hücresi: yalnız '|' ve satır sonu kaçırılır, metin olduğu gibi kalır (kesilmez)."""
+    return str(t if t is not None else "").replace("|", "/").replace("\n", " ").strip()
 
 
 def sar(t, w=28):
@@ -89,11 +88,16 @@ def sar(t, w=28):
     return "<br/>".join(out)
 
 
-def etiket(kid, ad, ek=None, w=28, n=90):
-    s = f"<b>{temiz(kid)}</b><br/>{sar(temiz(ad, n), w)}"
+def etiket(kid, ad, ek=None, w=28):
+    s = f"<b>{temiz(kid)}</b><br/>{sar(temiz(ad), w)}"
     if ek:
-        s += f"<br/><i>{sar(temiz(ek, 60), w)}</i>"
+        s += f"<br/><i>{sar(temiz(ek), w)}</i>"
     return f'["{s}"]'
+
+
+def kisa(ad):
+    """Diyagram düğümü için kısa ad: parantez içi açıklama atılır (tam ad tablolarda)."""
+    return re.sub(r"\s*\([^)]*\)", "", str(ad or "")).strip()
 
 
 def blok(baslik, satir, aciklama=None):
@@ -104,30 +108,20 @@ def blok(baslik, satir, aciklama=None):
     return out
 
 
-def ust_duzey_ayir(text):
-    """Virgül/noktalı virgülle ayır; parantez içindekiler bölünmez."""
-    out, cur, d = [], "", 0
-    for ch in str(text or ""):
-        if ch in "([":
-            d += 1
-        elif ch in ")]":
-            d = max(0, d - 1)
-        if ch in ",;" and d == 0:
-            out.append(cur.strip())
-            cur = ""
-        else:
-            cur += ch
-    if cur.strip():
-        out.append(cur.strip())
-    return [x for x in out if x]
+def tablo(basliklar_, satirlar_):
+    out = ["| " + " | ".join(basliklar_) + " |", "|" + "---|" * len(basliklar_)]
+    out += ["| " + " | ".join(tab(x) for x in r) + " |" for r in satirlar_]
+    return out + [""]
 
 
-def parantez(t):
-    m = re.search(r"\(([^)]*)\)", t)
-    return m.group(1) if m else ""
+def ok(yon):
+    return "<-->" if "↔" in str(yon) else "-->"
 
 
-# ------------------------------------------------------------------ diyagramlar
+DIS_STIL = "  classDef dis fill:#f4f4f4,stroke:#999,stroke-dasharray: 3 3"
+
+
+# ------------------------------------------------------------------ 1. OA
 def oa_varlik(wb):
     oe, oc = satirlar(wb, "OA_Varliklar"), satirlar(wb, "OA_Kabiliyetler")
     L = ["flowchart LR", '  subgraph sg_oe["Operasyonel varlıklar"]', "    direction TB"]
@@ -143,6 +137,7 @@ def oa_varlik(wb):
 
 def oa_faaliyet(wb):
     fa = satirlar(wb, "OA_Faaliyetler")
+
     def anahtar(item):
         s = str(item[1][2])
         return (1, s) if s.startswith("E") else (0, s)
@@ -153,7 +148,7 @@ def oa_faaliyet(wb):
     for a, b in zip(ana, ana[1:]):
         L.append(f"  {nid(a)} --> {nid(b)}")
     if esk:
-        L.append(f'  subgraph sg_esk["Eskort rolü"]')
+        L.append('  subgraph sg_esk["Eskort rolü"]')
         L += [f"    {nid(k)}" for k in esk]
         L.append("  end")
         for a, b in zip(esk, esk[1:]):
@@ -165,103 +160,186 @@ def oa_faaliyet(wb):
 def oa_mod(wb):
     md = satirlar(wb, "OA_Modlar")
     L = ["stateDiagram-v2"]
-    L += [f'  state "{temiz(k)} {temiz(v[1], 40)}" as {nid(k)}' for k, v in md.items()]
+    L += [f'  state "{temiz(k)} {temiz(v[1])}" as {nid(k)}' for k, v in md.items()]
     L.append(f"  [*] --> {nid('MD-01')}")
     for k, v in md.items():
         for seg in str(v[3] or "").split(";"):
             m = re.search(r"(.*)→\s*(MD-\d{2})", seg)
             if m:
-                L.append(f"  {nid(k)} --> {nid(m.group(2))} : {temiz(m.group(1), 40).rstrip(' ,')}")
+                L.append(f"  {nid(k)} --> {nid(m.group(2))} : {temiz(m.group(1)).rstrip(' ,')}")
     for k, v in md.items():
         if "→" not in str(v[3] or ""):
-            L.append(f"  note right of {nid(k)} : {temiz(v[3], 60)}")
+            L.append(f"  note right of {nid(k)} : {temiz(v[3])}")
     return L
 
 
+# ------------------------------------------------------------------ 2. SA (EH sistemi)
+def yon_haritasi(arayuzler, dis_on):
+    """Dış aktör → (aktörden sisteme, sistemden aktöre) — arayüz tablosundaki yönlerden."""
+    yon = {}
+    for v in arayuzler.values():
+        kay, hed, cift = DUGUM.findall(str(v[1])), DUGUM.findall(str(v[2])), "↔" in str(v[-1])
+        for a in kay:
+            if a.startswith(dis_on):
+                g, c = yon.get(a, (False, False))
+                yon[a] = (True, c or cift)
+        for b in hed:
+            if b.startswith(dis_on):
+                g, c = yon.get(b, (False, False))
+                yon[b] = (g or cift, True)
+    return yon
+
+
+def sa_baglam(wb):
+    sac, pi = satirlar(wb, "SA_Aktorler"), satirlar(wb, "PA_Arayuzler")
+    yon = yon_haritasi(pi, "SAC")
+    L = ["flowchart LR", '  EH(("<b>EH sistemi</b>"))']
+    sol = list(sac)[: (len(sac) + 1) // 2]
+    for k, v in sac.items():
+        L.append(f"  {nid(k)}{etiket(k, kisa(v[1]), v[2], w=26)}")
+        lab = temiz(v[4])
+        gir, cik = yon.get(k, (False, False))
+        if gir and cik:
+            L.append(f'  {nid(k)} <-->|"{lab}"| EH')
+        elif gir:
+            L.append(f'  {nid(k)} -->|"{lab}"| EH')
+        elif cik:
+            L.append(f'  EH -->|"{lab}"| {nid(k)}')
+        else:
+            L.append(f'  {nid(k)} -.-|"{lab}"| EH')
+    return L
+
+
+def sa_fonksiyon(wb):
+    fa, sf = satirlar(wb, "OA_Faaliyetler"), satirlar(wb, "SA_Fonksiyonlar")
+    L = ["flowchart LR", '  subgraph sg_oa["OA faaliyetleri"]', "    direction TB"]
+    L += [f"    {nid(k)}{etiket(k, v[1], w=30)}" for k, v in fa.items()]
+    L += ["  end", '  subgraph sg_sf["Sistem fonksiyonları (EH sistemi)"]', "    direction TB"]
+    L += [f"    {nid(k)}{etiket(k, v[1], w=32)}" for k, v in sf.items()]
+    L += ["  end"]
+    for k, v in sf.items():
+        for o in re.findall(r"OA-\d{2}", str(v[3])):
+            L.append(f"  {nid(o)} --> {nid(k)}")
+    return L
+
+
+# ------------------------------------------------------------------ 3. LA (EH sistemi)
 def la_tahsis(wb):
+    """Her mantıksal bileşen bir kutu; içinde tahsis edilen fonksiyonlar ve gerçekledikleri sistem fonksiyonu."""
     lf, lc = satirlar(wb, "LA_Fonksiyonlar"), satirlar(wb, "LA_Bilesenler")
-    L = ["flowchart LR"]
+    kutular = []
     for k, v in lc.items():
-        L.append(f'  subgraph {nid(k)}_sg["{temiz(k)} {temiz(v[1])}"]')
-        L.append("    direction TB")
-        for f, fv in lf.items():
-            if k in str(fv[4]):
-                L.append(f"    {nid(f)}{etiket(f, fv[1], w=30)}")
-        L.append("  end")
+        icerik = [f"{f} {fv[1]} ⟵ {fv[3]}" for f, fv in lf.items() if re.search(rf"\b{k}\b", str(fv[4]))]
+        lab = f"<b>{k}</b> {sar(temiz(v[1]), 30)}<br/>" + "<br/>".join(f"· {sar(temiz(i), 40)}" for i in icerik)
+        kutular.append((k, f'["{lab}"]'))
+    return kutu_izgara(kutular)
+
+
+def kutu_izgara(kutular, sutun=2):
+    """Bağsız kutuları sütunlara dizer (görünmez bağlarla), oklar olmadan okunur bir ızgara."""
+    L = ["flowchart TB"]
+    for k, lab in kutular:
+        L.append(f"  {nid(k)}{lab}")
+    for s in range(sutun):
+        kol = [k for i, (k, _) in enumerate(kutular) if i % sutun == s]
+        for a, b in zip(kol, kol[1:]):
+            L.append(f"  {nid(a)} ~~~ {nid(b)}")
     return L
 
 
 def la_pa(wb):
     lc, pc = satirlar(wb, "LA_Bilesenler"), satirlar(wb, "PA_Bilesenler")
-    L = ["flowchart LR", '  subgraph sg_lc["Mantıksal bileşenler (LA)"]', "    direction TB"]
-    L += [f"    {nid(k)}{etiket(k, v[1])}" for k, v in lc.items()]
-    L += ["  end", '  subgraph sg_pc["Fiziksel bileşenler (PA)"]', "    direction TB"]
-    L += [f"    {nid(k)}{etiket(k, v[1], v[3], w=34)}" for k, v in pc.items()]
-    L += ["  end"]
-    for k, v in lc.items():
-        for p in dict.fromkeys(re.findall(r"PC-\d{2}", str(v[3]))):
-            L.append(f"  {nid(k)} --> {nid(p)}")
-        if "her LRU" in str(v[3]) or "her PC" in str(v[3]) or "her LRM" in str(v[3]):
-            L.append(f'  {nid(k)} -.->|"tüm bileşenler"| sg_pc')
-    return L
-
-
-ANAHTAR_PC = [("RWR-GY", "PC-01"), ("RWR LRU", "PC-01"), ("RWR LRM", "PC-01"), ("MPM", "PC-03"), ("Exciter", "PC-02"),
-              ("Jammer", "PC-02"), ("RF Anahtar", "PC-04"), ("PDU", "PC-07"), ("güç modülü", "PC-07"), ("TX anten", "PC-05/06"),
-              ("dört TX", "PC-05/06"), ("iki TX", "PC-05/06")]
-
-
-def pa_mimari(wb, sadece=None):
-    pc = satirlar(wb, "PA_Bilesenler")
-    L = ["flowchart TB"]
+    kutular = []
     for k, v in pc.items():
-        if sadece and k not in sadece:
+        icerik = [f"{x} {kisa(lc[x][1])}" for x, xv in lc.items() if re.search(rf"\b{k}\b", str(xv[3]))]
+        lab = f"<b>{k}</b> {sar(temiz(kisa(v[1])), 34)}<br/>" + "<br/>".join(f"· {temiz(i)}" for i in icerik)
+        kutular.append((k, f'["{lab}"]'))
+    return kutu_izgara(kutular)
+
+
+def la_pa_tablo(wb):
+    lc, pc = satirlar(wb, "LA_Bilesenler"), satirlar(wb, "PA_Bilesenler")
+    out = tablo(["Mantıksal bileşen", "Fiziksel bileşen(ler)"], [(f"{k} {v[1]}", v[3]) for k, v in lc.items()])
+    return out
+
+
+# ------------------------------------------------------------------ 4. PA (EH sistemi)
+PA_GRUP = [("RF", "RF sinyal yolu", "TB"), ("Güç", "Besleme", "LR"), ("Veri / ayrık", "Kontrol, veri ve ayrık sinyaller", "TB"),
+           ("Termal / mekanik / EM", "Termal, mekanik ve elektromanyetik (eş-konum)", "LR")]
+
+
+def arayuz_diyagram(dugum_ad, arayuzler, tur, yon="LR", dis_on=("SAC", "ACT")):
+    """Yönlü arayüz diyagramı: yalnız bu türdeki arayüzler ve uçları. Etiket = kimlik + akış (kısaltılmadan sarılır)."""
+    L, kenar, kul = [f"flowchart {yon}"], [], []
+    for k, v in arayuzler.items():
+        if str(v[3]) != tur:
             continue
-        sekil = ('(["', '"])') if "anten" in str(v[3]).lower() else ('["', '"]')
-        lab = etiket(k, v[1], v[3], w=30)[2:-2]
-        L.append(f"  {nid(k)}{sekil[0]}{lab}{sekil[1]}")
-    dis, kenar = {}, {}
-    for k, v in pc.items():
-        if sadece and k not in sadece:
-            continue
-        for tok in ust_duzey_ayir(v[4]):
-            hedef = re.findall(r"PC-\d{2}", tok)
-            if not hedef:
-                for kw, p in ANAHTAR_PC:
-                    if kw.lower() in tok.lower():
-                        hedef = ["PC-05", "PC-06"] if p == "PC-05/06" else [p]
-                        break
-            lab = temiz(parantez(tok), 30)
-            if not hedef:
-                if re.search(r"tüm (LRU|PC|LRM)", tok):
-                    continue
-                ad = temiz(re.sub(r"\s*\([^)]*\)", "", tok), 50)
-                dn = "x_" + re.sub(r"[^A-Za-z0-9]", "_", ad)[:30]
-                dis[dn] = ad
-                hedef = [dn]
-            for h in hedef:
-                if h == k or (sadece and h.startswith("PC") and h not in sadece):
-                    continue
-                hn = h if h.startswith("x_") else nid(h)
-                kenar.setdefault(tuple(sorted((nid(k), hn))), lab)
-    for dn, ad in dis.items():
-        L.append(f'  {dn}[/"{sar(ad, 26)}"/]')
-    for (a, b), lab in kenar.items():
-        L.append(f'  {a} ---|"{lab}"| {b}' if lab else f"  {a} --- {b}")
-    L.append("  classDef dis fill:#f4f4f4,stroke:#999,stroke-dasharray: 3 3")
+        for a in DUGUM.findall(str(v[1])):
+            for b in DUGUM.findall(str(v[2])):
+                kenar.append(f'  {nid(a)} {ok(v[5])}|"{k}<br/>{sar(temiz(v[4]), 26)}"| {nid(b)}')
+                kul += [a, b]
+    dis = []
+    for d in dict.fromkeys(kul):
+        ad = kisa(dugum_ad.get(d, d))
+        if d.startswith(dis_on):
+            L.append(f'  {nid(d)}[/"<b>{d}</b><br/>{sar(temiz(ad), 24)}"/]')
+            dis.append(nid(d))
+        elif "anten" in ad.lower():
+            L.append(f'  {nid(d)}(["<b>{d}</b><br/>{sar(temiz(ad), 24)}"])')
+        else:
+            L.append(f'  {nid(d)}["<b>{d}</b><br/>{sar(temiz(ad), 24)}"]')
+    L += kenar
     if dis:
-        L.append(f"  class {','.join(dis)} dis")
+        L += [DIS_STIL, f"  class {','.join(dis)} dis"]
     return L
 
 
+def pa_bolum(wb, no, baslik_on=""):
+    pc, sac, pi = satirlar(wb, "PA_Bilesenler"), satirlar(wb, "SA_Aktorler"), satirlar(wb, "PA_Arayuzler")
+    ad = {k: v[1] for k, v in pc.items()} | {k: v[1] for k, v in sac.items()}
+    md = []
+    for i, (tur, bas, yon) in enumerate(PA_GRUP, 1):
+        md += blok(f"{no}.{i} {baslik_on}{bas}", arayuz_diyagram(ad, pi, tur, yon),
+                   "Kesik çerçeveler sistem dışı aktörlerdir (SA_Aktorler); yuvarlak kutular anten. Oklar akış yönünü, "
+                   "çift yönlü oklar karşılıklı değişimi gösterir." if i == 1 else None)
+    md += [f"#### {no}.{len(PA_GRUP) + 1} {baslik_on}Arayüz tablosu (PA_Arayuzler)", ""]
+    md += tablo(["Kimlik", "Kaynak", "Yön", "Hedef", "Tür", "Akış"],
+                [(k, v[1], v[5], v[2], v[3], v[4]) for k, v in pi.items()])
+    return md
+
+
+# ------------------------------------------------------------------ 5. MPM
 def mpm_baglam(wb):
-    act = satirlar(wb, "MPM_Aktorler")
+    act, mpi = satirlar(wb, "MPM_Aktorler"), satirlar(wb, "MPM_PA_Arayuzler")
+    yon = yon_haritasi(mpi, "ACT")
     L = ["flowchart LR", '  MPM(("<b>MPM</b><br/>PC-03"))']
-    sol = list(act)[: (len(act) + 1) // 2]
     for k, v in act.items():
-        L.append(f"  {nid(k)}{etiket(k, v[1], v[3], w=30)}")
-        lab = temiz(v[2], 24)
-        L.append(f'  {nid(k)} ---|"{lab}"| MPM' if k in sol else f'  MPM ---|"{lab}"| {nid(k)}')
+        kar = v[6] if len(v) > 6 else None
+        L.append(f"  {nid(k)}{etiket(k, kisa(v[1]), kisa(str(kar).split(';')[0]) if kar else None, w=28)}")
+        lab = temiz(v[2])
+        gir, cik = yon.get(k, (False, False))
+        if gir and cik:
+            L.append(f'  {nid(k)} <-->|"{lab}"| MPM')
+        elif gir:
+            L.append(f'  {nid(k)} -->|"{lab}"| MPM')
+        elif cik:
+            L.append(f'  MPM -->|"{lab}"| {nid(k)}')
+        else:
+            L.append(f'  MPM -.->|"{lab}"| {nid(k)}')
+    return L
+
+
+def mpm_sa(wb):
+    lf, mf = satirlar(wb, "LA_Fonksiyonlar"), satirlar(wb, "MPM_Fonksiyonlar")
+    kul = list(dict.fromkeys(x for v in mf.values() for x in re.findall(r"LF-\d{2}", str(v[4]))))
+    L = ["flowchart LR", '  subgraph sg_lf["EH sistemi mantıksal fonksiyonları (LF)"]', "    direction TB"]
+    L += [f"    {nid(k)}{etiket(k, lf[k][1], lf[k][4], w=28)}" for k in kul if k in lf]
+    L += ["  end", '  subgraph sg_mf["MPM fonksiyonları (MPM SA, MF)"]', "    direction TB"]
+    L += [f"    {nid(k)}{etiket(k, v[1], w=30)}" for k, v in mf.items()]
+    L += ["  end"]
+    for k, v in mf.items():
+        for f in re.findall(r"LF-\d{2}", str(v[4])):
+            L.append(f"  {nid(f)} --> {nid(k)}")
     return L
 
 
@@ -289,122 +367,161 @@ def mpm_mod(wb):
         if "Herhangi" in bas:
             hedef = _durum(bas.split("→")[-1])
             if hedef:
-                L.append(f"  note left of {hedef} : her aktif moddan, {temiz(sure, 30)}")
+                L.append(f"  note left of {hedef} : her aktif moddan, {temiz(sure)}")
             continue
-        for ok in ("↔", "→"):
-            if ok in bas:
-                a, b = bas.split(ok, 1)
+        for o in ("↔", "→"):
+            if o in bas:
+                a, b = bas.split(o, 1)
                 kaynaklar = [_durum(x) for x in a.split("/")]
                 hb = _durum(b)
                 for ka in kaynaklar:
                     if ka and hb:
-                        lab = temiz(sure if sure not in ("—", "None") else "", 30)
+                        lab = temiz(sure if sure not in ("—", "None") else "")
                         L.append(f"  {ka} --> {hb}" + (f" : {lab}" if lab else ""))
-                        if ok == "↔":
+                        if o == "↔":
                             L.append(f"  {hb} --> {ka}")
                 break
     return L
 
 
-def mpm_la(wb):
-    mlf, mlc = satirlar(wb, "MPM_LA_Fonksiyonlar"), satirlar(wb, "MPM_LA_Bilesenler")
-    L, yer, ek = ["flowchart LR"], set(), []
+def akislar(mlc):
+    """MLC'ler paralel akışlara (MPM_LA_Bilesenler 'Akış' sütunu): {akış adı: [MLC, ...]} — sıra korunur."""
+    out = {}
     for k, v in mlc.items():
-        L.append(f'  subgraph {nid(k)}_sg["{temiz(k)} {temiz(v[1])}"]')
-        L.append("    direction TB")
-        for f, fv in mlf.items():
-            if re.search(rf"\b{k}\b", str(fv[4])):
-                if f in yer:  # birden çok bileşene tahsisli fonksiyon: ilkinde çizilir, diğerine kesik bağ
-                    ek.append(f"  {nid(f)} -.-> {nid(k)}_sg")
-                else:
+        out.setdefault(str(v[4] or "—"), []).append(k)
+    return out
+
+
+def mpm_la(wb):
+    """Paralel akışlar yan yana sütunlar; her sütunda mantıksal bileşenler akış sırasıyla, içlerinde fonksiyonları."""
+    mlf, mlc = satirlar(wb, "MPM_LA_Fonksiyonlar"), satirlar(wb, "MPM_LA_Bilesenler")
+    L, yer = ["flowchart LR"], set()
+    ak = akislar(mlc)
+    for i, (adi, uyeler) in enumerate(ak.items(), 1):
+        L += [f'  subgraph sg_ak{i}["Akış {temiz(adi)}"]', "    direction TB"]
+        for k in uyeler:
+            L += [f'    subgraph {nid(k)}_sg["{temiz(k)} {temiz(mlc[k][1])}"]', "      direction TB"]
+            icerik = []
+            for f, fv in mlf.items():
+                tah = re.findall(r"MLC-\d{2}", str(fv[4]))
+                if tah and k == tah[0] and f not in yer:
                     yer.add(f)
-                    L.append(f"    {nid(f)}{etiket(f, fv[1], w=30)}")
+                    diger = [x for x in tah if x != k]
+                    ek = f"⟵ {fv[3]}" + (f" · ayrıca {', '.join(diger)}" if diger else "")
+                    L.append(f"      {nid(f)}{etiket(f, fv[1], ek, w=24)}")
+                    icerik.append(f)
+            for a, b in zip(icerik, icerik[1:]):
+                L.append(f"      {nid(a)} ~~~ {nid(b)}")
+            L.append("    end")
+        for a, b in zip(uyeler, uyeler[1:]):
+            L.append(f"    {nid(a)}_sg --> {nid(b)}_sg")
         L.append("  end")
-    return L + ek
+    for a in range(1, len(ak)):
+        L.append(f"  sg_ak{a} ~~~ sg_ak{a + 1}")
+    return L
 
 
-def mpm_la_arayuz(wb):
+MLI_GRUP = [(("RF", "Güç"), "RF sinyal yolu, besleme ve yüksek gerilim (akış 1 ve 2)", {1, 2}),
+            (("Komut",), "Komut ve emniyet ayrıkları", None), (("Koruma",), "Koruma ve izleme", None),
+            (("Termal",), "Termal", None)]
+
+
+def mpm_la_arayuz(wb, gruplar, odak=None, yon="LR"):
+    """Akışlar sütun; 'odak' verilirse diğer akışların bileşenleri tek bir özet düğümünde toplanır."""
     mlc, act, mli = satirlar(wb, "MPM_LA_Bilesenler"), satirlar(wb, "MPM_Aktorler"), satirlar(wb, "MPM_LA_Arayuzler")
-    L = ["flowchart TB"]
-    L += [f"  {nid(k)}{etiket(k, v[1])}" for k, v in mlc.items()]
-    kul = set()
-    for k, v in mli.items():
-        for x in re.findall(r"(?:MLC|ACT)-\d{2}", f"{v[1]} {v[2]}"):
-            kul.add(x)
-    L += [f"  {nid(k)}[/{etiket(k, v[1])[1:-1]}/]" for k, v in act.items() if k in kul]
-    for k, v in mli.items():
-        kay = re.findall(r"(?:MLC|ACT)-\d{2}", str(v[1]))
-        hed = re.findall(r"(?:MLC|ACT)-\d{2}", str(v[2]))
-        lab = temiz(f"{k}: {v[3]}", 46)
-        for a in kay:
-            for b in hed:
-                if a != b:
-                    L.append(f'  {nid(a)} -->|"{lab}"| {nid(b)}')
+    satir = {k: v for k, v in mli.items() if str(v[6]) in gruplar}
+    ak = akislar(mlc)
+    serit = {k: i for i, (_, uy) in enumerate(ak.items(), 1) for k in uy}
+    ozet = {}
+
+    def dugum(x):
+        if odak and x.startswith("MLC") and serit[x] not in odak:
+            ozet.setdefault(serit[x], []).append(x)
+            return f"ozet_{serit[x]}"
+        return nid(x)
+    kenar = []
+    for k, v in satir.items():
+        lab = f"{k}<br/>{sar(temiz(v[5]), 18)}"
+        for a in DUGUM.findall(str(v[1])):
+            for b in DUGUM.findall(str(v[2])):
+                e = f'  {dugum(a)} {ok(v[7])}|"{lab}"| {dugum(b)}'
+                if e not in kenar:
+                    kenar.append(e)
+    kul = list(dict.fromkeys(x for v in satir.values() for x in DUGUM.findall(f"{v[1]} {v[2]}")))
+    L = [f"flowchart {yon}"]
+    for i, (adi, uyeler) in enumerate(ak.items(), 1):
+        burada = [k for k in uyeler if k in kul and not (odak and i not in odak)]
+        if not burada:
+            continue
+        L += [f'  subgraph sg_ak{i}["Akış {temiz(adi)}"]', "    direction TB"]
+        L += [f"    {nid(k)}{etiket(k, mlc[k][1], w=22)}" for k in burada]
+        L.append("  end")
+    for i, uy in ozet.items():
+        uy = list(dict.fromkeys(uy))
+        adi = list(ak)[i - 1]
+        L.append(f'  ozet_{i}["<i>Akış {temiz(adi.split("—")[0].strip())} bileşenleri</i><br/>{", ".join(uy)}"]')
+    dis = []
+    for x in kul:
+        if x.startswith("ACT"):
+            L.append(f'  {nid(x)}[/"<b>{x}</b><br/>{sar(temiz(kisa(act[x][1])), 22)}"/]')
+            dis.append(nid(x))
+    L += kenar
+    if dis:
+        L += [DIS_STIL, f"  class {','.join(dis)} dis"]
     return L
 
 
 def mpm_pa(wb):
     mlc, mpc = satirlar(wb, "MPM_LA_Bilesenler"), satirlar(wb, "MPM_PA_Bilesenler")
-    L = ["flowchart LR", '  subgraph sg_mlc["MPM mantıksal bileşenleri"]', "    direction TB"]
-    L += [f"    {nid(k)}{etiket(k, v[1])}" for k, v in mlc.items()]
-    L += ["  end", '  subgraph sg_mpc["MPM fiziksel bileşenleri"]', "    direction TB"]
-    L += [f"    {nid(k)}{etiket(k, v[1], v[3], w=30)}" for k, v in mpc.items()]
-    L += ["  end"]
-    for k, v in mlc.items():
-        for p in dict.fromkeys(re.findall(r"MPC-\d{2}", str(v[3]))):
-            L.append(f"  {nid(k)} --> {nid(p)}")
-    return L
-
-
-def mpm_pa_arayuz(wb):
-    mpc = satirlar(wb, "MPM_PA_Bilesenler")
-    L = ["flowchart TB"]
-    L += [f"  {nid(k)}{etiket(k, v[1], w=26)}" for k, v in mpc.items()]
-    dis, kenar = {}, {}
+    kutular = []
     for k, v in mpc.items():
-        for tok in ust_duzey_ayir(v[5]):
-            hedef = re.findall(r"MPC-\d{2}", tok)
-            lab = temiz(parantez(tok), 28)
-            if not hedef:
-                if "tüm MPC" in tok or "tüm" in tok.lower():
-                    continue
-                ad = temiz(re.sub(r"\s*\([^)]*\)", "", tok), 40)
-                dn = "x_" + re.sub(r"[^A-Za-z0-9]", "_", ad)[:30]
-                dis[dn] = ad
-                hedef = [dn]
-            for h in hedef:
-                if h == k:
-                    continue
-                hn = h if h.startswith("x_") else nid(h)
-                kenar.setdefault(tuple(sorted((nid(k), hn))), lab)
-    for dn, ad in dis.items():
-        L.append(f'  {dn}[/"{sar(ad, 24)}"/]')
-    for (a, b), lab in kenar.items():
-        L.append(f'  {a} ---|"{lab}"| {b}' if lab else f"  {a} --- {b}")
-    L.append("  classDef dis fill:#f4f4f4,stroke:#999,stroke-dasharray: 3 3")
+        icerik = [f"{x} {mlc[x][1]}" for x in re.findall(r"MLC-\d{2}", str(v[2])) if x in mlc]
+        lab = (f"<b>{k}</b> {sar(temiz(kisa(v[1])), 30)}<br/><i>{sar(temiz(v[3]), 34)}</i><br/>"
+               + "<br/>".join(f"· {temiz(i)}" for i in icerik))
+        kutular.append((k, f'["{lab}"]'))
+    return kutu_izgara(kutular)
+
+
+MPI_GRUP = [(("RF", "Güç"), "RF sinyal yolu ve besleme", "LR"), (("Kontrol / veri",), "Kontrol ve veri", "LR"),
+            (("Termal / mekanik",), "Termal ve mekanik", "LR")]
+
+
+def mpm_pa_arayuz(wb, turler, yon="LR"):
+    mpc, act, mpi = satirlar(wb, "MPM_PA_Bilesenler"), satirlar(wb, "MPM_Aktorler"), satirlar(wb, "MPM_PA_Arayuzler")
+    ad = {k: v[1] for k, v in mpc.items()} | {k: v[1] for k, v in act.items()}
+    L = None
+    for t in turler:
+        part = arayuz_diyagram(ad, mpi, t, yon, dis_on=("ACT",))
+        if L is None:
+            L = part
+        else:
+            mevcut = set(L)
+            L += [x for x in part[1:] if x not in mevcut]
+    # sınıf satırlarını sona topla
+    sinif = [x for x in L if x.startswith("  class ") or x.startswith("  classDef")]
+    L = [x for x in L if x not in sinif]
+    dis = sorted({d for x in sinif if x.startswith("  class ") for d in x[8:].split(" ")[0].split(",")})
     if dis:
-        L.append(f"  class {','.join(dis)} dis")
+        L += [DIS_STIL, f"  class {','.join(dis)} dis"]
     return L
 
 
-def konfig_agaci(wb, ust_filtre=None, kok="MPM (PC-03)"):
-    """Konfigürasyon ağacı: fiziksel bileşen → alt bileşen (ALT_Bilesenler)."""
+def konfig_bolum(wb, baslik, kok="MPM (PC-03)"):
+    """Konfigürasyon ağacı: kök → fiziksel bileşenler (diyagram) ve fiziksel bileşen → alt bileşenler (tablo)."""
     mpc, sc = satirlar(wb, "MPM_PA_Bilesenler"), satirlar(wb, "ALT_Bilesenler")
     gruplar = {}
     for k, v in sc.items():
         u = str(v[1]).strip()
-        if ust_filtre and not ust_filtre(u):
-            continue
-        gruplar.setdefault(u, []).append((k, v))
+        if u.startswith("MPC"):
+            gruplar.setdefault(u, []).append((k, v))
     L = ["flowchart LR", f'  kok(["<b>{temiz(kok)}</b>"])']
-    for u, items in gruplar.items():
-        ad = mpc[u][1] if u in mpc else ("TX anten (her biri)" if u.startswith("PC-05") else u)
-        L.append(f'  subgraph {nid(u)}_sg["{temiz(u)} {temiz(ad, 40)}"]')
-        L.append("    direction TB")
-        L += [f"    {nid(k)}{etiket(k, v[2], v[4], w=30, n=70)}" for k, v in items]
-        L.append("  end")
-        L.append(f"  kok --> {nid(u)}_sg")
-    return L
+    for u, v in mpc.items():
+        n = len(gruplar.get(u, []))
+        L.append(f'  {nid(u)}["<b>{u}</b><br/>{sar(temiz(kisa(v[1])), 26)}<br/><i>{n} alt bileşen</i>"]')
+        L.append(f"  kok --> {nid(u)}")
+    md = blok(baslik, L, "Alt bileşenler (konfigürasyon parçaları) aşağıdaki tabloda, fiziksel bileşen sırasıyla.")
+    rows = [(u, k, v[2], v[3], v[4]) for u in mpc for k, v in gruplar.get(u, [])]
+    return md + tablo(["Fiziksel bileşen", "Alt bileşen", "Ad", "İşlev", "Kritik parametre"], rows)
 
 
 def anten_konfig(wb, kod):
@@ -412,11 +529,11 @@ def anten_konfig(wb, kod):
     parca = [(k, v) for k, v in sc.items() if str(v[1]).startswith("PC-05")]
     L = ["flowchart TB", f"  {nid('PC-04')}{etiket('PC-04', pc['PC-04'][1])}"]
     for p in ("PC-05", "PC-06"):
-        L.append(f"  {nid(p)}{etiket(p, pc[p][1], w=34, n=120)}")
+        L.append(f"  {nid(p)}{etiket(p, pc[p][1], w=34)}")
         L.append(f"  {nid('PC-04')} -->|RF| {nid(p)}")
     L.append(f'  subgraph sg_cfg["{temiz(kod)}: her TX antenin konfigürasyon parçaları"]')
     L.append("    direction TB")
-    L += [f"    {nid(k)}{etiket(k, v[2], v[4], w=30, n=70)}" for k, v in parca]
+    L += [f"    {nid(k)}{etiket(k, v[2], v[4], w=30)}" for k, v in parca]
     L.append("  end")
     L += [f"  {nid('PC-05')} --> sg_cfg", f"  {nid('PC-06')} --> sg_cfg"]
     if any("komut" in str(v[2]).lower() for _, v in parca):
@@ -450,21 +567,14 @@ ESIK = [("MPM çıkışı", "EHS-PA-002"), ("MPM giriş gücü limiti", "EHS-PA-
         ("RF yolu (anahtar + kablo)", "EHS-PA-033"), ("TX anten", "EHS-PA-037")]
 
 
-# ------------------------------------------------------------------ doküman
-def uret(plat):
-    P = PLATFORM[plat]
-    kl = ROOT / P["klasor"]
-    k0, f0 = P["taban"]
-    wb0 = load_workbook(kl / f0)
-    vw = [(k, f, load_workbook(kl / f)) for k, f in P["varyantlar"]]
-    farklar = {k: fark(wb0, wb) for k, _, wb in vw}
-    md = [f"# Arcadia modeli — {P['ad']}", "",
+# ------------------------------------------------------------------ dokümanlar
+def sistem_dokumani(P, wb0, f0, farklar, vw, plat, mpm_ad):
+    md = [f"# Arcadia modeli — {P['ad']}: EH sistemi (OA → SA → LA → PA)", "",
           f"Bu doküman `tools/model_cizim.py {plat}` ile çalışma kitaplarının model sayfalarından üretilir; elle "
           "düzenlenmez. Diyagramlar GitHub'da doğrudan görüntülenir (Mermaid).", "",
-          f"**Yapı:** ortak model tabandan (`{f0}`) bir kez çizilir. Varyantlar (" + ", ".join(k for k, _ in P["varyantlar"])
-          + ") için yalnız tabana göre değişen model elemanları gösterilir. MPM'in yapısı bütün varyantlarda aynıdır; yalnız "
-          "değerleri değişir (bkz. varyant dosyası §6.1).", ""]
-    # ortaklık matrisi
+          f"**Yapı:** ortak model tabandan (`{f0}`) bir kez çizilir. MPM alt sistemi: [{mpm_ad}]({mpm_ad}). Varyantlar ("
+          + ", ".join(k for k, _ in P["varyantlar"]) + ") için yalnız tabana göre değişen model elemanları ayrı dokümanda "
+          "gösterilir. Arcadia zinciri: OA → SA → LA → PA → (MPM = PC-03) → MPM SA → MPM LA → MPM PA → alt bileşenler.", ""]
     md += ["## 0. Ortak ve varyanta özgü kısımlar", "", "| Model sayfası | " + " | ".join(k for k, _ in P["varyantlar"]) + " |",
            "|---|" + "---|" * len(vw)]
     for sh in MODEL:
@@ -473,39 +583,81 @@ def uret(plat):
             ids = sorted({x[1] for x in farklar[k] if x[0] == sh})
             hucre.append("ortak" if not ids else ", ".join(ids) if len(ids) <= 4 else f"{len(ids)} eleman")
         md.append(f"| {sh} | " + " | ".join(hucre) + " |")
-    md += ["", "*'ortak': tabanla aynı. Değerler (güç, ısı, kütle) bu tabloda değil, varyant dosyasında (§6.1).*", ""]
-    # ortak diyagramlar
-    md += ["## 1. Operasyonel analiz (OA) — ortak", ""]
+    md += ["", "*'ortak': tabanla aynı. Değerler (güç, ısı, kütle) bu tabloda değil, varyant dosyasında.*", ""]
+    md += ["## 1. Operasyonel analiz (OA)", ""]
     md += blok("1.1 Operasyonel varlıklar ve kabiliyetler", oa_varlik(wb0))
     md += blok("1.2 Operasyonel faaliyetler (görev akışı)", oa_faaliyet(wb0))
     md += blok("1.3 Operasyonel modlar", oa_mod(wb0))
-    md += ["## 2. Mantıksal mimari (LA) — EH sistemi", ""]
-    md += blok("2.1 Mantıksal fonksiyonların mantıksal bileşenlere tahsisi", la_tahsis(wb0),
-               "Varyantlarda fonksiyon tanımları (polarizasyon, pod) değişir; tahsis yapısı aynıdır (bkz. §6).")
-    md += blok("2.2 Mantıksal bileşenlerin fiziksel bileşenlere tahsisi (LA → PA)", la_pa(wb0))
-    md += ["## 3. Fiziksel mimari (PA) — EH sistemi, taban", ""]
-    md += blok("3.1 Fiziksel bileşenler ve arayüzleri", pa_mimari(wb0),
-               "Yuvarlak kutular anten, kesik çerçeveler platform tarafı (dış) arayüzlerdir.")
-    md += ["## 4. MPM alt sistemi — ortak (bütün varyantlarda aynı yapı)", ""]
-    md += blok("4.1 MPM bağlam diyagramı (aktörler)", mpm_baglam(wb0))
-    md += blok("4.2 MPM durumları", mpm_mod(wb0))
-    md += blok("4.3 MPM mantıksal fonksiyonları → mantıksal bileşenler", mpm_la(wb0))
-    md += blok("4.4 MPM mantıksal arayüzleri", mpm_la_arayuz(wb0))
-    md += blok("4.5 MPM mantıksal → fiziksel bileşenler (MLC → MPC)", mpm_pa(wb0))
-    md += blok("4.6 MPM fiziksel bileşen arayüzleri", mpm_pa_arayuz(wb0))
-    md += ["## 5. Konfigürasyon ağacı — MPM (ortak)", ""]
-    md += blok("5.1 MPM fiziksel bileşenleri → alt bileşenler (konfigürasyon parçaları)",
-               konfig_agaci(wb0, lambda u: u.startswith("MPC")))
-    # varyantlar: her grup ayrı dosya (GitHub tek sayfada sınırlı sayıda/boyutta Mermaid çiziyor)
+    md += ["## 2. Sistem analizi (SA) — EH sistemi", ""]
+    md += blok("2.1 Sistem bağlamı (dış aktörler)", sa_baglam(wb0),
+               "EH sistemi kara kutu olarak; okların yönü PA arayüzlerinden (PA_Arayuzler) gelir. Kesik bağ: dolaylı değişim.")
+    md += blok("2.2 OA faaliyetleri → sistem fonksiyonları (SF)", sa_fonksiyon(wb0))
+    sf = satirlar(wb0, "SA_Fonksiyonlar")
+    md += tablo(["Kimlik", "Sistem fonksiyonu", "Açıklama", "OA faaliyeti"], [(k, v[1], v[2], v[3]) for k, v in sf.items()])
+    md += ["## 3. Mantıksal mimari (LA) — EH sistemi", ""]
+    md += blok("3.1 Mantıksal fonksiyonların mantıksal bileşenlere tahsisi", la_tahsis(wb0),
+               "Her mantıksal fonksiyonun altında gerçeklediği sistem fonksiyonu (⟵ SF) yazılıdır.")
+    md += blok("3.2 Mantıksal bileşenlerin fiziksel bileşenlere tahsisi (LA → PA)", la_pa(wb0),
+               "Her fiziksel bileşenin içinde ona tahsis edilen mantıksal bileşenler listelenir (ok yok).")
+    md += la_pa_tablo(wb0)
+    md += ["## 4. Fiziksel mimari (PA) — EH sistemi, taban", "",
+           "Fiziksel arayüzler türlerine göre ayrı diyagramlarda; tam liste bölüm sonundaki tabloda.", ""]
+    md += pa_bolum(wb0, 4)
+    return md
+
+
+def mpm_dokumani(P, wb0, f0, plat, sis_ad):
+    md = [f"# Arcadia modeli — {P['ad']}: MPM alt sistemi", "",
+          f"EH sistemi modeli: [{sis_ad}]({sis_ad}). Bu doküman `tools/model_cizim.py {plat}` ile üretilir; elle düzenlenmez. "
+          f"Taban: `{f0}`. MPM'in yapısı bütün varyantlarda aynıdır; değerler varyant dosyasında.", "",
+          "**İzlenebilirlik:** EH sistemi LF (PC-03'e tahsisli LC'ler) → MPM fonksiyonu (MF) → MPM mantıksal fonksiyonu (MLF) "
+          "→ MPM mantıksal bileşeni (MLC) → MPM fiziksel bileşeni (MPC) → alt bileşen (SC).", ""]
+    md += ["## 5. MPM alt sistemi", ""]
+    md += blok("5.1 MPM bağlam diyagramı (aktörler)", mpm_baglam(wb0),
+               "Her aktörün altında EH sistemi PA'sındaki karşılığı yazılıdır; okların yönü MPM_PA_Arayuzler'den gelir.")
+    md += blok("5.2 MPM sistem analizi (SA): EH sistemi fonksiyonları → MPM fonksiyonları", mpm_sa(wb0))
+    md += blok("5.3 MPM durumları", mpm_mod(wb0))
+    md += blok("5.4 MPM mantıksal mimarisi: paralel akışlar, mantıksal bileşenler ve fonksiyonları", mpm_la(wb0),
+               "Üç paralel akış: 1 RF sinyal yolu, 2 besleme ve yüksek gerilim, 3 kontrol, emniyet, izleme ve termal. Akış "
+               "içindeki oklar mantıksal sırayı gösterir; akışlar arası bağlar §5.5'te. Her fonksiyonun altında üst MPM "
+               "fonksiyonu (⟵ MF) yazılıdır.")
+    for i, (gr, bas, odak) in enumerate(MLI_GRUP, 1):
+        md += blok(f"5.5.{i} MPM mantıksal arayüzleri — {bas}", mpm_la_arayuz(wb0, gr, odak, "TB" if odak else "LR"),
+                   "Diğer akışın bileşenleri italik özet kutusunda toplanır; ayrıntısı ilgili diyagramda." if odak else None)
+    mli = satirlar(wb0, "MPM_LA_Arayuzler")
+    md += [f"#### 5.5.{len(MLI_GRUP) + 1} MPM mantıksal arayüz tablosu (MPM_LA_Arayuzler)", ""]
+    md += tablo(["Kimlik", "Kaynak", "Yön", "Hedef", "Akış", "İlgili gereksinim"],
+                [(k, v[1], v[7], v[2], v[3], v[4]) for k, v in mli.items()])
+    md += blok("5.6 MPM mantıksal → fiziksel bileşenler (MLC → MPC)", mpm_pa(wb0),
+               "Her fiziksel bileşenin içinde gerçeklediği mantıksal bileşenler listelenir.")
+    for i, (tr_, bas, yon) in enumerate(MPI_GRUP, 1):
+        md += blok(f"5.7.{i} MPM fiziksel arayüzleri — {bas}", mpm_pa_arayuz(wb0, tr_, yon))
+    mpi = satirlar(wb0, "MPM_PA_Arayuzler")
+    md += [f"#### 5.7.{len(MPI_GRUP) + 1} MPM fiziksel arayüz tablosu (MPM_PA_Arayuzler)", ""]
+    md += tablo(["Kimlik", "Kaynak", "Yön", "Hedef", "Tür", "Akış"], [(k, v[1], v[5], v[2], v[3], v[4]) for k, v in mpi.items()])
+    md += ["## 6. Konfigürasyon ağacı — MPM", ""]
+    md += konfig_bolum(wb0, "6.1 MPM fiziksel bileşenleri → alt bileşenler (konfigürasyon parçaları)")
+    return md
+
+
+def uret(plat):
+    P = PLATFORM[plat]
+    kl = ROOT / P["klasor"]
+    k0, f0 = P["taban"]
+    sis_ad, mpm_ad = f"Model_{P['on']}.md", f"Model_{P['on']}_MPM.md"
+    wb0 = load_workbook(kl / f0)
+    vw = [(k, f, load_workbook(kl / f)) for k, f in P["varyantlar"]]
+    farklar = {k: fark(wb0, wb) for k, _, wb in vw}
     linkler = ", ".join(f"[{ad}]({ad})" for ad, _, _ in P["gruplar"])
-    ortak = md + ["---", "", f"Varyant farkları: {linkler}", ""]
-    dosyalar = [(P["cikti"], ortak)]
+    sis = sistem_dokumani(P, wb0, f0, farklar, vw, plat, mpm_ad) + ["---", "", f"Varyant farkları: {linkler}", ""]
+    mpm = mpm_dokumani(P, wb0, f0, plat, sis_ad) + ["---", "", f"Varyant farkları: {linkler}", ""]
+    dosyalar = [(sis_ad, sis), (mpm_ad, mpm)]
     vd = {k: (f, wb) for k, f, wb in vw}
     for ad, baslik, kodlar in P["gruplar"]:
         g = [f"# Arcadia modeli — {P['ad']}: {baslik}", "",
-             f"Ortak model (OA, LA, PA, MPM, konfigürasyon ağacı) ve ortaklık matrisi: [{P['cikti']}]({P['cikti']}). Bu dosya "
-             f"yalnız tabana (`{f0}`) göre değişenleri gösterir; `tools/model_cizim.py {plat}` ile üretilir.", "",
-             "## 6. Varyant farkları", "", "### 6.1 Değerler (yapı aynı, değerler varyanta göre)", "",
+             f"Ortak model: [{sis_ad}]({sis_ad}) (EH sistemi) ve [{mpm_ad}]({mpm_ad}) (MPM). Bu dosya yalnız tabana (`{f0}`) "
+             f"göre değişenleri gösterir; `tools/model_cizim.py {plat}` ile üretilir.", "",
+             "## 7. Varyant farkları", "", "### 7.1 Değerler (yapı aynı, değerler varyanta göre)", "",
              "| Gereksinim | " + " | ".join([k0] + kodlar) + " |", "|---|" + "---|" * (len(kodlar) + 1)]
         for e, rid in ESIK:
             g.append(f"| {e} ({rid}) | " + " | ".join(tab(gereksinim(w, rid)) for w in [wb0] + [vd[k][1] for k in kodlar]) + " |")
@@ -513,30 +665,32 @@ def uret(plat):
         for i, k in enumerate(kodlar, 2):
             f, wb = vd[k]
             fk = farklar[k]
-            g += [f"### 6.{i} {k} — `{f}`", "", f"*{tab(wb['Varyant']['A1'].value)}*", ""]
-            pa_deg = sorted({x[1] for x in fk if x[0] == "PA_Bilesenler"})
+            g += [f"### 7.{i} {k} — `{f}`", "", f"*{tab(wb['Varyant']['A1'].value)}*", ""]
+            pa_deg = sorted({x[1] for x in fk if x[0] in ("PA_Bilesenler", "PA_Arayuzler")})
             j = 1
-            if set(pa_deg) <= {"PC-05", "PC-06"}:
-                g += blok(f"6.{i}.{j} TX anten konfigürasyonu ({k})", anten_konfig(wb, k),
+            if set(pa_deg) <= {"PC-05", "PC-06", "PI-25"}:
+                g += blok(f"7.{i}.{j} TX anten konfigürasyonu ({k})", anten_konfig(wb, k),
                           "Yalnız TX anten bileşeni ve konfigürasyon parçaları tabandan farklı; geri kalan PA ortak modeldeki gibi.")
             else:
-                g += blok(f"6.{i}.{j} Fiziksel mimari ({k})", pa_mimari(wb),
-                          "Mimari tabandan farklı; bütün fiziksel bileşenler yeniden çizildi.")
+                g += [f"#### 7.{i}.{j} Fiziksel mimari ({k})", "", "Mimari tabandan farklı; bütün fiziksel arayüzler yeniden "
+                      "çizildi.", ""]
+                g += [x.replace("#### ", "##### ") for x in pa_bolum(wb, f"7.{i}.{j}")]
                 j += 1
                 if any(x[0] == "LA_Bilesenler" for x in fk):
-                    g += blok(f"6.{i}.{j} LA → PA tahsisi ({k})", la_pa(wb))
+                    g += blok(f"7.{i}.{j} LA → PA tahsisi ({k})", la_pa(wb))
                     j += 1
-                g += blok(f"6.{i}.{j} TX anten konfigürasyonu ({k})", anten_konfig(wb, k))
+                g += blok(f"7.{i}.{j} TX anten konfigürasyonu ({k})", anten_konfig(wb, k))
             j += 1
-            if any(x[0] == "MPM_PA_Bilesenler" or (x[0] == "ALT_Bilesenler" and not x[1].startswith("SC-ANT")) for x in fk):
-                g += blok(f"6.{i}.{j} MPM fiziksel bileşen arayüzleri ({k})", mpm_pa_arayuz(wb),
-                          "MPM fiziksel yapısı tabandan farklı (yükselteç sınıfı / güç girişi).")
+            if any(x[0] in ("MPM_PA_Bilesenler", "MPM_PA_Arayuzler") or
+                   (x[0] == "ALT_Bilesenler" and not x[1].startswith("SC-ANT")) for x in fk):
+                g += blok(f"7.{i}.{j} MPM fiziksel bileşenleri ({k})", mpm_pa(wb),
+                          "MPM fiziksel yapısı tabandan farklı (yükselteç sınıfı).")
                 j += 1
-                g += blok(f"6.{i}.{j} MPM konfigürasyon ağacı ({k})", konfig_agaci(wb, lambda u: u.startswith("MPC")))
-            g += [f"#### 6.{i}.x Model fark tablosu ({k} − {k0})", "", "| Sayfa | Eleman | Alan | Taban | Varyant |",
+                g += konfig_bolum(wb, f"7.{i}.{j} MPM konfigürasyon ağacı ({k})")
+            g += [f"#### 7.{i}.x Model fark tablosu ({k} − {k0})", "", "| Sayfa | Eleman | Alan | Taban | Varyant |",
                   "|---|---|---|---|---|"]
             for sh, eid, alan, x0, x1 in fk:
-                g.append(f"| {sh} | {eid} | {tab(alan)} | {tab(x0, 110)} | {tab(x1, 110)} |")
+                g.append(f"| {sh} | {eid} | {tab(alan)} | {tab(x0)} | {tab(x1)} |")
             g.append("")
         dosyalar.append((ad, g))
     for ad, icerik in dosyalar:
@@ -545,7 +699,6 @@ def uret(plat):
         n = sum(1 for x in icerik if x == "```mermaid")
         print(f"{plat}: {out.relative_to(ROOT)} | {n} diyagram")
     print("farklar: " + ", ".join(f"{k} {len(v)}" for k, v in farklar.items()))
-    return out
 
 
 if __name__ == "__main__":

@@ -15,9 +15,10 @@ ROOT = Path(__file__).resolve().parent.parent
 XLSX = ROOT / "Tasarimlar" / "IHA" / "V0_Taban_IHA.xlsx"
 OUT = ROOT / "Tasarimlar" / "IHA" / "csv_V0"
 SHEETS = ["Gereksinimler", "Acik_Kararlar", "OA_Varliklar", "OA_Kabiliyetler", "OA_Faaliyetler",
-          "OA_Senaryolar", "OA_Modlar", "LA_Fonksiyonlar", "LA_Bilesenler", "PA_Bilesenler",
+          "OA_Senaryolar", "OA_Modlar", "SA_Aktorler", "SA_Fonksiyonlar", "LA_Fonksiyonlar", "LA_Bilesenler", "PA_Bilesenler",
+          "PA_Arayuzler",
           "MPM_Aktorler", "MPM_Fonksiyonlar", "MPM_Modlar", "MPM_LA_Fonksiyonlar", "MPM_LA_Bilesenler",
-          "MPM_LA_Arayuzler", "MPM_PA_Bilesenler", "ALT_Bilesenler", "Varyant"]
+          "MPM_LA_Arayuzler", "MPM_PA_Bilesenler", "MPM_PA_Arayuzler", "ALT_Bilesenler", "Varyant"]
 
 
 def main():
