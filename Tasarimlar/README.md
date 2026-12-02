@@ -27,7 +27,7 @@ K-05'teki ±45° / ±135°'de kalır. Faz dizisi şimdilik kapsam dışı.
 
 **Arcadia model diyagramları:** [`IHA/Model_IHA.md`](IHA/Model_IHA.md) (tek doküman: EH sistemi OA → SA → LA → PA
 ve MPM alt sistemi: bağlam, SA, durumlar, LA, PA, konfigürasyon ağacı) ve
-[`IHA/Model_IHA_Varyantlar.md`](IHA/Model_IHA_Varyantlar.md) (farklar); blok şemaları [`IHA/Blok_Semalari_IHA.md`](IHA/Blok_Semalari_IHA.md) (EH sistemi, MPM ve her MPM fiziksel bileşeninin iç blok şeması; PDF yatay A4); ortak kısımlar V0'dan bir kez, varyantlarda yalnız
+[`IHA/Model_IHA_Varyantlar.md`](IHA/Model_IHA_Varyantlar.md) (farklar); blok şemaları [`IHA/Blok_Semalari_IHA.md`](IHA/Blok_Semalari_IHA.md) (EH sistemi, MPM, her MPM fiziksel bileşeninin iç blok şeması ve §4 devre seviyesi şemalar; PDF yatay A4); ortak kısımlar V0'dan bir kez, varyantlarda yalnız
 V0'a göre farklar. `py tools/model_cizim.py IHA` ile model sayfalarından üretilir.
 
 | Dosya | Anten ve polarizasyon | MPM çıkışı | Ek parça |
@@ -96,6 +96,10 @@ Lineer alanın üst noktası ve sabit güç seviyesi P1dB − 3 dB (kullanıcı 
   bileşen; giriş/LV ve HV bölümleri ALT seviyesinde), MPC-05 Kontrol Kartı, MPC-06 MPM Yazılımı (YKK), MPC-07 Şasi ve Termal
   Yapı. Fiziksel arayüzler `MPM_PA_Arayuzler` (MPI-xx), yönlü. Eski → yeni numaralar `Rehber` sayfasında.
 - Blok şemaları (2026-12-01): `ALT_Arayuzler` (SCI-xx) alt bileşenler arası yönlü bağlantılar; `Blok_Semalari_*.md` EH sistemi (LRU), MPM (bileşen) ve MPC iç blok şemalarını renkli bağlantı türleriyle çizer.
+- Devre seviyesi şemalar (2026-12-02, tasarım ve tedarik aşaması): `Blok_Semalari_IHA.md` §4 — TWT, EPC, SSPA, çıkış katı,
+  kontrol kartı devre şemaları, yazılım mimarisi ve şasi/termal kesit, açıklamalarıyla. Kaynaklar `tools/devre/` (SVG +
+  `aciklama.md`), `py tools/devre_semalari.py` ile `IHA/Devre/*.svg` üretilir (model_cizim.py da çağırır). Değerler V0'dan
+  elle aktarılmıştır (TBR); jet varyantlarında TWT tipi ve güçler farklı olduğu için yalnız İHA dokümanında.
 - Terimler (`Rehber`): besleme (eski "primer güç"), elektronik kart (CCA), yazılım konfigürasyon kalemi (YKK, CSCI),
   eş-konum (co-site) bütçesi (`EsKonum_Butcesi`, eski `Kosit_Butcesi`), eş-konumlu alıcı (eski "kurban alıcı").
 

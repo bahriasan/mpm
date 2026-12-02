@@ -11,7 +11,7 @@ tek TWT (İHA mini-TWT, jet konvansiyonel TWT); ayrıntı `Tasarimlar/README.md`
 
 - `Tasarimlar/` — bütün tasarımlar platforma göre iki klasörde; ayrıntı `Tasarimlar/README.md`.
   - `IHA/` — MALE İHA: **V0 taban** (`V0_Taban_IHA.xlsx`, ana çalışma kitabı: OA → EHS-SA/LA/PA → MPM-SA/LA/PA → ALT,
-    bütçeler, trade ve açık kararlar), V1–V3 anten varyantları, pod (P); Arcadia diyagramları `Model_IHA.md` (EH sistemi ve MPM) ve `Model_IHA_Varyantlar.md` (farklar); blok şemaları `Blok_Semalari_IHA.md`.
+    bütçeler, trade ve açık kararlar), V1–V3 anten varyantları, pod (P); Arcadia diyagramları `Model_IHA.md` (EH sistemi ve MPM) ve `Model_IHA_Varyantlar.md` (farklar); blok şemaları ve devre seviyesi şemalar `Blok_Semalari_IHA.md`.
   - `Ucak/` — jet: J0 (tabanın jet uyarlaması), J1–J3 (gövde içi) ve JP1 (jete takılan pod); Arcadia diyagramları
     `Model_Ucak.md` (EH sistemi ve MPM), `Model_Ucak_Varyantlar.md`, `Model_Ucak_Podlar.md`.
   - `Anten_Trade.xlsx` — iki platformun karşılaştırması.

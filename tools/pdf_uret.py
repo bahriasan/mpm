@@ -11,7 +11,9 @@ import html
 import re
 import subprocess
 import sys
+import shutil
 import tempfile
+import time
 from pathlib import Path
 
 from openpyxl import load_workbook
@@ -42,6 +44,7 @@ tr.acik td { background: #fff7c2; }
 code { font-family: Consolas, monospace; font-size: 90%%; background: #f2f2f2; padding: 0 2pt; }
 .mermaid { text-align: center; page-break-inside: avoid; margin: 6pt 0 10pt; }
 .mermaid svg { max-width: 100%% !important; max-height: 250mm; height: auto; }
+.sema { text-align: center; page-break-inside: avoid; margin: 6pt 0 10pt; } .sema svg { max-width: 100%%; height: auto; }
 .kapak { border: 1px solid #999; padding: 8pt; margin-bottom: 10pt; background: #f7f7f7; }
 .kucuk { font-size: 85%%; color: #444; } .sayfa { page-break-before: always; }
 """
@@ -77,7 +80,10 @@ function sayfala(mm, tam){
       let s = e;
       while (s.previousElementSibling && (bas(s.previousElementSibling) || s.previousElementSibling.tagName === 'P')
              && Y(s.previousElementSibling) > p + 1) s = s.previousElementSibling;
-      if (Y(s) - p > 0.2 * H) p = kir(s);   // sayfanın en üstündeyse (ör. doküman başlığının altında) burada kalır
+      // Sayfada önünde yalnız başlık/giriş metni varsa (ör. doküman başlığı) burada kalır; önceki bölümden tablo veya
+      // liste artığı varsa şema yeni sayfaya geçer (artık küçük olsa da şema küçülmesin)
+      const o = s.previousElementSibling, giris = o && (bas(o) || o.tagName === 'P') && Y(o) <= p + 1;
+      if (!giris && Y(s) - p > 0.05 * H) p = kir(s);
       const r = svg.getBoundingClientRect(), ust = (B(e) - Y(e)) - r.height, W = document.body.clientWidth - 4;
       const vb = svg.viewBox && svg.viewBox.baseVal, oran = vb && vb.width ? vb.height / vb.width : r.height / r.width;
       const h = Math.min(p + H - Y(e) - ust - 6, W * oran);
@@ -117,14 +123,25 @@ def yaz_pdf(govde, pdf, baslik, yatay=False, font="9pt", mermaid=False, tam=Fals
     doc = (f"<!doctype html><html lang='tr'><head><meta charset='utf-8'><title>{html.escape(baslik)}</title>"
            f"<style>{CSS % ('landscape' if yatay else 'portrait', font)}{ek if mermaid else ''}</style></head>"
            f"<body>{govde}{js}</body></html>")
-    with tempfile.TemporaryDirectory() as td:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
         hp = Path(td) / "dokuman.html"
         hp.write_text(doc, encoding="utf-8")
         pdf.parent.mkdir(parents=True, exist_ok=True)
+        gecici = Path(td) / "cikti.pdf"   # önce geçici klasöre basılır (OneDrive klasörüne doğrudan yazım takılabiliyor)
         cmd = [str(EDGE), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--no-first-run",
                f"--user-data-dir={Path(td) / 'profil'}", "--virtual-time-budget=90000",
-               f"--print-to-pdf={pdf}", hp.as_uri()]
+               f"--print-to-pdf={gecici}", hp.as_uri()]
         subprocess.run(cmd, check=True, timeout=600, capture_output=True)
+        # Edge bazen başlatıcı çıktıktan sonra yazmayı sürdürür: dosya oluşup boyutu sabitlenene kadar bekle
+        son, sabit, t0 = -1, 0, time.time()
+        while time.time() - t0 < 300 and sabit < 3:
+            n = gecici.stat().st_size if gecici.exists() else -1
+            sabit = sabit + 1 if n > 0 and n == son else 0
+            son = n
+            time.sleep(1)
+        if not gecici.exists():
+            raise SystemExit(f"{pdf} üretilemedi")
+        shutil.copyfile(gecici, pdf)
     return pdf
 
 
@@ -138,11 +155,16 @@ def satir_ici(t):
     return t
 
 
-def md_html(md):
-    """model_cizim.py'nin ürettiği Markdown alt kümesi → HTML (başlık, tablo, Mermaid, paragraf, liste)."""
+def md_html(md, kok=None):
+    """model_cizim.py'nin ürettiği Markdown alt kümesi → HTML (başlık, tablo, Mermaid, SVG görsel, paragraf, liste)."""
     out, i, L = [], 0, md.splitlines()
     while i < len(L):
         s = L[i]
+        g = re.match(r"!\[[^\]]*\]\(([^)]+\.svg)\)$", s.strip())
+        if g and kok is not None:   # devre şemaları: SVG satır içine gömülür (sayfala() boyutlandırabilsin)
+            out.append("<div class='sema'>" + (kok / g.group(1)).read_text(encoding="utf-8") + "</div>")
+            i += 1
+            continue
         if s.startswith("```mermaid"):
             j = i + 1
             while not L[j].startswith("```"):
@@ -188,7 +210,7 @@ def bloklar(out):
             j = i + 1
             while j < len(out) and out[j].startswith("<p>"):
                 j += 1
-            if j < len(out) and out[j].startswith("<pre class='mermaid'>"):
+            if j < len(out) and out[j].startswith(("<pre class='mermaid'>", "<div class='sema'>")):
                 son.append("<div class='blok'>" + "".join(out[i:j + 1]) + "</div>")
                 i = j + 1
                 continue
@@ -201,7 +223,7 @@ def bloklar(out):
 def model_pdfleri():
     for md in sorted(list(TASARIM.glob("*/Model_*.md")) + list(TASARIM.glob("*/Blok_*.md"))):
         pdf = md.with_suffix(".pdf")
-        govde = md_html(md.read_text(encoding="utf-8").replace(".md)", ".pdf)"))
+        govde = md_html(md.read_text(encoding="utf-8").replace(".md)", ".pdf)"), md.parent)
         yaz_pdf(govde, pdf, md.stem, mermaid=True, font="9pt", yatay=md.stem.startswith("Blok_"),
                 tam=md.stem.startswith("Blok_"))  # blok şemaları yatay A4, her şema tam sayfa
         print(f"model: {pdf.relative_to(ROOT)} ({pdf.stat().st_size // 1024} kB)")

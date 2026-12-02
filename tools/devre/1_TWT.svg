@@ -1,0 +1,56 @@
+<svg width="100%" viewBox="0 0 680 400" role="img"><title>MPC-02 TWT devre şeması</title><desc>Elektron tabancası, helis, PPM odaklama ve dört kademeli kolektörlü TWT; altında ısıtıcı, katot, grid ve kolektör beslemeleri ile helis akımı algılama.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text class="ts" x="200" y="52" text-anchor="middle">RF giriş (SSPA, +12 dBm)</text>
+<text class="ts" x="460" y="52" text-anchor="middle">RF çıkış → çıkış katı</text>
+<line x1="200" y1="62" x2="200" y2="156" stroke="#D85A30" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M430 160 L430 66" fill="none" stroke="#D85A30" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text class="ts" x="62" y="100">Elektron tabancası</text>
+<text class="ts" x="315" y="100" text-anchor="middle">Helis + PPM odaklama</text>
+<text class="ts" x="545" y="100" text-anchor="middle">Kolektör (4 kademe)</text>
+<rect x="60" y="120" width="560" height="100" rx="14" fill="none" stroke="var(--t)" stroke-width="1" stroke-dasharray="5 4"/>
+<polyline points="78,150 82,156 78,162 82,168 78,174 82,180 78,186" fill="none" stroke="#E24B4A" stroke-width="1.2"/>
+<line x1="100" y1="146" x2="100" y2="194" stroke="var(--p)" stroke-width="3"/>
+<line x1="115" y1="146" x2="115" y2="194" stroke="var(--p)" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="135" y1="140" x2="135" y2="162" stroke="var(--p)" stroke-width="2"/>
+<line x1="135" y1="178" x2="135" y2="200" stroke="var(--p)" stroke-width="2"/>
+<text class="ts" x="80" y="210" text-anchor="middle">H</text>
+<text class="ts" x="100" y="210" text-anchor="middle">K</text>
+<text class="ts" x="115" y="210" text-anchor="middle">G</text>
+<text class="ts" x="135" y="210" text-anchor="middle">A</text>
+<line x1="104" y1="170" x2="482" y2="170" stroke="#EF9F27" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="200,170 205,160 215,180 225,160 235,180 245,160 255,180 265,160 275,180 285,160 295,180 305,160 315,180 325,160 335,180 345,160 355,180 365,160 375,180 385,160 395,180 405,160 415,180 425,160 430,170" fill="none" stroke="#D85A30" stroke-width="1.2"/>
+<g class="c-gray"><rect x="215" y="126" width="14" height="10" rx="2" stroke-width="0.5"/><rect x="255" y="126" width="14" height="10" rx="2" stroke-width="0.5"/><rect x="295" y="126" width="14" height="10" rx="2" stroke-width="0.5"/><rect x="335" y="126" width="14" height="10" rx="2" stroke-width="0.5"/><rect x="375" y="126" width="14" height="10" rx="2" stroke-width="0.5"/>
+<rect x="215" y="204" width="14" height="10" rx="2" stroke-width="0.5"/><rect x="255" y="204" width="14" height="10" rx="2" stroke-width="0.5"/><rect x="295" y="204" width="14" height="10" rx="2" stroke-width="0.5"/><rect x="335" y="204" width="14" height="10" rx="2" stroke-width="0.5"/><rect x="375" y="204" width="14" height="10" rx="2" stroke-width="0.5"/></g>
+<g class="c-amber"><rect x="490" y="146" width="12" height="48" rx="2" stroke-width="0.5"/><rect x="520" y="140" width="12" height="60" rx="2" stroke-width="0.5"/><rect x="550" y="134" width="12" height="72" rx="2" stroke-width="0.5"/><rect x="580" y="128" width="12" height="84" rx="2" stroke-width="0.5"/></g>
+<text class="ts" x="496" y="140" text-anchor="middle">C1</text>
+<text class="ts" x="526" y="134" text-anchor="middle">C2</text>
+<text class="ts" x="556" y="128" text-anchor="middle">C3</text>
+<text class="ts" x="604" y="140" text-anchor="start">C4</text>
+<path d="M80 186 L80 300" fill="none" stroke="#888780" stroke-width="1"/>
+<path d="M100 194 L100 280 L250 280 L250 300" fill="none" stroke="#888780" stroke-width="1"/>
+<path d="M115 194 L115 265 L395 265 L395 300" fill="none" stroke="#888780" stroke-width="1"/>
+<path d="M496 194 L496 300" fill="none" stroke="#888780" stroke-width="1"/>
+<path d="M526 200 L526 300" fill="none" stroke="#888780" stroke-width="1"/>
+<path d="M556 206 L556 300" fill="none" stroke="#888780" stroke-width="1"/>
+<path d="M586 212 L586 300" fill="none" stroke="#888780" stroke-width="1"/>
+<path d="M430 170 L445 170 L445 232" fill="none" stroke="#888780" stroke-width="1"/>
+<polyline points="445,232 440,236 450,240 440,244 450,248 445,252" fill="none" stroke="var(--p)" stroke-width="1"/>
+<line x1="445" y1="252" x2="445" y2="262" stroke="#888780" stroke-width="1"/>
+<line x1="435" y1="262" x2="455" y2="262" stroke="var(--p)" stroke-width="1"/>
+<line x1="439" y1="266" x2="451" y2="266" stroke="var(--p)" stroke-width="1"/>
+<line x1="443" y1="270" x2="447" y2="270" stroke="var(--p)" stroke-width="1"/>
+<text class="ts" x="432" y="244" text-anchor="end">Helis akımı</text>
+<g class="c-amber"><rect x="30" y="300" width="140" height="52" rx="6" stroke-width="0.5"/>
+<text class="th" x="100" y="318" text-anchor="middle" dominant-baseline="central">Isıtıcı beslemesi</text>
+<text class="ts" x="100" y="337" text-anchor="middle" dominant-baseline="central">6,3 V, katotta yüzer</text></g>
+<g class="c-amber"><rect x="185" y="300" width="130" height="52" rx="6" stroke-width="0.5"/>
+<text class="th" x="250" y="318" text-anchor="middle" dominant-baseline="central">Katot beslemesi</text>
+<text class="ts" x="250" y="337" text-anchor="middle" dominant-baseline="central">−6 kV, ≤0,1 V p-p</text></g>
+<g class="c-amber"><rect x="330" y="300" width="130" height="52" rx="6" stroke-width="0.5"/>
+<text class="th" x="395" y="318" text-anchor="middle" dominant-baseline="central">Grid modülatörü</text>
+<text class="ts" x="395" y="337" text-anchor="middle" dominant-baseline="central">500 V, ≤120 ns</text></g>
+<g class="c-amber"><rect x="476" y="300" width="164" height="52" rx="6" stroke-width="0.5"/>
+<text class="th" x="558" y="318" text-anchor="middle" dominant-baseline="central">Kolektör beslemeleri</text>
+<text class="ts" x="558" y="337" text-anchor="middle" dominant-baseline="central">%40/55/70/85 |Vk|</text></g>
+<text class="ts" x="340" y="380" text-anchor="middle">Helis ve gövde = toprak · H ısıtıcı, K katot, G gölge grid, A anot · değerler ICD'den, TBR</text>
+</svg>

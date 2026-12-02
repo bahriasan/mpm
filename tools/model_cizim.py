@@ -654,7 +654,8 @@ def blok_dokumani(P, wb0, f0, plat, model_ad):
           f"Bu doküman `tools/model_cizim.py {plat}` ile tabanın (`{f0}`) model sayfalarından üretilir; elle düzenlenmez. "
           f"Arcadia modeli: [{model_ad}]({model_ad}).", "",
           "**İçerik:** §1 EH sistemi blok şeması (LRU seviyesi), §2 MPM blok şeması (fiziksel bileşen seviyesi), §3 MPM "
-          "fiziksel bileşenlerinin iç blok şemaları (alt bileşen seviyesi). Varyantlarda yapı aynıdır; farklar (pod mimarisi, "
+          "fiziksel bileşenlerinin iç blok şemaları (alt bileşen seviyesi)"
+          + (", §4 devre seviyesi şemalar (tasarım ve tedarik)" if P["on"] == "IHA" else "") + ". Varyantlarda yapı aynıdır; farklar (pod mimarisi, "
           "jette konvansiyonel TWT) varyant dokümanlarında.", "", RENK_ACIKLAMA, ""]
     pi, mpi = satirlar(wb0, "PA_Arayuzler"), satirlar(wb0, "MPM_PA_Arayuzler")
     md += ["## 1. EH sistemi blok şeması", ""]
@@ -673,6 +674,10 @@ def blok_dokumani(P, wb0, f0, plat, model_ad):
         L, t = blok_ic(wb0, m)
         md += blok(f"3.{i} {m} {kisa(v[1])}", L, f"*{tab(v[3])}*")
         md += tablo(["Kimlik", "Kaynak", "Yön", "Hedef", "Tür", "Akış"], t)
+    if P["on"] == "IHA":   # devre seviyesi şemalar (İHA tabanı değerleriyle): tools/devre/, tools/devre_semalari.py
+        import devre_semalari
+        devre_semalari.main()
+        md += (ROOT / "tools" / "devre" / "aciklama.md").read_text(encoding="utf-8").splitlines() + [""]
     return md
 
 

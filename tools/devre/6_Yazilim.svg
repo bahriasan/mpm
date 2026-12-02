@@ -1,0 +1,26 @@
+<svg width="100%" viewBox="0 0 680 580" role="img"><title>MPM yazılım mimarisi</title><desc>Dört katman: haberleşme (telemetri ve haberleşme), uygulama (mod yöneticisi, koruma yöneticisi, BIT yöneticisi, arıza kaydı), sürücüler (donanım soyutlama) ve donanım (MCU/FPGA ile yazılımdan bağımsız emniyet donanımı). Yazılım donanım inhibit'ine yalnız ekleme yapabilir.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g class="c-gray"><rect x="290" y="30" width="220" height="44" rx="4" stroke-width="0.5"/><text class="th" x="400" y="52" text-anchor="middle" dominant-baseline="central">Görev yönetimi (RS-422)</text></g>
+<line x1="400" y1="76" x2="400" y2="98" class="arr" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text class="ts" x="40" y="128" dominant-baseline="central">Haberleşme</text>
+<g class="c-blue"><rect x="150" y="100" width="490" height="56" rx="4" stroke-width="0.5"/><text class="th" x="395" y="119" text-anchor="middle" dominant-baseline="central">Telemetri ve haberleşme (SW-04)</text><text class="ts" x="395" y="139" text-anchor="middle" dominant-baseline="central">komut ≤ 1 ms, telemetri ≥ 10 Hz, Test Enable doğrulama</text></g>
+<line x1="270" y1="158" x2="270" y2="194" class="arr" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text class="ts" x="40" y="266" dominant-baseline="central">Uygulama</text>
+<g class="c-blue"><rect x="150" y="196" width="240" height="56" rx="4" stroke-width="0.5"/><text class="th" x="270" y="215" text-anchor="middle" dominant-baseline="central">Mod yöneticisi (SW-01)</text><text class="ts" x="270" y="235" text-anchor="middle" dominant-baseline="central">durum makinesi, HV rampası</text></g>
+<g class="c-blue"><rect x="410" y="196" width="230" height="56" rx="4" stroke-width="0.5"/><text class="th" x="525" y="215" text-anchor="middle" dominant-baseline="central">Koruma yöneticisi (SW-03)</text><text class="ts" x="525" y="235" text-anchor="middle" dominant-baseline="central">yeniden deneme, foldback, kilit</text></g>
+<line x1="410" y1="224" x2="392" y2="224" class="arr" marker-end="url(#arrow)"/>
+<g class="c-blue"><rect x="150" y="280" width="240" height="56" rx="4" stroke-width="0.5"/><text class="th" x="270" y="299" text-anchor="middle" dominant-baseline="central">BIT yöneticisi (SW-02)</text><text class="ts" x="270" y="319" text-anchor="middle" dominant-baseline="central">PBIT, CBIT, IBIT; N/M filtre</text></g>
+<g class="c-blue"><rect x="410" y="280" width="230" height="56" rx="4" stroke-width="0.5"/><text class="th" x="525" y="299" text-anchor="middle" dominant-baseline="central">Arıza kaydı (SW-05)</text><text class="ts" x="525" y="319" text-anchor="middle" dominant-baseline="central">atomik, zaman damgalı</text></g>
+<line x1="390" y1="308" x2="408" y2="308" class="arr" marker-end="url(#arrow)"/>
+<line x1="525" y1="252" x2="525" y2="278" class="arr" marker-end="url(#arrow)"/>
+<line x1="270" y1="338" x2="270" y2="374" class="arr" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<line x1="525" y1="336" x2="525" y2="374" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="40" y="404" dominant-baseline="central">Sürücüler</text>
+<g class="c-blue"><rect x="150" y="376" width="490" height="56" rx="4" stroke-width="0.5"/><text class="th" x="395" y="395" text-anchor="middle" dominant-baseline="central">Donanım soyutlama ve sürücüler</text><text class="ts" x="395" y="415" text-anchor="middle" dominant-baseline="central">ADC, ayrık G/Ç, FPGA yazmaçları, kalıcı bellek, watchdog, UART</text></g>
+<line x1="270" y1="434" x2="270" y2="468" class="arr" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<line x1="525" y1="432" x2="525" y2="468" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="40" y="498" dominant-baseline="central">Donanım</text>
+<g class="c-gray"><rect x="150" y="470" width="240" height="56" rx="4" stroke-width="0.5"/><text class="th" x="270" y="489" text-anchor="middle" dominant-baseline="central">MCU/FPGA</text><text class="ts" x="270" y="509" text-anchor="middle" dominant-baseline="central">kontrol kartı</text></g>
+<g class="c-amber"><rect x="410" y="470" width="230" height="56" rx="4" stroke-width="0.5"/><text class="th" x="525" y="489" text-anchor="middle" dominant-baseline="central">İnhibit ve karşılaştırıcılar</text><text class="ts" x="525" y="509" text-anchor="middle" dominant-baseline="central">yazılım yalnız ekler</text></g>
+<text class="ts" x="40" y="556" dominant-baseline="central">Mavi: yazılım (YKK) · gri: kontrol kartı · turuncu: yazılımdan bağımsız donanım · TBR</text>
+</svg>
